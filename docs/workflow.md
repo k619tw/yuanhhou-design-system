@@ -1,80 +1,101 @@
 # Workflow
 
-How the design system moves from Figma to the two packages and the apps, and the steps every change follows. The same diagrams are in the Figma file [Ai Design Systems Workflow](https://www.figma.com/design/IJKMYKXRddNKjFwY9yWYAv/Ai-Design-Systems-Workflow?node-id=4-2).
+How the design system moves from Figma to the two packages and the apps, and the steps every change follows. The same flow is on the board in the Figma file [Ai Design Systems Workflow](https://www.figma.com/design/IJKMYKXRddNKjFwY9yWYAv/Ai-Design-Systems-Workflow?node-id=4-2).
 
 ## How the pieces fit
 
-Figma is the source of truth. Colors are exported once and generated for both platforms; components are synced by hand, through Claude, with the `/sync-component` skill.
+Figma is the source of truth. Colors and the brand corners are exported once and generated for both platforms; components are synced by hand, through Claude, with the `/sync-component` skill. Real apps, starting with the portfolio, adopt each release and send back what they find.
 
 ```mermaid
 flowchart LR
   subgraph Figma["Figma (source of truth)"]
-    T["Tokens library<br/>02 Semantics, 6 modes"]
+    T["Tokens library<br/>01 Primitives: one palette, 11 hues<br/>02 Semantics: colors + brand corners, 6 modes"]
     C["DS - Components<br/>components + doc frames"]
+    S["iOS System Components<br/>native iOS controls, brand applied"]
   end
 
   subgraph Repo["tokens/"]
     E["export-figma.js"]
     J["colors.json"]
     G["generate.mjs"]
+    PA["palette.mjs<br/>one palette + AA audit"]
   end
 
   subgraph Web["web/ · @yuanhhou/ds"]
-    WC["colors.css<br/>(generated)"]
-    WR["React components<br/>tokens.css, typography"]
+    WC["colors.css, shape.css<br/>(generated)"]
+    WR["React components<br/>tokens.css, primitives.css, typography"]
     WL["npm run build:lib<br/>lib/index.js, style.css, types"]
   end
 
   subgraph IOS["ios/YuanhhouDSKit · Swift package"]
-    IC["DSColor+Tokens.swift<br/>(generated)"]
-    IR["SwiftUI styles<br/>DSColor, .ds fonts, DSIcon"]
+    IC["DSColor+Tokens.swift, DSShape+Tokens.swift<br/>(generated)"]
+    IR["SwiftUI styles<br/>DSColor, DSPrimitive, .ds fonts, DSIcon"]
   end
 
   subgraph Apps["Apps"]
     WD["Web demo catalog"]
     ID["iOS demo app"]
-    X["Your web app / iOS app"]
+    X["Real apps<br/>portfolio: yuanhhou.com + iOS app"]
   end
 
   T --> E --> J --> G
   G --> WC
   G --> IC
+  PA -- "primitives" --> WR
+  PA -- "primitives" --> IR
   C -- "/sync-component" --> WR
   C -- "/sync-component" --> IR
+  S -. "native controls,<br/>styled with tokens" .-> IR
   WC --> WL
   WR --> WL
   WL --> WD
   WL -- "npm install @yuanhhou/ds" --> X
   IC --> ID
   IR --> ID
-  IC -- "Git URL" --> X
-  IR -- "Git URL" --> X
+  IC -- "Git URL, tag vX.Y.Z" --> X
+  IR -- "Git URL, tag vX.Y.Z" --> X
   X -. "findings go through<br/>the same loop" .-> C
 ```
 
 ## Making a change
 
-The same steps whether the change starts in Figma, in code or with feedback from an app. `/sync-component <Component|tokens> [figma|code]` runs them for React and SwiftUI together.
+The same steps whether the change starts in Figma, in code or with feedback from an app. `/sync-component <Component|tokens> [figma|code]` runs them for React and SwiftUI together. Every change goes in a pull request: the Checks workflow (`.github/workflows/checks.yml`) runs on it, and it merges to `main` once they pass. Only a release commit goes straight to `main`.
 
 ```mermaid
 flowchart TD
   A["Change in Figma or in code,<br/>or feedback from an app"] --> B["/sync-component"]
   B --> R["1. Read Figma<br/>use_figma, read-only"]
   R --> D["2. Diff against code<br/>web/ and ios/YuanhhouDSKit"]
-  D --> K{"Colors changed?"}
+  D --> K{"Colors or corners changed?"}
   K -- yes --> P["Publish Tokens library<br/>export-figma.js → colors.json<br/>node tokens/generate.mjs"]
   K -- no --> AP
-  P --> AP["3. Apply to both platforms<br/>React + SwiftUI, native first,<br/>English + Japanese strings"]
+  P --> AP["3. Apply to both platforms<br/>React + SwiftUI, native first,<br/>tokens only, English + Japanese strings"]
   AP --> DOC["4. Update docs<br/>components.md, ios.md, rules"]
   DOC --> FR["Update the Figma<br/>Component documentation frame"]
   FR --> SW["Sweep every .md and every<br/>page's doc frame for old wording"]
-  SW --> V["5. Validate<br/>generate.mjs --check · rule checks · build · build:lib · lint<br/>xcodebuild · xcodebuild test · browser · simulator"]
+  SW --> V["5. Validate<br/>generate.mjs --check · palette.mjs --check · rule checks<br/>build · build:lib · lint · browser<br/>xcodebuild · xcodebuild test · simulator (on a Mac)"]
   V --> OK{"All clean?"}
   OK -- no --> AP
   OK -- yes --> REP["6. Report<br/>what changed, what was not verified"]
-  REP --> CP["Commit and push to main<br/>after validation passes"]
-  CP --> REL["/release<br/>version · CHANGELOG.md · Figma Release Note<br/>test in an outside app · push to main<br/>GitHub Actions: tag vX.Y.Z, GitHub release, npm<br/>Figma libraries: you publish"]
+  REP --> PR["Pull request<br/>Checks run in CI: tokens, contrast,<br/>rule checks, web build and lint"]
+  PR --> M["Merge to main<br/>once the checks pass"]
+  M --> REL["/release<br/>version · CHANGELOG.md · Figma Release Note<br/>test in an outside app · push to main<br/>GitHub Actions: tag vX.Y.Z, GitHub release, npm<br/>Figma libraries: you publish"]
+  REL --> AD["Adopt<br/>portfolio pull request: new @yuanhhou/ds + YuanhhouDSKit pin<br/>its checks · merge deploys yuanhhou.com · live check<br/>re-sync Claude Design · Figma Live page"]
+  AD -. "findings" .-> A
 ```
+
+## After a release: adopt
+
+Real apps take each release the way any outside app would, which is how gaps in the kit show up.
+
+| Where | What happens |
+|---|---|
+| Portfolio site (yuanhhou.com) | A pull request in the portfolio repo moves `@yuanhhou/ds` to the new version. Its checks run: lint, build, text cut off at 320 px in English and Japanese, axe (WCAG 2.2 AA) and contrast in every theme. Merging to `main` deploys through Cloudflare, then the live site is checked. |
+| Portfolio iOS app | The same pull request moves the app's YuanhhouDSKit pin. Xcode build and simulator check on the Mac. |
+| Claude Design | The design system there is re-synced from the repo: tokens, the component bundle and the docs. |
+| Figma Live page | The 1:1 Figma copy of the site, built on the library variables and text styles, is kept in step when the site or the library changes. |
+
+What they find comes back as a change (feedback from an app) and goes through the same loop.
 
 ## The team
 
@@ -112,7 +133,9 @@ flowchart LR
 | Native first, color pairing, contrast | [design-system-rules.md](../design-system-rules.md) |
 | Component specs | [components.md](components.md) |
 | SwiftUI usage | [ios.md](ios.md) |
-| Token export and generation | [tokens/README.md](../tokens/README.md) |
+| Token export, palette and generation | [tokens/README.md](../tokens/README.md) |
+| Machine checks and the checks a person makes | [checks.md](checks.md), [.github/workflows/checks.yml](../.github/workflows/checks.yml) |
+| What is missing or accepted | [known-gaps.md](known-gaps.md) |
 | The sync skill | [.claude/skills/sync-component/SKILL.md](../.claude/skills/sync-component/SKILL.md) |
-| Releases and notes | [.claude/skills/release/SKILL.md](../.claude/skills/release/SKILL.md), [CHANGELOG.md](../CHANGELOG.md) |
+| Releases and notes | [.claude/skills/release/SKILL.md](../.claude/skills/release/SKILL.md), [CHANGELOG.md](../CHANGELOG.md), [.github/workflows/release.yml](../.github/workflows/release.yml) |
 | The team's roles | [.claude/agents/](../.claude/agents/) |
