@@ -4,8 +4,8 @@
  * Headings map to real h1/h2/h3, body to p; Button, Caption and Headline are utility classes.
  * Each style sets its own weights (--_weight-regular / --_weight-emphasized) and tracking (--_tracking)
  * from the per-style tokens. The heading styles (Large Title, Title 1-3) use the brand's heading font
- * (--typography-font-family-display, display-type.css) on the classes and on bare h1-h3; the body and UI classes set
- * --typography-font-family.
+ * (--typography-font-family-display) on the classes and on bare h1-h3; the body and UI classes set the brand's text
+ * font (--typography-font-family). Both come from the generated display-type.css.
  */
 h1,
 h2,
@@ -113,7 +113,7 @@ p,
   line-height: var(--typography-caption-2-line-height);
 }
 
-/* Body and UI styles set the body family, so a class on a heading element (h2.text-headline) wins over the
+/* Body and UI styles set the text family, so a class on a heading element (h2.text-headline) wins over the
    heading font, as every Figma text style binds its own family. Not set on bare p, which inherits. */
 .text-headline,
 .text-body-1,

@@ -150,7 +150,7 @@ public nonisolated extension DSColor {
     /// `color/border/promote/pressed`
     static let borderPromotePressed = DSColor("color/border/promote/pressed", light: "BA73FF", dark: "BA73FF", evaLight: "8100CB", evaDark: "BA73FF", cedarLight: "491436", cedarDark: "F892CD")
     /// `color/ai/gradient/start`
-    static let aiGradientStart = DSColor("color/ai/gradient/start", light: "2C6ECB", dark: "5395F6", evaLight: "E67532", evaDark: "FF9963", cedarLight: "615242", cedarDark: "BDB1A5")
+    static let aiGradientStart = DSColor("color/ai/gradient/start", light: "2C6ECB", dark: "5395F6", evaLight: "B75104", evaDark: "FF9963", cedarLight: "615242", cedarDark: "BDB1A5")
     /// `color/ai/gradient/end`
     static let aiGradientEnd = DSColor("color/ai/gradient/end", light: "9E33F0", dark: "CC9FFF", evaLight: "DF0526", evaDark: "FE5E5B", cedarLight: "691E4F", cedarDark: "F892CD")
     /// `color/border/focus`
