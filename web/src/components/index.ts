@@ -1,5 +1,6 @@
 // DS components, built from the Figma file `DS - Components`.
 export { applyTheme } from './theme'
+export { displayFontHref, loadDisplayFont } from './displayFonts'
 export type { ThemeBrand } from './theme'
 export { Icon } from './Icon/Icon'
 export type { IconProps, IconSize } from './Icon/Icon'

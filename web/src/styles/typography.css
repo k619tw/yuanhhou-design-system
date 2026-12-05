@@ -3,7 +3,9 @@
  * --typography-* variables, so density (data-density) changes line-height and tracking.
  * Headings map to real h1/h2/h3, body to p; Button, Caption and Headline are utility classes.
  * Each style sets its own weights (--_weight-regular / --_weight-emphasized) and tracking (--_tracking)
- * from the per-style tokens.
+ * from the per-style tokens. The heading styles (Large Title, Title 1-3) use the brand's heading font
+ * (--typography-font-family-display, display-type.css) on the classes and on bare h1-h3; the body and UI classes set
+ * --typography-font-family.
  */
 h1,
 h2,
@@ -14,6 +16,7 @@ p {
 
 h1,
 .text-title-1 {
+  font-family: var(--typography-font-family-display);
   --_weight-regular: var(--typography-title-1-weight-regular);
   --_weight-emphasized: var(--typography-title-1-weight-emphasized);
   --_tracking: var(--typography-title-1-letter-spacing);
@@ -24,6 +27,7 @@ h1,
 
 h2,
 .text-title-2 {
+  font-family: var(--typography-font-family-display);
   --_weight-regular: var(--typography-title-2-weight-regular);
   --_weight-emphasized: var(--typography-title-2-weight-emphasized);
   --_tracking: var(--typography-title-2-letter-spacing);
@@ -34,6 +38,7 @@ h2,
 
 h3,
 .text-title-3 {
+  font-family: var(--typography-font-family-display);
   --_weight-regular: var(--typography-title-3-weight-regular);
   --_weight-emphasized: var(--typography-title-3-weight-emphasized);
   --_tracking: var(--typography-title-3-letter-spacing);
@@ -43,6 +48,7 @@ h3,
 }
 
 .text-large-title {
+  font-family: var(--typography-font-family-display);
   --_weight-regular: var(--typography-large-title-weight-regular);
   --_weight-emphasized: var(--typography-large-title-weight-emphasized);
   --_tracking: var(--typography-large-title-letter-spacing);
@@ -105,6 +111,18 @@ p,
   --_tracking: var(--typography-caption-2-letter-spacing);
   font-size: var(--typography-caption-2-size);
   line-height: var(--typography-caption-2-line-height);
+}
+
+/* Body and UI styles set the body family, so a class on a heading element (h2.text-headline) wins over the
+   heading font, as every Figma text style binds its own family. Not set on bare p, which inherits. */
+.text-headline,
+.text-body-1,
+.text-body-2,
+.text-button-1,
+.text-button-2,
+.text-caption-1,
+.text-caption-2 {
+  font-family: var(--typography-font-family);
 }
 
 /* Weight modifiers: Regular is the default, .text-emphasized switches to the style's emphasized weight. */

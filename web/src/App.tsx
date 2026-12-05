@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { loadDisplayFont } from '@/components'
 import { languageNames, languages, useI18n } from '@/i18n/i18n'
 import type { Language } from '@/i18n/i18n'
 import { Catalog } from '@/showcase/Catalog'
@@ -21,6 +22,7 @@ function App() {
     // Every theme has a Light and a Dark mode: data-theme is light, dark or <theme>-<appearance>.
     document.documentElement.dataset.theme = theme === 'default' ? appearance : `${theme}-${appearance}`
     document.documentElement.dataset.density = density
+    loadDisplayFont(theme)
   }, [theme, appearance, density])
 
   return (

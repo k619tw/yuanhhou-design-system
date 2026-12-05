@@ -1,10 +1,12 @@
-/* Figtree and Material Symbols Rounded, so apps get the fonts from style.css alone. */
+/* Figtree and Material Symbols Rounded, so apps get the fonts from style.css alone. The EVA and Cedar heading fonts load
+   only with their theme: applyTheme() or loadDisplayFont() adds them (displayFonts.ts). */
 @import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..24,400,0..1,0&display=swap');
 @import './reset.css';
 @import './primitives.css';
 @import './tokens.css';
 @import './colors.css';
 @import './shape.css';
+@import './display-type.css';
 @import './typography.css';
 
 body {

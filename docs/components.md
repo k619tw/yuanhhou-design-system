@@ -27,7 +27,7 @@ Component documentation for the DS - Components Figma file (`GLymoPHNnAmM4irCifF
 - **Icon rule:** an icon inside something already interactive is a Utility Icon (display only). An icon that triggers an action is an Icon Button.
 - **Icons** are chosen through instance swap properties (right panel); **slots** are only for free-form content (card image, accordion content, input trailing action).
 - **Color** binds only to the Tokens library (`02 Semantics`) and follows the pairing table in the rules file. All text pairs pass 4.5:1 in all six modes (Light, Dark, EVA Light, EVA Dark, Cedar Light, Cedar Dark).
-- **Type** uses the text styles `<Style>/Regular|Emphasized` (Figtree on web; Platform mode `iOS` switches to SF Pro).
+- **Type** uses the text styles `<Style>/Regular|Emphasized` (Figtree on web, with the brand's heading font for Large Title and Title 1 to 3: Noto Serif JP in EVA, Cormorant Garamond in Cedar; Platform mode `iOS` switches to SF Pro in every brand).
 - **States:** Pressed and Disabled are designed. Hover and Focus are not yet in Figma; implement focus as a 2px `--color-border-focus` outline.
 - **Sizes** use size tokens where they exist (icons: `size/icon/*`).
 - **Platform suffix in the name** tells you where a component can be used:
@@ -89,14 +89,14 @@ Width hugs the label. Both sizes get their height from padding plus the line hei
 ### Color tokens (Tokens library, `02 Semantics`)
 | Type / State | Fill | Outline | Label and icon |
 |---|---|---|---|
-| Primary / Default | `background/brand/primary` | none | `foreground/brand/on/primary` |
-| Primary / Pressed | `background/brand/primary-pressed` | none | `foreground/brand/on/primary` |
+| Primary / Default | `background/brand/primary` | none | `foreground/brand/on-primary` |
+| Primary / Pressed | `background/brand/primary-pressed` | none | `foreground/brand/on-primary` |
 | Secondary / Default | none | `border/brand` | `foreground/brand` |
 | Secondary / Pressed | `background/overlay` | `border/brand/pressed` | `foreground/brand` |
 | Tertiary / Default | none | none | `foreground/brand` |
 | Tertiary / Pressed | `background/overlay` | none | `foreground/brand` |
-| Alert / Default | `background/error/secondary` | none | `foreground/error/on/secondary` |
-| Alert / Pressed | `background/error/secondary-pressed` | none | `foreground/error/on/secondary` |
+| Alert / Default | `background/error/secondary` | none | `foreground/error/on-secondary` |
+| Alert / Pressed | `background/error/secondary-pressed` | none | `foreground/error/on-secondary` |
 | Any / Disabled | `background/disabled` (Primary, Alert) | `foreground/disabled` (Secondary) | `foreground/on-disabled` |
 
 ### Do
@@ -172,14 +172,14 @@ An interactive button that shows only an icon. Figma: page `Icon Button`, compon
 ### Color tokens
 | Type / State | Fill | Outline | Icon |
 |---|---|---|---|
-| Primary / Default | `background/brand/primary` | none | `foreground/brand/on/primary` |
-| Primary / Pressed | `background/brand/primary-pressed` | none | `foreground/brand/on/primary` |
+| Primary / Default | `background/brand/primary` | none | `foreground/brand/on-primary` |
+| Primary / Pressed | `background/brand/primary-pressed` | none | `foreground/brand/on-primary` |
 | Secondary / Default | none | `border/brand` | `foreground/brand` |
 | Secondary / Pressed | `background/overlay` | `border/brand/pressed` | `foreground/brand` |
 | Tertiary / Default | none | none | `foreground/brand` |
 | Tertiary / Pressed | `background/overlay` | none | `foreground/brand` |
-| Alert / Default | `background/error/primary` | none | `foreground/error/on/primary` |
-| Alert / Pressed | `background/error/primary-pressed` | none | `foreground/error/on/primary` |
+| Alert / Default | `background/error/primary` | none | `foreground/error/on-primary` |
+| Alert / Pressed | `background/error/primary-pressed` | none | `foreground/error/on-primary` |
 | Any / Disabled | `background/disabled` / none | `foreground/disabled` (Secondary) | `foreground/on-disabled` |
 
 ### Do
@@ -231,7 +231,7 @@ The set name is the Material Symbols ligature name, so `Utility Icon/search` map
 |---|---|
 | Size | Small (16, `size/icon/sm`), Medium (20, `size/icon/md`), Large (24, `size/icon/lg`) |
 
-The glyph color defaults to `foreground/primary`. In components it is overridden to match the surrounding text (for example `foreground/brand/on/primary` inside a Primary Button).
+The glyph color defaults to `foreground/primary`. In components it is overridden to match the surrounding text (for example `foreground/brand/on-primary` inside a Primary Button).
 
 ### Choosing a size
 | Context | Size |
@@ -808,7 +808,7 @@ import { Toggle } from '../components'
 Built on a native checkbox with `role="switch"`, so Off/On is `:checked` and Default/Disabled is `:disabled`; it works in forms and with `onChange`. The label is part of the click target.
 
 ### iOS: Toggle (iOS)
-Apple has a native switch, so there is no DS toggle on iOS (hard rule: native first); Figma shows the system switch, copied from Apple's iOS kit. Apple's green On track is replaced by `action/primary`, the brand control tint, so it follows the theme (brand blue in Light, purple in EVA Light, lime in EVA Dark). The Off track and the knob are what iOS draws and an app cannot recolor, so they are not DS tokens: `Labels/Tertiary` at 30% and `Grays/White`, both from the iOS System Components file. Figma: page `Toggle`, component set `Toggle (iOS)` (node `117:22`), 4 variants, `Platform` mode iOS.
+Apple has a native switch, so there is no DS toggle on iOS (hard rule: native first); Figma shows the system switch, copied from Apple's iOS kit. Apple's green On track is replaced by `action/primary`, the brand control tint, so it follows the theme (brand blue in Default, red in EVA, sand in Cedar). The Off track and the knob are what iOS draws and an app cannot recolor, so they are not DS tokens: `Labels/Tertiary` at 30% and `Grays/White`, both from the iOS System Components file. Figma: page `Toggle`, component set `Toggle (iOS)` (node `117:22`), 4 variants, `Platform` mode iOS.
 
 | Property | Values | Notes |
 |---|---|---|
@@ -864,12 +864,12 @@ Form {
     } footer: {
         Text("Use the email you signed up with.").dsTextFieldFooter()
     }
-    .listRowBackground(Rectangle().fill(DSColor.backgroundPrimary))
+    .listRowBackground(Rectangle().fill(DSColor.backgroundGroupedSecondary))
 }
 .scrollContentBackground(.hidden)
-.background(DSColor.backgroundSecondary)
+.background(DSColor.backgroundGroupedPrimary)
 ```
-SwiftUI draws the corners, separators and spacing itself; the tokens come from the page background (`.scrollContentBackground(.hidden)` and `.background(DSColor.backgroundSecondary)`), the row background (`.listRowBackground`) and the row modifiers. The demo app wraps the two backgrounds as `dsListBackground()` and `dsListRowBackground()`; they are not in the package.
+SwiftUI draws the corners, separators and spacing itself; the tokens come from the page background (`.scrollContentBackground(.hidden)` and `.background(DSColor.backgroundGroupedPrimary)`), the row background (`.listRowBackground` with `DSColor.backgroundGroupedSecondary`) and the row modifiers. The grouped pair works like Apple's grouped backgrounds: the page is one step below the rows in every theme and mode. The demo app wraps the two backgrounds as `dsListBackground()` and `dsListRowBackground()`; they are not in the package.
 
 ### Related
 [Input](#input) · [Toggle](#toggle)
@@ -926,7 +926,7 @@ Group helper: `foreground/secondary`; in Error `foreground/error`.
 - Don't use a Checkbox for mutually exclusive options (use Radio).
 - Don't use Mixed as a third answer for a single option.
 - Don't rely on color alone for Error; show the message in the helper text.
-- Don't put a foreground on the checked box other than `background/primary`: `action/primary` is lime in EVA Dark, so white would vanish.
+- Don't put a foreground on the checked box other than `background/primary`: `action/primary` is a light step in Cedar Dark (white on it is 2.1:1) and in Default Dark and EVA Dark (3.0:1), so white would fail.
 
 ### Accessibility
 - Native `<input type="checkbox">` inside a `<label>`; Space toggles it. Mixed sets `indeterminate`, which exposes `aria-checked="mixed"`.
@@ -1263,7 +1263,7 @@ Apple has a native disclosure group, so there is no custom accordion on iOS (nat
 | Part | Value / token |
 |---|---|
 | Header | height 52 with the separator, padding 16 horizontal (`spacing/200`); label `Body 1/Regular`, `foreground/primary` |
-| Chevron | SF Symbol glyph in `Body 2/Emphasized` (15 pt Semibold), `action/secondary`; `foreground/disabled` when Disabled. `action/secondary` is 2.1:1 against `background/primary` in Light (4.2 Dark, 3.0 EVA Light, 10.7 EVA Dark, 10.4 Cedar Light, 5.8 Cedar Dark), below the 3:1 used for UI icons. Reviewed with an accessibility specialist and accepted. In SwiftUI this is the one thing the style changes, because the system chevron cannot be recolored |
+| Chevron | SF Symbol glyph in `Body 2/Emphasized` (15 pt Semibold), `action/secondary`; `foreground/disabled` when Disabled. `action/secondary` is 2.1:1 against `background/primary` in Light (4.2 Dark, 2.0 EVA Light, 5.8 EVA Dark, 10.4 Cedar Light, 5.8 Cedar Dark), below the 3:1 used for UI icons. Reviewed with an accessibility specialist and accepted. In SwiftUI this is the one thing the style changes, because the system chevron cannot be recolored |
 | Content | text row aligned with the label (16 padding), no top padding, `spacing/150` bottom padding, `Body 2/Regular`, `foreground/secondary` |
 | Separator | 1 (`border/width/thin`), inset 16, `border/primary` |
 

@@ -51,8 +51,8 @@ private var repoRoot: URL {
     /// The text pairs in the `design-system-rules.md` pairing table.
     @Test func statusPairsPassTextContrast() throws {
         for status in statuses {
-            try checkContrast("foreground/\(status)/on/primary", on: "background/\(status)/primary", minimum: 4.5)
-            try checkContrast("foreground/\(status)/on/secondary", on: "background/\(status)/secondary", minimum: 4.5)
+            try checkContrast("foreground/\(status)/on-primary", on: "background/\(status)/primary", minimum: 4.5)
+            try checkContrast("foreground/\(status)/on-secondary", on: "background/\(status)/secondary", minimum: 4.5)
         }
     }
 
@@ -72,7 +72,7 @@ private var repoRoot: URL {
                 try checkContrast("foreground/accent/\(hue)", on: surface, minimum: 4.5)
                 try checkContrast("foreground/accent/\(hue)/bolder", on: surface, minimum: 7)
             }
-            try checkContrast("foreground/accent/on/bolder", on: "background/accent/\(hue)/bolder", minimum: 4.5)
+            try checkContrast("foreground/accent/on-bolder", on: "background/accent/\(hue)/bolder", minimum: 4.5)
             for surface in ["background/primary", "background/secondary"] {
                 try checkContrast("border/accent/\(hue)", on: surface, minimum: 3)
             }

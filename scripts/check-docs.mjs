@@ -11,7 +11,7 @@
  *   - Swift: every `DSSomething` type and `.dsSomething` modifier or style is declared in the YuanhhouDSKit package
  *     (a name ending in `.swift` must be a file under ios/);
  *   - CSS: every `--color-*`, `--radius-*`, `--spacing-*`, ... custom property is defined in web/src;
- *   - Tokens: every colour path (`background/primary`, `color/foreground/brand/on/primary`) is in tokens/colors.json.
+ *   - Tokens: every colour path (`background/primary`, `color/foreground/brand/on-primary`) is in tokens/colors.json.
  * Names with a placeholder such as `<role>` are skipped.
  *
  * Usage: node scripts/check-docs.mjs */

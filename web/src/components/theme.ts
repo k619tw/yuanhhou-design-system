@@ -1,14 +1,18 @@
+import { loadDisplayFont } from './displayFonts'
+
 export type ThemeBrand = 'default' | 'eva' | 'cedar'
 
 let stopFollowing: (() => void) | undefined
 
 /**
  * Applies a brand palette to the page and keeps it in step with the device's Light or Dark setting,
- * like `.dsTheme(_:)` on iOS. Call it once when the app starts. Returns a function that stops following.
- * To force one mode instead, set `data-theme` on `<html>` yourself.
+ * like `.dsTheme(_:)` on iOS, and loads the brand's heading font. Call it once when the app starts. Returns a
+ * function that stops following. To force one mode instead, set `data-theme` on `<html>` yourself and call
+ * `loadDisplayFont(brand)`.
  */
 export function applyTheme(brand: ThemeBrand = 'default'): () => void {
   stopFollowing?.()
+  loadDisplayFont(brand)
   const dark = window.matchMedia('(prefers-color-scheme: dark)')
   const update = () => {
     const appearance = dark.matches ? 'dark' : 'light'

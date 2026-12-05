@@ -26,7 +26,7 @@ applyTheme() // once when the app starts; or applyTheme('eva'), applyTheme('ceda
 ```
 `applyTheme` sets the brand and follows the device's Light or Dark setting, like `.dsTheme(_:)` on iOS. To force one mode, set `data-theme` on `<html>` instead: `light`, `dark`, `eva-light`, `eva-dark`, `cedar-light`, `cedar-dark`.
 
-React 19 is a peer dependency. `style.css` loads Figtree and Material Symbols Rounded from Google Fonts, so there is nothing to add to the page.
+React 19 is a peer dependency. `style.css` loads Figtree and Material Symbols Rounded from Google Fonts, so there is nothing to add to the page. EVA and Cedar headings use their own font (Noto Serif JP; Cormorant Garamond with BIZ UDPMincho for Japanese): `applyTheme('eva')` loads it, and if you set `data-theme` yourself, call `loadDisplayFont('eva')` too. Only that brand's font loads. The heading styles (bare `h1` to `h3` and `.text-large-title`, `.text-title-1` to `-3`) set `--typography-font-family-display`; the body and UI classes set `--typography-font-family`. An area drawn in another font (a mock of another product) sets both variables on its container.
 
 ### Trying kit changes before they are published
 Install a packed file: `npm pack` in `web/` builds `lib/` and writes `yuanhhou-ds-<version>.tgz`, then run `npm install path/to/that.tgz` in the app. Or run `npm run build:lib` and then `npm install --install-links ../path/to/web`, which copies the package. Repeat either after each kit change.
