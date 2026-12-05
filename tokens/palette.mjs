@@ -107,7 +107,8 @@ export const accentMapping = {
 const statuses = ['brand', 'info', 'success', 'warning', 'error', 'promote']
 function pairs() {
   const list = []
-  for (const bg of ['background/primary', 'background/secondary']) {
+  // The grouped list surfaces (iOS List and Form) carry the same text as the page and its cards.
+  for (const bg of ['background/primary', 'background/secondary', 'background/grouped-primary', 'background/grouped-secondary']) {
     for (const fg of ['foreground/primary', 'foreground/secondary', 'foreground/hero', 'action/primary', ...statuses.map((s) => `foreground/${s}`)]) list.push([fg, bg, 4.5])
     for (const b of ['border/tertiary', 'border/focus', ...statuses.map((s) => `border/${s}`)]) list.push([b, bg, 3])
   }

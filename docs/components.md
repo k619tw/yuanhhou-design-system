@@ -864,12 +864,12 @@ Form {
     } footer: {
         Text("Use the email you signed up with.").dsTextFieldFooter()
     }
-    .listRowBackground(Rectangle().fill(DSColor.backgroundPrimary))
+    .listRowBackground(Rectangle().fill(DSColor.backgroundGroupedSecondary))
 }
 .scrollContentBackground(.hidden)
-.background(DSColor.backgroundSecondary)
+.background(DSColor.backgroundGroupedPrimary)
 ```
-SwiftUI draws the corners, separators and spacing itself; the tokens come from the page background (`.scrollContentBackground(.hidden)` and `.background(DSColor.backgroundSecondary)`), the row background (`.listRowBackground`) and the row modifiers. The demo app wraps the two backgrounds as `dsListBackground()` and `dsListRowBackground()`; they are not in the package.
+SwiftUI draws the corners, separators and spacing itself; the tokens come from the page background (`.scrollContentBackground(.hidden)` and `.background(DSColor.backgroundGroupedPrimary)`), the row background (`.listRowBackground` with `DSColor.backgroundGroupedSecondary`) and the row modifiers. The grouped pair works like Apple's grouped backgrounds: the page is one step below the rows in every theme and mode. The demo app wraps the two backgrounds as `dsListBackground()` and `dsListRowBackground()`; they are not in the package.
 
 ### Related
 [Input](#input) · [Toggle](#toggle)

@@ -150,15 +150,16 @@ private struct HomeRow: View {
 }
 
 extension View {
-    /// List container in `background/secondary`, like iOS grouped lists, using the current theme.
+    /// List page in `background/grouped-primary`, like `systemGroupedBackground`, using the current theme.
     func dsListBackground() -> some View {
         scrollContentBackground(.hidden)
-            .background(DSColor.backgroundSecondary)
+            .background(DSColor.backgroundGroupedPrimary)
     }
 
-    /// Rows in `background/primary`. Apply to each `Section` of a themed list.
+    /// Rows in `background/grouped-secondary`, like `secondarySystemGroupedBackground`. Apply to each `Section` of a
+    /// themed list.
     func dsListRowBackground() -> some View {
-        listRowBackground(Rectangle().fill(DSColor.backgroundPrimary))
+        listRowBackground(Rectangle().fill(DSColor.backgroundGroupedSecondary))
     }
 }
 

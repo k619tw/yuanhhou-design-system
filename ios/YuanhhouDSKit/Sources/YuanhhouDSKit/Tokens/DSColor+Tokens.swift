@@ -109,10 +109,10 @@ public nonisolated extension DSColor {
     static let foregroundPromoteOnPrimary = DSColor("color/foreground/promote/on-primary", light: "18191C", dark: "18191C", evaLight: "FFFFFF", evaDark: "FFFFFF", cedarLight: "FAF6F3", cedarDark: "1D1813")
     /// `color/foreground/disabled`
     static let foregroundDisabled = DSColor("color/foreground/disabled", light: "B1B3B6", dark: "6E6F73", evaLight: "B1B3B6", evaDark: "6E6F73", cedarLight: "46392C", cedarDark: "615242")
-    /// `color/foreground/promote/on-secondary`
-    static let foregroundPromoteOnSecondary = DSColor("color/foreground/promote/on-secondary", light: "5D0194", dark: "5D0194", evaLight: "400568", evaDark: "E7D5FE", cedarLight: "491436", cedarDark: "FFCFE9")
     /// `color/foreground/on-disabled`
     static let foregroundOnDisabled = DSColor("color/foreground/on-disabled", light: "535458", dark: "3A3C3F", evaLight: "535458", evaDark: "3A3C3F", cedarLight: "30271E", cedarDark: "BDB1A5")
+    /// `color/foreground/promote/on-secondary`
+    static let foregroundPromoteOnSecondary = DSColor("color/foreground/promote/on-secondary", light: "5D0194", dark: "5D0194", evaLight: "400568", evaDark: "E7D5FE", cedarLight: "491436", cedarDark: "FFCFE9")
     /// `color/action/primary`
     static let actionPrimary = DSColor("color/action/primary", light: "2C6ECB", dark: "5395F6", evaLight: "DF0526", evaDark: "FE5E5B", cedarLight: "46392C", cedarDark: "BDB1A5")
     /// `color/action/secondary`
@@ -273,12 +273,16 @@ public nonisolated extension DSColor {
     static let backgroundAccentGrayBolder = DSColor("color/background/accent/gray/bolder", light: "6E6F73", dark: "939599", evaLight: "6E6F73", evaDark: "939599", cedarLight: "6E6F73", cedarDark: "939599")
     /// `color/foreground/accent/gray`
     static let foregroundAccentGray = DSColor("color/foreground/accent/gray", light: "535458", dark: "B1B3B6", evaLight: "535458", evaDark: "B1B3B6", cedarLight: "535458", cedarDark: "B1B3B6")
-    /// `color/foreground/accent/on-bolder`
-    static let foregroundAccentOnBolder = DSColor("color/foreground/accent/on-bolder", light: "FFFFFF", dark: "27292C", evaLight: "FFFFFF", evaDark: "27292C", cedarLight: "FFFFFF", cedarDark: "27292C")
     /// `color/foreground/accent/gray/bolder`
     static let foregroundAccentGrayBolder = DSColor("color/foreground/accent/gray/bolder", light: "3A3C3F", dark: "DADCE1", evaLight: "3A3C3F", evaDark: "DADCE1", cedarLight: "3A3C3F", cedarDark: "DADCE1")
+    /// `color/foreground/accent/on-bolder`
+    static let foregroundAccentOnBolder = DSColor("color/foreground/accent/on-bolder", light: "FFFFFF", dark: "27292C", evaLight: "FFFFFF", evaDark: "27292C", cedarLight: "FFFFFF", cedarDark: "27292C")
     /// `color/border/accent/gray`
     static let borderAccentGray = DSColor("color/border/accent/gray", light: "6E6F73", dark: "939599", evaLight: "6E6F73", evaDark: "939599", cedarLight: "6E6F73", cedarDark: "939599")
+    /// `color/background/grouped-primary`
+    static let backgroundGroupedPrimary = DSColor("color/background/grouped-primary", light: "F5F7FC", dark: "000000", evaLight: "FEF5F4", evaDark: "3C0104", cedarLight: "F6F0EA", cedarDark: "1D1813")
+    /// `color/background/grouped-secondary`
+    static let backgroundGroupedSecondary = DSColor("color/background/grouped-secondary", light: "FFFFFF", dark: "18191C", evaLight: "FFFFFF", evaDark: "590109", cedarLight: "FAF6F3", cedarDark: "30271E")
 }
 
 public nonisolated extension DSColor {
@@ -337,8 +341,8 @@ public nonisolated extension DSColor {
         foregroundPromote,
         foregroundPromoteOnPrimary,
         foregroundDisabled,
-        foregroundPromoteOnSecondary,
         foregroundOnDisabled,
+        foregroundPromoteOnSecondary,
         actionPrimary,
         actionSecondary,
         borderPrimary,
@@ -419,8 +423,10 @@ public nonisolated extension DSColor {
         backgroundAccentGraySubtle,
         backgroundAccentGrayBolder,
         foregroundAccentGray,
-        foregroundAccentOnBolder,
         foregroundAccentGrayBolder,
+        foregroundAccentOnBolder,
         borderAccentGray,
+        backgroundGroupedPrimary,
+        backgroundGroupedSecondary,
     ]
 }

@@ -433,14 +433,6 @@
       "Cedar Light": "46392C",
       "Cedar Dark": "615242"
     },
-    "color/foreground/promote/on-secondary": {
-      "Light": "5D0194",
-      "Dark": "5D0194",
-      "EVA Light": "400568",
-      "EVA Dark": "E7D5FE",
-      "Cedar Light": "491436",
-      "Cedar Dark": "FFCFE9"
-    },
     "color/foreground/on-disabled": {
       "Light": "535458",
       "Dark": "3A3C3F",
@@ -448,6 +440,14 @@
       "EVA Dark": "3A3C3F",
       "Cedar Light": "30271E",
       "Cedar Dark": "BDB1A5"
+    },
+    "color/foreground/promote/on-secondary": {
+      "Light": "5D0194",
+      "Dark": "5D0194",
+      "EVA Light": "400568",
+      "EVA Dark": "E7D5FE",
+      "Cedar Light": "491436",
+      "Cedar Dark": "FFCFE9"
     },
     "color/action/primary": {
       "Light": "2C6ECB",
@@ -1089,14 +1089,6 @@
       "Cedar Light": "535458",
       "Cedar Dark": "B1B3B6"
     },
-    "color/foreground/accent/on-bolder": {
-      "Light": "FFFFFF",
-      "Dark": "27292C",
-      "EVA Light": "FFFFFF",
-      "EVA Dark": "27292C",
-      "Cedar Light": "FFFFFF",
-      "Cedar Dark": "27292C"
-    },
     "color/foreground/accent/gray/bolder": {
       "Light": "3A3C3F",
       "Dark": "DADCE1",
@@ -1105,6 +1097,14 @@
       "Cedar Light": "3A3C3F",
       "Cedar Dark": "DADCE1"
     },
+    "color/foreground/accent/on-bolder": {
+      "Light": "FFFFFF",
+      "Dark": "27292C",
+      "EVA Light": "FFFFFF",
+      "EVA Dark": "27292C",
+      "Cedar Light": "FFFFFF",
+      "Cedar Dark": "27292C"
+    },
     "color/border/accent/gray": {
       "Light": "6E6F73",
       "Dark": "939599",
@@ -1112,6 +1112,22 @@
       "EVA Dark": "939599",
       "Cedar Light": "6E6F73",
       "Cedar Dark": "939599"
+    },
+    "color/background/grouped-primary": {
+      "Light": "F5F7FC",
+      "Dark": "000000",
+      "EVA Light": "FEF5F4",
+      "EVA Dark": "3C0104",
+      "Cedar Light": "F6F0EA",
+      "Cedar Dark": "1D1813"
+    },
+    "color/background/grouped-secondary": {
+      "Light": "FFFFFF",
+      "Dark": "18191C",
+      "EVA Light": "FFFFFF",
+      "EVA Dark": "590109",
+      "Cedar Light": "FAF6F3",
+      "Cedar Dark": "30271E"
     }
   },
   "radii": {
