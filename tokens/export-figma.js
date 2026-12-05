@@ -1,4 +1,5 @@
-// Read-only Figma Plugin API script that exports the `02 Semantics` colors and corner radii as tokens/colors.json.
+// Read-only Figma Plugin API script that exports the `02 Semantics` colors, corner radii and heading fonts as
+// tokens/colors.json.
 // Run it with the Figma MCP `use_figma` tool on the Tokens file (5iR1wP3qoTT4uD6d20ekVv), save the returned
 // JSON as tokens/colors.json, then run `node tokens/generate.mjs`.
 const order = ['Light', 'Dark', 'EVA Light', 'EVA Dark', 'Cedar Light', 'Cedar Dark']
@@ -54,12 +55,20 @@ for (const id of semantics.variableIds) {
   if (variable.resolvedType !== 'FLOAT' || !variable.name.startsWith('radius/')) continue
   radii[variable.name] = Object.fromEntries(modes.map((m) => [m.name, resolveFloat(variable, m.modeId)]))
 }
+// Heading fonts (`font/*`, strings) follow the brand: family and weights per mode. Web only; iOS keeps the system font.
+const fonts = {}
+for (const id of semantics.variableIds) {
+  const variable = byId[id]
+  if (variable.resolvedType !== 'STRING' || !variable.name.startsWith('font/')) continue
+  fonts[variable.name] = Object.fromEntries(modes.map((m) => [m.name, resolveFloat(variable, m.modeId)]))
+}
 return JSON.stringify(
   {
     source: 'Figma Tokens file 5iR1wP3qoTT4uD6d20ekVv, collection 02 Semantics. Export with tokens/export-figma.js; do not edit by hand.',
     modes: order,
     colors,
     radii,
+    fonts,
   },
   null,
   2,

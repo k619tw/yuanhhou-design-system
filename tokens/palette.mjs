@@ -3,7 +3,8 @@
 // collection `01 Primitives`). Every brand, semantic and accent colour aliases these values.
 //
 // Every hue is built in OKLCH at the same relative luminance per step, so a step pairing gives the same contrast in
-// every hue. Purple and lime carry more chroma (the EVA violet and neon); gray and sand are near-neutrals.
+// every hue. Purple, lime and red carry more chroma (red is EVA's brand and every theme's error red); gray and sand
+// are near-neutrals.
 // Accents use one fixed step mapping, the same in every brand:
 //   Light: subtler 100, subtle 200, bolder 500, text 600, bolder text 700, border 500
 //   Dark:  subtler 900, subtle 800, bolder 400, text 300, bolder text 200, border 400
@@ -35,7 +36,7 @@ const hues = {
   lime: [128, 'neon'],
   yellow: [88, 'standard'],
   orange: [48, 'standard'],
-  red: [25, 'standard'],
+  red: [25, 'vivid'],
   magenta: [345, 'standard'],
   purple: [305, 'vivid'],
   gray: [265, 'gray'],
@@ -111,17 +112,17 @@ function pairs() {
     for (const b of ['border/tertiary', 'border/focus', ...statuses.map((s) => `border/${s}`)]) list.push([b, bg, 3])
   }
   for (const s of statuses) {
-    for (const bg of ['primary', 'primary-pressed']) list.push([`foreground/${s}/on/primary`, `background/${s}/${bg}`, 4.5])
-    for (const bg of ['secondary', 'secondary-pressed']) list.push([`foreground/${s}/on/secondary`, `background/${s}/${bg}`, 4.5])
+    for (const bg of ['primary', 'primary-pressed']) list.push([`foreground/${s}/on-primary`, `background/${s}/${bg}`, 4.5])
+    for (const bg of ['secondary', 'secondary-pressed']) list.push([`foreground/${s}/on-secondary`, `background/${s}/${bg}`, 4.5])
   }
-  for (const bg of ['background/inverted-primary', 'background/inverted-secondary']) for (const fg of ['foreground/inverted/primary', 'foreground/inverted/secondary']) list.push([fg, bg, 4.5])
+  for (const bg of ['background/inverted-primary', 'background/inverted-secondary']) for (const fg of ['foreground/inverted-primary', 'foreground/inverted-secondary']) list.push([fg, bg, 4.5])
   list.push(['background/primary', 'action/primary', 3])
   for (const hue of accentHues) {
     for (const bg of ['background/primary', 'background/secondary', `background/accent/${hue}/subtler`, `background/accent/${hue}/subtle`]) {
       list.push([`foreground/accent/${hue}`, bg, 4.5])
       list.push([`foreground/accent/${hue}/bolder`, bg, 7])
     }
-    list.push(['foreground/accent/on/bolder', `background/accent/${hue}/bolder`, 4.5])
+    list.push(['foreground/accent/on-bolder', `background/accent/${hue}/bolder`, 4.5])
     for (const bg of ['background/primary', 'background/secondary']) list.push([`border/accent/${hue}`, bg, 3])
   }
   return list

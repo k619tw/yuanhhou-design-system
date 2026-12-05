@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // Generates the theme token files for both platforms from tokens/colors.json (the Figma `02 Semantics`
-// export: colors and the brand corner radii), so web and iOS cannot drift apart.
+// export: colors, the brand corner radii and the brand heading fonts), so web and iOS cannot drift apart.
 //
-//   node tokens/generate.mjs          write colors.css, shape.css, DSColor+Tokens.swift and DSShape+Tokens.swift
+//   node tokens/generate.mjs          write colors.css, shape.css, display-type.css, displayFonts.ts,
+//                                     DSColor+Tokens.swift and DSShape+Tokens.swift
 //   node tokens/generate.mjs --check  exit 1 if any file is out of date (for CI)
 
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -10,7 +11,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
-const { modes, colors, radii } = JSON.parse(readFileSync(join(root, 'tokens/colors.json'), 'utf8'))
+const { modes, colors, radii, fonts } = JSON.parse(readFileSync(join(root, 'tokens/colors.json'), 'utf8'))
 
 // Figma mode -> CSS data-theme, color-scheme, Swift DSColor argument label.
 const modeInfo = {
@@ -124,11 +125,105 @@ function shapeSwift() {
   ].join('\n')
 }
 
+// Heading fonts (web only: iOS always uses the system font). `font/family/display` and its weights apply to the
+// styles below, as in Figma (their text styles bind the display variables); `font/family/display-ja` and the `-ja`
+// weights apply under lang="ja". A family already in the base stack (tokens.css) needs no web font.
+const displayStyles = ['large-title', 'title-1', 'title-2', 'title-3']
+const weightNumber = { Thin: 100, ExtraLight: 200, Light: 300, Regular: 400, Medium: 500, SemiBold: 600, Bold: 700, ExtraBold: 800, Black: 900 }
+const baseStack = readFileSync(join(root, 'web/src/styles/tokens.css'), 'utf8').match(/--typography-font-family:\s*([^;]+);/)[1]
+const inBase = (family) => baseStack.includes(`'${family}'`)
+const font = (name, mode) => {
+  const value = fonts?.[`font/${name}`]?.[mode]
+  if (value === undefined) throw new Error(`Missing font/${name} for ${mode} in tokens/colors.json`)
+  return value
+}
+const weight = (name, mode) => {
+  const n = weightNumber[font(name, mode)]
+  if (!n) throw new Error(`Unknown font style "${font(name, mode)}" in font/${name} (${mode})`)
+  return n
+}
+const stack = (...families) => {
+  const own = families.filter((f, i) => !inBase(f) && families.indexOf(f) === i)
+  return own.length ? `${own.map((f) => `'${f}'`).join(', ')}, var(--typography-font-family)` : 'var(--typography-font-family)'
+}
+const fontLines = (family, regular, emphasized) => [
+  `  --typography-font-family-display: ${family};`,
+  `  --typography-display-weight-regular: ${regular};`,
+  `  --typography-display-weight-emphasized: ${emphasized};`,
+  ...displayStyles.flatMap((style) => [`  --typography-${style}-weight-regular: ${regular};`, `  --typography-${style}-weight-emphasized: ${emphasized};`]),
+]
+
+function displayCss() {
+  const blocks = modes.flatMap((mode) => {
+    const { theme } = modeInfo[mode]
+    const latin = font('family/display', mode)
+    const ja = font('family/display-ja', mode)
+    const out = [`${mode === 'Light' ? `:root,\n[data-theme='${theme}']` : `[data-theme='${theme}']`} {\n${fontLines(stack(latin, ja), weight('weight/display-regular', mode), weight('weight/display-emphasized', mode)).join('\n')}\n}`]
+    const jaRegular = weight('weight/display-ja-regular', mode)
+    const jaEmphasized = weight('weight/display-ja-emphasized', mode)
+    const jaDiffers = (ja !== latin && !inBase(ja)) || jaRegular !== weight('weight/display-regular', mode) || jaEmphasized !== weight('weight/display-emphasized', mode)
+    if (jaDiffers) {
+      const selector = mode === 'Light' ? `:root:not([data-theme]):lang(ja),\n[data-theme='${theme}']:lang(ja)` : `[data-theme='${theme}']:lang(ja)`
+      out.push(`${selector} {\n${fontLines(stack(ja), jaRegular, jaEmphasized).join('\n')}\n}`)
+    }
+    return out
+  })
+  const comment = header.replace('the colors', 'the heading fonts').split('\n').map((l) => ` * ${l}`).join('\n')
+  return `/*\n${comment}\n *\n * Heading font per brand, for ${displayStyles.join(', ')} (typography.css). Body and UI text keep\n * --typography-font-family. Japanese text (lang="ja") takes the Japanese family and weights. Load the web font with\n * loadDisplayFont() (applyTheme() does it); iOS always uses the system font.\n */\n${blocks.join('\n\n')}\n`
+}
+
+// The Google Fonts stylesheet per brand: each family not in the base stack, with the weights its modes use.
+function displayFontsTs() {
+  const brands = {}
+  for (const mode of modes) {
+    const brand = mode.includes(' ') ? mode.split(' ')[0].toLowerCase() : 'default'
+    const add = (family, ...weights) => {
+      if (inBase(family)) return
+      const families = (brands[brand] ??= {})
+      families[family] = [...new Set([...(families[family] ?? []), ...weights])].sort((a, b) => a - b)
+    }
+    add(font('family/display', mode), weight('weight/display-regular', mode), weight('weight/display-emphasized', mode))
+    add(font('family/display-ja', mode), weight('weight/display-ja-regular', mode), weight('weight/display-ja-emphasized', mode))
+  }
+  const hrefs = Object.entries(brands).map(([brand, families]) => {
+    const query = Object.entries(families).map(([family, weights]) => `family=${family.replaceAll(' ', '+')}:wght@${weights.join(';')}`).join('&')
+    return `  ${brand}: 'https://fonts.googleapis.com/css2?${query}&display=swap',`
+  })
+  return [
+    ...header.replace('the colors', 'the heading fonts').split('\n').map((l) => `// ${l}`),
+    '',
+    "import type { ThemeBrand } from './theme'",
+    '',
+    '/** The Google Fonts stylesheet with each brand\'s heading font (`font/family/display`). Default uses Figtree from style.css. */',
+    'export const displayFontHref: Partial<Record<ThemeBrand, string>> = {',
+    ...hrefs,
+    '}',
+    '',
+    '/**',
+    ' * Adds the brand\'s heading font stylesheet to the page, once. Only that brand\'s fonts load, and font files download',
+    ' * only for the glyphs a page shows. applyTheme() calls it; call it yourself if you set `data-theme` on `<html>`.',
+    ' */',
+    'export function loadDisplayFont(brand: ThemeBrand): void {',
+    '  const href = displayFontHref[brand]',
+    '  if (!href || typeof document === \'undefined\') return',
+    '  if (document.head.querySelector(`link[data-ds-display-font="${brand}"]`)) return',
+    "  const link = document.createElement('link')",
+    "  link.rel = 'stylesheet'",
+    '  link.href = href',
+    '  link.dataset.dsDisplayFont = brand',
+    '  document.head.append(link)',
+    '}',
+    '',
+  ].join('\n')
+}
+
 const outputs = [
   ['web/src/styles/colors.css', css()],
   ['ios/YuanhhouDSKit/Sources/YuanhhouDSKit/Tokens/DSColor+Tokens.swift', swift()],
   ['web/src/styles/shape.css', shapeCss()],
   ['ios/YuanhhouDSKit/Sources/YuanhhouDSKit/Tokens/DSShape+Tokens.swift', shapeSwift()],
+  ['web/src/styles/display-type.css', displayCss()],
+  ['web/src/components/displayFonts.ts', displayFontsTs()],
 ]
 
 const check = process.argv.includes('--check')
