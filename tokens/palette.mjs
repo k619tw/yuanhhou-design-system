@@ -118,6 +118,8 @@ function pairs() {
   }
   for (const bg of ['background/inverted-primary', 'background/inverted-secondary']) for (const fg of ['foreground/inverted-primary', 'foreground/inverted-secondary']) list.push([fg, bg, 4.5])
   list.push(['background/primary', 'action/primary', 3])
+  // The AI gradient carries icons and gradient text on the page and on cards, so each stop is held to text contrast.
+  for (const stop of ['ai/gradient/start', 'ai/gradient/end']) for (const bg of ['background/primary', 'background/secondary']) list.push([stop, bg, 4.5])
   for (const hue of accentHues) {
     for (const bg of ['background/primary', 'background/secondary', `background/accent/${hue}/subtler`, `background/accent/${hue}/subtle`]) {
       list.push([`foreground/accent/${hue}`, bg, 4.5])

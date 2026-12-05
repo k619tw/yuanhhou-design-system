@@ -5,7 +5,7 @@ The rule: when the same mistake happens twice, a machine checks for it from then
 ## Machine checks
 | Command | Fails when | The mistake it stops |
 |---|---|---|
-| `node tokens/generate.mjs --check` | a generated colour, shape or heading font file is out of date or edited by hand | generated files copied or edited by hand |
+| `node tokens/generate.mjs --check` | a generated colour, shape or font file is out of date or edited by hand | generated files copied or edited by hand |
 | `node tokens/palette.mjs --check` | a colour pair in `colors.json` is below WCAG AA in any of the six modes, or the primitives are stale | `action/primary` in Dark at 3.80:1 on `background/secondary` |
 | `node scripts/check-docs.mjs` | a Markdown file (not `CHANGELOG.md`) names a Swift type or modifier, a CSS variable or a colour token that the code does not have | docs describing Row (iOS) after it was removed, stale theme and accordion text, the demo app's list background modifiers taught as package API |
 | `node scripts/check-native-first.mjs` | a public SwiftUI view in the package is named after a control iOS already has, or has no reason in `docs/ios.md` ("Custom because ..." or "a native `X` ...") | a custom checkbox and radio, text field and accordion on iOS, each later replaced by the native control |

@@ -1,19 +1,19 @@
 # tokens
 
-One source for the theme tokens of both platforms, so web and iOS cannot drift apart: the semantic colors, the corner radii that follow the brand and the brand heading fonts (web).
+One source for the theme tokens of both platforms, so web and iOS cannot drift apart: the semantic colors, the corner radii that follow the brand and the brand fonts for text and headings (web).
 
 | File | What |
 |---|---|
-| `colors.json` | The Figma Tokens library, collection `02 Semantics`, in the six modes (Light, Dark, EVA Light, EVA Dark, Cedar Light, Cedar Dark): every color as hex `RRGGBB` or `RRGGBBAA`, every `radius/*` in points, and every `font/*` (heading font family and weights) as the Figma name |
+| `colors.json` | The Figma Tokens library, collection `02 Semantics`, in the six modes (Light, Dark, EVA Light, EVA Dark, Cedar Light, Cedar Dark): every color as hex `RRGGBB` or `RRGGBBAA`, every `radius/*` in points, and every `font/*` (text and heading font families and weights) as the Figma name |
 | `export-figma.js` | Read-only Figma Plugin API script that produces `colors.json` |
 | `palette.mjs` | The one colour palette every brand, semantic and accent colour aliases: eleven hues (`color/<hue>/<50-900>`) at the same relative luminance per step, plus white, black and alpha. `node tokens/palette.mjs` prints it and the WCAG AA audit of `colors.json` (all six modes); `--write` updates the colour primitives in `primitives.css` and `DSPrimitive.swift`; `--check` fails when they are out of date or a pair fails |
-| `generate.mjs` | Writes `web/src/styles/colors.css`, `web/src/styles/shape.css`, `web/src/styles/display-type.css`, `web/src/components/displayFonts.ts`, `DSColor+Tokens.swift` and `DSShape+Tokens.swift` (in `ios/YuanhhouDSKit/Sources/YuanhhouDSKit/Tokens/`) from `colors.json`. The heading fonts (`font/*`) are web only: iOS keeps the system font |
+| `generate.mjs` | Writes `web/src/styles/colors.css`, `web/src/styles/shape.css`, `web/src/styles/display-type.css`, `web/src/components/displayFonts.ts`, `DSColor+Tokens.swift` and `DSShape+Tokens.swift` (in `ios/YuanhhouDSKit/Sources/YuanhhouDSKit/Tokens/`) from `colors.json`. The fonts (`font/*`) are web only: iOS keeps the system font |
 
 ## Brand shape
 The semantic radii (`radius/control`, `card`, `dialog`, `sheet`, `pill`) have a value per mode, so each brand has its own corners: Default is round, EVA is sharp (0), Cedar is soft. Light and Dark of one brand match. On web they are CSS variables per `data-theme`; on iOS, `@Environment(\.dsShape)` returns them for the current `DSTheme`. `radius/none` is 0 everywhere and stays with the Dimension scale.
 
 ## Heading fonts
-`font/family/display` and `font/weight/display-regular|emphasized` set the font of the heading styles (Large Title, Title 1-3) per brand; `font/family/display-ja` and the `-ja` weights apply to Japanese (`lang="ja"`). `display-type.css` sets the CSS variables per `data-theme`, and `displayFonts.ts` builds each brand's Google Fonts link (families already in the base stack, such as Figtree, are skipped). iOS keeps the system font in every brand.
+`font/family/text` and `font/weight/text-regular|emphasized` set the font of body text and the text styles (Headline, Body, Button, Caption) per brand, as `--typography-font-family` and the weights of each style; `font/family/display` and `font/weight/display-regular|emphasized` do the same for the heading styles (Large Title, Title 1-3) as `--typography-font-family-display`. The `-ja` families and weights apply to Japanese (`lang="ja"`). `display-type.css` sets the CSS variables per `data-theme`, each stack ending in `--typography-font-family-system` (tokens.css), and `displayFonts.ts` builds each brand's Google Fonts link (families in the system stack or already loaded by style.css, such as Figtree, are skipped). iOS keeps the system font in every brand.
 
 ## When the colors, radii or fonts change in Figma
 1. Publish the Tokens library.

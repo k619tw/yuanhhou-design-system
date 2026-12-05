@@ -596,7 +596,7 @@
     "color/ai/gradient/start": {
       "Light": "2C6ECB",
       "Dark": "5395F6",
-      "EVA Light": "E67532",
+      "EVA Light": "B75104",
       "EVA Dark": "FF9963",
       "Cedar Light": "615242",
       "Cedar Dark": "BDB1A5"
@@ -1228,6 +1228,54 @@
       "EVA Dark": "Black",
       "Cedar Light": "Regular",
       "Cedar Dark": "Regular"
+    },
+    "font/family/text": {
+      "Light": "Figtree",
+      "Dark": "Figtree",
+      "EVA Light": "Noto Serif JP",
+      "EVA Dark": "Noto Serif JP",
+      "Cedar Light": "Cormorant Garamond",
+      "Cedar Dark": "Cormorant Garamond"
+    },
+    "font/family/text-ja": {
+      "Light": "Hiragino Sans",
+      "Dark": "Hiragino Sans",
+      "EVA Light": "Noto Serif JP",
+      "EVA Dark": "Noto Serif JP",
+      "Cedar Light": "BIZ UDPMincho",
+      "Cedar Dark": "BIZ UDPMincho"
+    },
+    "font/weight/text-regular": {
+      "Light": "Regular",
+      "Dark": "Regular",
+      "EVA Light": "Regular",
+      "EVA Dark": "Regular",
+      "Cedar Light": "Medium",
+      "Cedar Dark": "Medium"
+    },
+    "font/weight/text-emphasized": {
+      "Light": "SemiBold",
+      "Dark": "SemiBold",
+      "EVA Light": "Bold",
+      "EVA Dark": "Bold",
+      "Cedar Light": "SemiBold",
+      "Cedar Dark": "SemiBold"
+    },
+    "font/weight/text-ja-regular": {
+      "Light": "Regular",
+      "Dark": "Regular",
+      "EVA Light": "Regular",
+      "EVA Dark": "Regular",
+      "Cedar Light": "Regular",
+      "Cedar Dark": "Regular"
+    },
+    "font/weight/text-ja-emphasized": {
+      "Light": "SemiBold",
+      "Dark": "SemiBold",
+      "EVA Light": "Bold",
+      "EVA Dark": "Bold",
+      "Cedar Light": "Bold",
+      "Cedar Dark": "Bold"
     }
   }
 }

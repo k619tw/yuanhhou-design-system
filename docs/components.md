@@ -27,7 +27,7 @@ Component documentation for the DS - Components Figma file (`GLymoPHNnAmM4irCifF
 - **Icon rule:** an icon inside something already interactive is a Utility Icon (display only). An icon that triggers an action is an Icon Button.
 - **Icons** are chosen through instance swap properties (right panel); **slots** are only for free-form content (card image, accordion content, input trailing action).
 - **Color** binds only to the Tokens library (`02 Semantics`) and follows the pairing table in the rules file. All text pairs pass 4.5:1 in all six modes (Light, Dark, EVA Light, EVA Dark, Cedar Light, Cedar Dark).
-- **Type** uses the text styles `<Style>/Regular|Emphasized` (Figtree on web, with the brand's heading font for Large Title and Title 1 to 3: Noto Serif JP in EVA, Cormorant Garamond in Cedar; Platform mode `iOS` switches to SF Pro in every brand).
+- **Type** uses the text styles `<Style>/Regular|Emphasized`. On web every style follows the brand's fonts: Figtree in Default, Noto Serif JP in EVA, Cormorant Garamond (BIZ UDPMincho for Japanese) in Cedar, with heavier weights for Large Title and Title 1 to 3 in EVA. Platform mode `iOS` switches to SF Pro in every brand.
 - **States:** Pressed and Disabled are designed. Hover and Focus are not yet in Figma; implement focus as a 2px `--color-border-focus` outline.
 - **Sizes** use size tokens where they exist (icons: `size/icon/*`).
 - **Platform suffix in the name** tells you where a component can be used:

@@ -19,7 +19,7 @@ One Figma design system, implemented twice: React in `web/` and SwiftUI in `ios/
 ## Packages
 - Web: `@yuanhhou/ds` from `web/`, public on npm. A plain folder install crashes hook components in production builds; see `web/README.md`.
 - iOS: the Swift package `YuanhhouDSKit`, iOS 17 or later, added by Git URL through the root `Package.swift`. The demo app links `ios/YuanhhouDSKit` locally. Keep the two manifests in step (a package test checks the platform).
-- Colors and the brand corner radii for both, and the brand heading fonts for web, are generated from `tokens/colors.json` (see `tokens/README.md`). iOS keeps the system font in every brand.
+- Colors and the brand corner radii for both, and the brand fonts for web (text and headings), are generated from `tokens/colors.json` (see `tokens/README.md`). iOS keeps the system font in every brand.
 
 ## Rules that must hold
 - **Native first on every platform (hard rule):** before creating any component, look for the OS-level control: SwiftUI and the HIG on iOS, Material 3 and Compose on Android, the semantic HTML element on web. If one exists, do **not** build a component for that platform: use it, styled only through tokens, and show it in Figma as `<Component> (iOS)`, in the app's iOS System catalog and in `docs/ios.md`. Build custom only when there is no equivalent, and say why in `docs/ios.md`. iOS has no checkbox or radio: use `Toggle`, `Picker` and checkmark rows.
