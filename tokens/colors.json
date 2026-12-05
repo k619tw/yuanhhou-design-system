@@ -1089,14 +1089,6 @@
       "Cedar Light": "535458",
       "Cedar Dark": "B1B3B6"
     },
-    "color/foreground/accent/gray/bolder": {
-      "Light": "3A3C3F",
-      "Dark": "DADCE1",
-      "EVA Light": "3A3C3F",
-      "EVA Dark": "DADCE1",
-      "Cedar Light": "3A3C3F",
-      "Cedar Dark": "DADCE1"
-    },
     "color/foreground/accent/on-bolder": {
       "Light": "FFFFFF",
       "Dark": "27292C",
@@ -1104,6 +1096,14 @@
       "EVA Dark": "27292C",
       "Cedar Light": "FFFFFF",
       "Cedar Dark": "27292C"
+    },
+    "color/foreground/accent/gray/bolder": {
+      "Light": "3A3C3F",
+      "Dark": "DADCE1",
+      "EVA Light": "3A3C3F",
+      "EVA Dark": "DADCE1",
+      "Cedar Light": "3A3C3F",
+      "Cedar Dark": "DADCE1"
     },
     "color/border/accent/gray": {
       "Light": "6E6F73",

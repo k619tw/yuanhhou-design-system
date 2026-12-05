@@ -273,10 +273,10 @@ public nonisolated extension DSColor {
     static let backgroundAccentGrayBolder = DSColor("color/background/accent/gray/bolder", light: "6E6F73", dark: "939599", evaLight: "6E6F73", evaDark: "939599", cedarLight: "6E6F73", cedarDark: "939599")
     /// `color/foreground/accent/gray`
     static let foregroundAccentGray = DSColor("color/foreground/accent/gray", light: "535458", dark: "B1B3B6", evaLight: "535458", evaDark: "B1B3B6", cedarLight: "535458", cedarDark: "B1B3B6")
-    /// `color/foreground/accent/gray/bolder`
-    static let foregroundAccentGrayBolder = DSColor("color/foreground/accent/gray/bolder", light: "3A3C3F", dark: "DADCE1", evaLight: "3A3C3F", evaDark: "DADCE1", cedarLight: "3A3C3F", cedarDark: "DADCE1")
     /// `color/foreground/accent/on-bolder`
     static let foregroundAccentOnBolder = DSColor("color/foreground/accent/on-bolder", light: "FFFFFF", dark: "27292C", evaLight: "FFFFFF", evaDark: "27292C", cedarLight: "FFFFFF", cedarDark: "27292C")
+    /// `color/foreground/accent/gray/bolder`
+    static let foregroundAccentGrayBolder = DSColor("color/foreground/accent/gray/bolder", light: "3A3C3F", dark: "DADCE1", evaLight: "3A3C3F", evaDark: "DADCE1", cedarLight: "3A3C3F", cedarDark: "DADCE1")
     /// `color/border/accent/gray`
     static let borderAccentGray = DSColor("color/border/accent/gray", light: "6E6F73", dark: "939599", evaLight: "6E6F73", evaDark: "939599", cedarLight: "6E6F73", cedarDark: "939599")
 }
@@ -419,8 +419,8 @@ public nonisolated extension DSColor {
         backgroundAccentGraySubtle,
         backgroundAccentGrayBolder,
         foregroundAccentGray,
-        foregroundAccentGrayBolder,
         foregroundAccentOnBolder,
+        foregroundAccentGrayBolder,
         borderAccentGray,
     ]
 }
