@@ -4,6 +4,21 @@ Every release of the yuanhhou design system: the web package `@yuanhhou/ds`, the
 
 Versions follow [semantic versioning](https://semver.org): a breaking change (a removed or renamed component, property, token or API) is a major release, or a minor one while the version is 0.x; a new component, token or feature is a minor release; fixes and doc-only changes are a patch.
 
+## 1.4.0 · 2026-12-05
+
+All web text now follows the theme's font, not only headings, and the AI gradient keeps text contrast in EVA Light.
+
+### Added
+- Figma: the Tokens library has `font/family/text`, `font/family/text-ja` and the `font/weight/text-*` weights per mode, beside the heading ones. In DS - Components the Headline, Body, Button and Caption styles take them on Web (Platform `Web`), so switching the `02 Semantics` mode shows each theme's text font. Accept both library updates in your files.
+- Web: `--typography-text-weight-regular|emphasized` per theme, and `--typography-font-family-system`, the fallback stack under every theme font.
+
+### Changed
+- Web: body text, buttons, inputs, labels and the Headline, Body, Button and Caption styles use the theme's text font: Noto Serif JP (Regular and Bold) in EVA, Cormorant Garamond (Medium and SemiBold, with BIZ UDPMincho Regular and Bold for Japanese) in Cedar. Default keeps Figtree. `--typography-font-family` and every style's weights now change with `data-theme`, and `applyTheme()` or `loadDisplayFont()` loads the text weights with the heading ones. iOS keeps SF Pro in every theme.
+- Web: an element with `data-theme` re-applies its theme's text font, so a themed area inside a page gets its own font. An area drawn in another font still sets `--typography-font-family` and `--typography-font-family-display` on its container.
+
+### Fixed
+- All: `ai/gradient/start` in EVA Light is orange 500 (`#B75104`) instead of orange 400, so both AI gradient stops keep 4.5:1 on the blush page and on cards in every theme. The token audit now checks the AI gradient (1,290 pairs).
+
 ## 1.3.0 · 2026-12-05
 
 EVA becomes red and black, each theme gets its own heading font on the web, and new grouped list colours let iOS lists follow Apple's grouped backgrounds.
