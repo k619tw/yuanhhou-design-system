@@ -4,6 +4,21 @@ Every release of the yuanhhou design system: the web package `@yuanhhou/ds`, the
 
 Versions follow [semantic versioning](https://semver.org): a breaking change (a removed or renamed component, property, token or API) is a major release, or a minor one while the version is 0.x; a new component, token or feature is a minor release; fixes and doc-only changes are a patch.
 
+## 1.3.0 · 2026-12-05
+
+EVA becomes red and black, each theme gets its own heading font on the web, and new grouped list colours let iOS lists follow Apple's grouped backgrounds.
+
+### Added
+- Web: a heading font per theme. Large Title and Title 1 to 3 use Noto Serif JP (Bold and Black) in EVA and Cormorant Garamond (Medium and SemiBold) in Cedar, with BIZ UDPMincho for Japanese in Cedar; Default keeps Figtree. Body and UI text stay in Figtree. `applyTheme()` loads the active theme's Google Fonts; if you set `data-theme` yourself, call `loadDisplayFont(brand)`. New CSS variables per theme: `--typography-font-family-display` and `--typography-<style>-weight-regular|emphasized`. iOS keeps SF Pro in every theme.
+- All: `background/grouped-primary`, the page behind a grouped list or form, and `background/grouped-secondary`, its rows, like Apple's grouped backgrounds: the page sits one step below the rows in every theme and mode. Web `--color-background-grouped-primary` and `-secondary`, iOS `DSColor.backgroundGroupedPrimary` and `backgroundGroupedSecondary`. Use them for iOS `List` and `Form`.
+- Figma: the Tokens library has `font/family/display`, `font/family/display-ja` and the `font/weight/display-*` weights per mode. In DS - Components the heading text styles bind `typography/font-family-display` (Web: the theme's heading font and weights; iOS: SF Pro with Apple's weights), and List Section (iOS) uses the grouped colours. Accept both library updates in your files.
+
+### Changed
+- All: EVA is red and black. Light has a blush page (red 50) with white cards, Dark a maroon page (red 900) with red 800 cards; the brand is red (`#DF0526`), the focus ring orange, success lime and promote purple. EVA's brand and error share one red, so errors always show their icon and message.
+- All: the red hue is more vivid (red 500 `#DF0526`), so error and red accent colours look brighter in every theme. Each step keeps its luminance, so no contrast ratio changes.
+- All: every text, border and on-fill pair passes WCAG AA in all six modes (1,266 pairs checked, the grouped surfaces included).
+- Web: headings follow `--typography-font-family-display`. If part of a page uses another font, set both `--typography-font-family` and `--typography-font-family-display` on its container.
+
 ## 1.2.0 · 2026-11-28
 
 A `lock` Utility Icon that the Image Card note can show, slots for Image Card badges and Description List items in Figma, and a Toggle knob that follows `radius/full`.
