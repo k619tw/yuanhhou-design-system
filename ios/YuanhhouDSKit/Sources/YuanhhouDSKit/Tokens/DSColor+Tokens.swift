@@ -4,9 +4,9 @@
 
 public nonisolated extension DSColor {
     /// `color/background/primary`
-    static let backgroundPrimary = DSColor("color/background/primary", light: "FFFFFF", dark: "000000", evaLight: "FFFFFF", evaDark: "000000", cedarLight: "FAF6F3", cedarDark: "1D1813")
+    static let backgroundPrimary = DSColor("color/background/primary", light: "FFFFFF", dark: "000000", evaLight: "FEF5F4", evaDark: "3C0104", cedarLight: "FAF6F3", cedarDark: "1D1813")
     /// `color/background/secondary`
-    static let backgroundSecondary = DSColor("color/background/secondary", light: "F5F7FC", dark: "18191C", evaLight: "F5F7FC", evaDark: "18191C", cedarLight: "F6F0EA", cedarDark: "30271E")
+    static let backgroundSecondary = DSColor("color/background/secondary", light: "F5F7FC", dark: "18191C", evaLight: "FFFFFF", evaDark: "590109", cedarLight: "F6F0EA", cedarDark: "30271E")
     /// `color/background/inverted-primary`
     static let backgroundInvertedPrimary = DSColor("color/background/inverted-primary", light: "000000", dark: "FFFFFF", evaLight: "000000", evaDark: "FFFFFF", cedarLight: "1D1813", cedarDark: "FAF6F3")
     /// `color/background/inverted-secondary`
@@ -18,11 +18,11 @@ public nonisolated extension DSColor {
     /// `color/background/brand/primary`
     static let backgroundBrandPrimary = DSColor("color/background/brand/primary", light: "2C6ECB", dark: "2C6ECB", evaLight: "DF0526", evaDark: "DF0526", cedarLight: "615242", cedarDark: "BDB1A5")
     /// `color/background/brand/secondary`
-    static let backgroundBrandSecondary = DSColor("color/background/brand/secondary", light: "F3F7FE", dark: "F3F7FE", evaLight: "FEEDEC", evaDark: "590109", cedarLight: "F6F0EA", cedarDark: "46392C")
+    static let backgroundBrandSecondary = DSColor("color/background/brand/secondary", light: "F3F7FE", dark: "F3F7FE", evaLight: "FED2CE", evaDark: "7D0211", cedarLight: "F6F0EA", cedarDark: "46392C")
     /// `color/background/brand/primary-pressed`
     static let backgroundBrandPrimaryPressed = DSColor("color/background/brand/primary-pressed", light: "072755", dark: "072755", evaLight: "7D0211", evaDark: "7D0211", cedarLight: "46392C", cedarDark: "A19283")
     /// `color/background/brand/secondary-pressed`
-    static let backgroundBrandSecondaryPressed = DSColor("color/background/brand/secondary-pressed", light: "82B4FF", dark: "82B4FF", evaLight: "FED2CE", evaDark: "3C0104", cedarLight: "E4DBD2", cedarDark: "30271E")
+    static let backgroundBrandSecondaryPressed = DSColor("color/background/brand/secondary-pressed", light: "82B4FF", dark: "82B4FF", evaLight: "FF958E", evaDark: "AC021A", cedarLight: "E4DBD2", cedarDark: "30271E")
     /// `color/background/info/primary`
     static let backgroundInfoPrimary = DSColor("color/background/info/primary", light: "2C6ECB", dark: "2C6ECB", evaLight: "2C6ECB", evaDark: "2C6ECB", cedarLight: "0A3A7A", cedarDark: "82B4FF")
     /// `color/background/info/secondary`
@@ -50,11 +50,11 @@ public nonisolated extension DSColor {
     /// `color/background/error/primary`
     static let backgroundErrorPrimary = DSColor("color/background/error/primary", light: "DF0526", dark: "DF0526", evaLight: "DF0526", evaDark: "DF0526", cedarLight: "7D0211", cedarDark: "FF958E")
     /// `color/background/error/secondary`
-    static let backgroundErrorSecondary = DSColor("color/background/error/secondary", light: "FEEDEC", dark: "FEEDEC", evaLight: "FEEDEC", evaDark: "3C0104", cedarLight: "FEEDEC", cedarDark: "590109")
+    static let backgroundErrorSecondary = DSColor("color/background/error/secondary", light: "FEEDEC", dark: "FEEDEC", evaLight: "FED2CE", evaDark: "7D0211", cedarLight: "FEEDEC", cedarDark: "590109")
     /// `color/background/error/primary-pressed`
     static let backgroundErrorPrimaryPressed = DSColor("color/background/error/primary-pressed", light: "AC021A", dark: "AC021A", evaLight: "AC021A", evaDark: "AC021A", cedarLight: "590109", cedarDark: "FE5E5B")
     /// `color/background/error/secondary-pressed`
-    static let backgroundErrorSecondaryPressed = DSColor("color/background/error/secondary-pressed", light: "FE5E5B", dark: "FE5E5B", evaLight: "FE5E5B", evaDark: "7D0211", cedarLight: "FED2CE", cedarDark: "3C0104")
+    static let backgroundErrorSecondaryPressed = DSColor("color/background/error/secondary-pressed", light: "FE5E5B", dark: "FE5E5B", evaLight: "FE5E5B", evaDark: "AC021A", cedarLight: "FED2CE", cedarDark: "3C0104")
     /// `color/background/promote/primary`
     static let backgroundPromotePrimary = DSColor("color/background/promote/primary", light: "CC9FFF", dark: "CC9FFF", evaLight: "9E33F0", evaDark: "8100CB", cedarLight: "8D316B", cedarDark: "DE6EB2")
     /// `color/background/promote/secondary`
@@ -105,14 +105,14 @@ public nonisolated extension DSColor {
     static let foregroundErrorOnSecondary = DSColor("color/foreground/error/on-secondary", light: "3C0104", dark: "3C0104", evaLight: "3C0104", evaDark: "FED2CE", cedarLight: "590109", cedarDark: "FED2CE")
     /// `color/foreground/promote`
     static let foregroundPromote = DSColor("color/foreground/promote", light: "9E33F0", dark: "CC9FFF", evaLight: "8100CB", evaDark: "CC9FFF", cedarLight: "691E4F", cedarDark: "FFCFE9")
-    /// `color/foreground/promote/on-primary`
-    static let foregroundPromoteOnPrimary = DSColor("color/foreground/promote/on-primary", light: "18191C", dark: "18191C", evaLight: "FFFFFF", evaDark: "FFFFFF", cedarLight: "FAF6F3", cedarDark: "1D1813")
     /// `color/foreground/disabled`
     static let foregroundDisabled = DSColor("color/foreground/disabled", light: "B1B3B6", dark: "6E6F73", evaLight: "B1B3B6", evaDark: "6E6F73", cedarLight: "46392C", cedarDark: "615242")
-    /// `color/foreground/promote/on-secondary`
-    static let foregroundPromoteOnSecondary = DSColor("color/foreground/promote/on-secondary", light: "5D0194", dark: "5D0194", evaLight: "400568", evaDark: "E7D5FE", cedarLight: "491436", cedarDark: "FFCFE9")
+    /// `color/foreground/promote/on-primary`
+    static let foregroundPromoteOnPrimary = DSColor("color/foreground/promote/on-primary", light: "18191C", dark: "18191C", evaLight: "FFFFFF", evaDark: "FFFFFF", cedarLight: "FAF6F3", cedarDark: "1D1813")
     /// `color/foreground/on-disabled`
     static let foregroundOnDisabled = DSColor("color/foreground/on-disabled", light: "535458", dark: "3A3C3F", evaLight: "535458", evaDark: "3A3C3F", cedarLight: "30271E", cedarDark: "BDB1A5")
+    /// `color/foreground/promote/on-secondary`
+    static let foregroundPromoteOnSecondary = DSColor("color/foreground/promote/on-secondary", light: "5D0194", dark: "5D0194", evaLight: "400568", evaDark: "E7D5FE", cedarLight: "491436", cedarDark: "FFCFE9")
     /// `color/action/primary`
     static let actionPrimary = DSColor("color/action/primary", light: "2C6ECB", dark: "5395F6", evaLight: "DF0526", evaDark: "FE5E5B", cedarLight: "46392C", cedarDark: "BDB1A5")
     /// `color/action/secondary`
@@ -335,10 +335,10 @@ public nonisolated extension DSColor {
         foregroundErrorOnPrimary,
         foregroundErrorOnSecondary,
         foregroundPromote,
-        foregroundPromoteOnPrimary,
         foregroundDisabled,
-        foregroundPromoteOnSecondary,
+        foregroundPromoteOnPrimary,
         foregroundOnDisabled,
+        foregroundPromoteOnSecondary,
         actionPrimary,
         actionSecondary,
         borderPrimary,

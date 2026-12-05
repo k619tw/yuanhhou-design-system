@@ -58,10 +58,10 @@
   --color-foreground-error-on-primary: #ffffff;
   --color-foreground-error-on-secondary: #3c0104;
   --color-foreground-promote: #9e33f0;
-  --color-foreground-promote-on-primary: #18191c;
   --color-foreground-disabled: #b1b3b6;
-  --color-foreground-promote-on-secondary: #5d0194;
+  --color-foreground-promote-on-primary: #18191c;
   --color-foreground-on-disabled: #535458;
+  --color-foreground-promote-on-secondary: #5d0194;
   --color-action-primary: #2c6ecb;
   --color-action-secondary: #b1b3b6;
   --color-border-primary: #dadce1;
@@ -200,10 +200,10 @@
   --color-foreground-error-on-primary: #ffffff;
   --color-foreground-error-on-secondary: #3c0104;
   --color-foreground-promote: #cc9fff;
-  --color-foreground-promote-on-primary: #18191c;
   --color-foreground-disabled: #6e6f73;
-  --color-foreground-promote-on-secondary: #5d0194;
+  --color-foreground-promote-on-primary: #18191c;
   --color-foreground-on-disabled: #3a3c3f;
+  --color-foreground-promote-on-secondary: #5d0194;
   --color-action-primary: #5395f6;
   --color-action-secondary: #6e6f73;
   --color-border-primary: #3a3c3f;
@@ -291,16 +291,16 @@
 
 [data-theme='eva-light'] {
   color-scheme: light;
-  --color-background-primary: #ffffff;
-  --color-background-secondary: #f5f7fc;
+  --color-background-primary: #fef5f4;
+  --color-background-secondary: #ffffff;
   --color-background-inverted-primary: #000000;
   --color-background-inverted-secondary: #18191c;
   --color-background-overlay: #18191c1a;
   --color-background-disabled: #b1b3b6;
   --color-background-brand-primary: #df0526;
-  --color-background-brand-secondary: #feedec;
+  --color-background-brand-secondary: #fed2ce;
   --color-background-brand-primary-pressed: #7d0211;
-  --color-background-brand-secondary-pressed: #fed2ce;
+  --color-background-brand-secondary-pressed: #ff958e;
   --color-background-info-primary: #2c6ecb;
   --color-background-info-secondary: #f3f7fe;
   --color-background-info-primary-pressed: #072755;
@@ -314,7 +314,7 @@
   --color-background-warning-primary-pressed: #e67532;
   --color-background-warning-secondary-pressed: #ff9963;
   --color-background-error-primary: #df0526;
-  --color-background-error-secondary: #feedec;
+  --color-background-error-secondary: #fed2ce;
   --color-background-error-primary-pressed: #ac021a;
   --color-background-error-secondary-pressed: #fe5e5b;
   --color-background-promote-primary: #9e33f0;
@@ -342,10 +342,10 @@
   --color-foreground-error-on-primary: #ffffff;
   --color-foreground-error-on-secondary: #3c0104;
   --color-foreground-promote: #8100cb;
-  --color-foreground-promote-on-primary: #ffffff;
   --color-foreground-disabled: #b1b3b6;
-  --color-foreground-promote-on-secondary: #400568;
+  --color-foreground-promote-on-primary: #ffffff;
   --color-foreground-on-disabled: #535458;
+  --color-foreground-promote-on-secondary: #400568;
   --color-action-primary: #df0526;
   --color-action-secondary: #b1b3b6;
   --color-border-primary: #dadce1;
@@ -433,16 +433,16 @@
 
 [data-theme='eva-dark'] {
   color-scheme: dark;
-  --color-background-primary: #000000;
-  --color-background-secondary: #18191c;
+  --color-background-primary: #3c0104;
+  --color-background-secondary: #590109;
   --color-background-inverted-primary: #ffffff;
   --color-background-inverted-secondary: #f5f7fc;
   --color-background-overlay: #f5f7fc1a;
   --color-background-disabled: #6e6f73;
   --color-background-brand-primary: #df0526;
-  --color-background-brand-secondary: #590109;
+  --color-background-brand-secondary: #7d0211;
   --color-background-brand-primary-pressed: #7d0211;
-  --color-background-brand-secondary-pressed: #3c0104;
+  --color-background-brand-secondary-pressed: #ac021a;
   --color-background-info-primary: #2c6ecb;
   --color-background-info-secondary: #071935;
   --color-background-info-primary-pressed: #1b53a1;
@@ -456,9 +456,9 @@
   --color-background-warning-primary-pressed: #e67532;
   --color-background-warning-secondary-pressed: #481b00;
   --color-background-error-primary: #df0526;
-  --color-background-error-secondary: #3c0104;
+  --color-background-error-secondary: #7d0211;
   --color-background-error-primary-pressed: #ac021a;
-  --color-background-error-secondary-pressed: #7d0211;
+  --color-background-error-secondary-pressed: #ac021a;
   --color-background-promote-primary: #8100cb;
   --color-background-promote-secondary: #400568;
   --color-background-promote-primary-pressed: #5d0194;
@@ -484,10 +484,10 @@
   --color-foreground-error-on-primary: #ffffff;
   --color-foreground-error-on-secondary: #fed2ce;
   --color-foreground-promote: #cc9fff;
-  --color-foreground-promote-on-primary: #ffffff;
   --color-foreground-disabled: #6e6f73;
-  --color-foreground-promote-on-secondary: #e7d5fe;
+  --color-foreground-promote-on-primary: #ffffff;
   --color-foreground-on-disabled: #3a3c3f;
+  --color-foreground-promote-on-secondary: #e7d5fe;
   --color-action-primary: #fe5e5b;
   --color-action-secondary: #6e6f73;
   --color-border-primary: #3a3c3f;
@@ -626,10 +626,10 @@
   --color-foreground-error-on-primary: #faf6f3;
   --color-foreground-error-on-secondary: #590109;
   --color-foreground-promote: #691e4f;
-  --color-foreground-promote-on-primary: #faf6f3;
   --color-foreground-disabled: #46392c;
-  --color-foreground-promote-on-secondary: #491436;
+  --color-foreground-promote-on-primary: #faf6f3;
   --color-foreground-on-disabled: #30271e;
+  --color-foreground-promote-on-secondary: #491436;
   --color-action-primary: #46392c;
   --color-action-secondary: #46392c;
   --color-border-primary: #615242;
@@ -768,10 +768,10 @@
   --color-foreground-error-on-primary: #3c0104;
   --color-foreground-error-on-secondary: #fed2ce;
   --color-foreground-promote: #ffcfe9;
-  --color-foreground-promote-on-primary: #1d1813;
   --color-foreground-disabled: #615242;
-  --color-foreground-promote-on-secondary: #ffcfe9;
+  --color-foreground-promote-on-primary: #1d1813;
   --color-foreground-on-disabled: #bdb1a5;
+  --color-foreground-promote-on-secondary: #ffcfe9;
   --color-action-primary: #bdb1a5;
   --color-action-secondary: #a19283;
   --color-border-primary: #46392c;
