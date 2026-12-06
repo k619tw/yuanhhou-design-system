@@ -3,6 +3,7 @@ import { loadDisplayFont } from '@/components'
 import { languageNames, languages, useI18n } from '@/i18n/i18n'
 import type { Language } from '@/i18n/i18n'
 import { Catalog } from '@/showcase/Catalog'
+import { ParityPage } from '@/showcase/ParityPage'
 import { findPage } from '@/showcase/pages'
 import { catalogHref, useRoute } from '@/showcase/router'
 import './App.css'
@@ -16,7 +17,8 @@ function App() {
   const [theme, setTheme] = useState<(typeof themes)[number]>('default')
   const [appearance, setAppearance] = useState<(typeof appearances)[number]>('light')
   const [density, setDensity] = useState<(typeof densities)[number]>('default')
-  const page = findPage(useRoute())
+  const route = useRoute()
+  const page = findPage(route)
 
   useEffect(() => {
     // Every theme has a Light and a Dark mode: data-theme is light, dark or <theme>-<appearance>.
@@ -78,7 +80,7 @@ function App() {
       </header>
 
       {/* Keyed by page so each page starts fresh, like a pushed screen on iOS. */}
-      {page ? <page.Page key={page.id} /> : <Catalog />}
+      {page ? <page.Page key={page.id} /> : route === 'parity' ? <ParityPage /> : <Catalog />}
     </main>
   )
 }

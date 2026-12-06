@@ -1,3 +1,9 @@
 .DS_Store
 .build/
 .swiftpm/
+
+# Visual regression screenshots and reports: never committed
+.visual/
+
+# What the published Figma Tokens library holds (tokens/export-published.js): local, compared by check-published.mjs
+tokens/.published.json

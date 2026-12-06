@@ -14,10 +14,13 @@ React + TypeScript + Vite implementation of the design system. Shared rules, sou
 - `src/components/<Name>/`: `Name.tsx` + `Name.css`, exported from `src/components/index.ts`. Component CSS uses only token variables, never hex or raw spacing that has a token.
 - `src/App.tsx`: demo shell (title, language, theme, appearance and density menus) that shows the catalog or one page.
 - `src/showcase/`: the demo pages (they import the design system as `@yuanhhou/ds`, aliased to `src/index.ts`, so the demo uses the public entry), the same structure as the iOS DS catalog. `pages.ts` lists Foundations (Colors, Typography, Spacing and radius, Icons) and Components in alphabetical order; `Catalog.tsx` is the home list; `ComponentPages.tsx` and `FoundationPages.tsx` hold one page per entry, built from `ShowcasePage` and `ShowcaseSection`. Routes are hashes (`#/button`). A new component gets a page and an entry in `pages.ts`, in alphabetical order.
+- `src/showcase/ParityPage.tsx` at `#/parity`: a test fixture for the Figma parity report, not in the catalog. It renders each case in `parity.json` with the props that match its Figma variant.
 - `src/i18n/`: English and Japanese. Add every UI string to both `en` and `ja` in `messages.ts` and read it with `useI18n().t(key)`; never hardcode user-facing text. The provider sets `<html lang>`, and the font stack falls back to Japanese system fonts.
 
 ## Commands
 - `npm run dev` start, `npm run build` (type-check + demo build), `npm run build:lib` (package build), `npm run lint` (oxlint). Run build, build:lib and lint after any code change.
+- `npm run visual`: builds `origin/main` and the working tree, shoots every catalog page in the six modes and writes `.visual/report/index.html` with what changed (`scripts/visual.mjs`, the same as the Visual workflow on a pull request).
+- `node scripts/figma-parity.mjs run`: compares the cases in `src/showcase/parity.json` with the `Parity` page of DS - Components (needs `FIGMA_TOKEN` and a build) and writes `.visual/parity/index.html`. `setup` prints the `use_figma` script that rebuilds that page. `.visual/` is ignored by git: never commit screenshots.
 
 ## Web rules
 - An icon that triggers an action is an `IconButton` and needs `aria-label`; `Icon` is display only.

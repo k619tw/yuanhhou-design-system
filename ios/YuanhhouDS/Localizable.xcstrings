@@ -26,16 +26,6 @@
         }
       }
     },
-    "2025 to 2026" : {
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "2025年から2026年"
-          }
-        }
-      }
-    },
     "32pt visual size, padded to a 44pt hit target." : {
       "localizations" : {
         "ja" : {
@@ -58,6 +48,16 @@
     },
     "72%" : {
       "shouldTranslate" : false
+    },
+    "2025 to 2026" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2025年から2026年"
+          }
+        }
+      }
     },
     "A card that is one link" : {
       "localizations" : {
@@ -1509,22 +1509,22 @@
         }
       }
     },
-    "Height comes from padding: 12 + line height + 12." : {
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "高さはパディングで決まります：12 + 行の高さ + 12。"
-          }
-        }
-      }
-    },
     "Height comes from padding: 8 + line height + 8." : {
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "高さはパディングで決まります：8 + 行の高さ + 8。"
+          }
+        }
+      }
+    },
+    "Height comes from padding: 12 + line height + 12." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "高さはパディングで決まります：12 + 行の高さ + 12。"
           }
         }
       }

@@ -16,6 +16,7 @@ Figma: DS - Components `GLymoPHNnAmM4irCifF2Ei`, page `Release Note` (`158:362`)
 - `node scripts/check-docs.mjs`, `node scripts/check-native-first.mjs` and `node scripts/check-strings.mjs`.
 - Web, in `web/`: `npm run build`, `npm run build:lib`, `npm run lint`.
 - iOS: `xcodebuild` the app (it builds the package too) and `xcodebuild test` the package, as in `ios/CLAUDE.md`.
+- The Tokens library is published: run `tokens/export-published.js` with `use_figma` on DS - Components, save the result as `tokens/.published.json`, then `node tokens/check-published.mjs`. If it fails, ask the user to publish the Tokens library (Assets > Libraries > Publish in the Tokens file) and accept the update in DS - Components, then run it again.
 - If anything fails, report it and do not release.
 
 ## 2. Collect what changed
@@ -60,7 +61,7 @@ Pushing the release to `main` publishes it: the GitHub Actions workflow `.github
 ## 8. Check the publish
 - Wait a few minutes for the workflow, then confirm: `git ls-remote --tags origin vX.Y.Z` shows the tag and `npm view @yuanhhou/ds version` shows `X.Y.Z`. If either is missing, tell the user to open the failed run under Actions > Release and paste its error.
 - iOS: apps that use the package by Git URL pick up the tag through the root `Package.swift`. Local-package users get it on their next pull.
-- Figma: remind the user to publish the DS - Components and Tokens libraries if they changed, so the version in Figma matches.
+- Figma: ask the user to publish the DS - Components library (it has the new Release Note entry, and any component changes), so the version in Figma matches. The Tokens library was checked in the preflight.
 
 ## 9. Report
-Version, the notes, what was tagged and pushed, what was published, and anything not done (for example the Figma libraries not yet published).
+Version, the notes, what was tagged and pushed, what was published, and anything not done (for example DS - Components not yet published).
