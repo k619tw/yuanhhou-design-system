@@ -1,6 +1,8 @@
 /* Timeline: a ring for each item on a 2px line. The text starts 32 in; the ring keeps its circle in every brand.
    The ring is centred on the item's first line (the label, or the title when there is no label).
-   --timeline-progress (0 to 1) fills the line from the top in action/primary; unset, the fill is 0. */
+   --timeline-progress (0 to 1) fills the line from the top in action/primary; unset, the fill is 0.
+   A marker fills in action/primary (Figma `Passed`) once the fill is past its centre: --timeline-at, written on each
+   item by the component, is where that centre sits along the line (0 to 1). */
 .timeline {
   --_ring: var(--size-icon-xs);
   --_line: var(--border-width-focus);
@@ -71,6 +73,30 @@
   border-radius: 50%;
   background: var(--color-background-primary);
   border: var(--_line) solid var(--color-border-brand);
+}
+
+/* Passed: a solid dot over the ring, in the fill's colour. --_passed is 0 until the fill is past this marker, then 1. */
+.timeline__item::after {
+  --_passed: clamp(0, (var(--timeline-progress, 0) - var(--timeline-at, 2)) * 100000, 1);
+  content: '';
+  position: absolute;
+  left: calc(-1 * var(--spacing-2xl));
+  top: calc((var(--_item-first-line) - var(--_ring)) / 2);
+  width: var(--_ring);
+  height: var(--_ring);
+  border-radius: 50%;
+  background: var(--color-action-primary);
+  opacity: var(--_passed);
+  transform: scale(var(--_passed));
+  transition:
+    transform 0.2s cubic-bezier(0.2, 0, 0, 1),
+    opacity 0.2s cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline__item::after {
+    transition: none;
+  }
 }
 
 .timeline__label {

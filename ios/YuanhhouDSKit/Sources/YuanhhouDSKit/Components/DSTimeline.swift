@@ -8,7 +8,7 @@ public enum DSTimelineSize: String, CaseIterable, Identifiable {
     public var label: Text { Text(LocalizedStringKey(title), bundle: .module) }
 }
 
-/// How much of the line is filled in `action/primary`.
+/// How much of the line is filled in `action/primary`. Each marker fills too (Figma `Passed`) once the fill reaches it.
 public enum DSTimelineFill: String, CaseIterable, Identifiable {
     /// No fill: the line in `border/primary` only.
     case none
@@ -62,7 +62,7 @@ public struct DSTimeline: View {
     public var body: some View {
         VStack(alignment: .leading, spacing: size == .large ? DSSpace.gapSection : DSSpacing.xl) {
             ForEach(items.indices, id: \.self) { index in
-                DSTimelineRow(item: items[index], size: size, firstLineHeight: index == 0 ? $firstLineHeight : nil)
+                DSTimelineRow(item: items[index], size: size, fill: fill, firstLineHeight: index == 0 ? $firstLineHeight : nil)
             }
         }
         .background(alignment: .topLeading) {
@@ -77,6 +77,7 @@ public struct DSTimeline: View {
 private struct DSTimelineRow: View {
     let item: DSTimelineItem
     let size: DSTimelineSize
+    let fill: DSTimelineFill
     /// Set on the first row only: reports the height of its first line to the list.
     var firstLineHeight: Binding<CGFloat>?
 
@@ -86,7 +87,7 @@ private struct DSTimelineRow: View {
             // Dynamic Type size.
             ZStack(alignment: .leading) {
                 Text(verbatim: "X").font(firstLineFont).hidden()
-                DSTimelineMarker()
+                DSTimelineMarker(fill: fill)
             }
             .frame(width: DSSpacing.xxl, alignment: .leading)
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { firstLineHeight?.wrappedValue = $0 }
@@ -118,12 +119,38 @@ private struct DSTimelineRow: View {
 }
 
 /// The 12 pt ring (`size/icon/xs`): `background/primary` with a 2 pt `border/brand` ring. A circle in every brand.
+/// Passed (the fill has reached its centre): a solid `action/primary` dot, the colour of the fill, grows over the ring.
 private struct DSTimelineMarker: View {
+    let fill: DSTimelineFill
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// For `.scroll`: the fill reaches the point two thirds of the way up the scroll view, as the line does.
+    @State private var reached = false
+
+    private var passed: Bool {
+        switch fill {
+        case .none: false
+        case .full: true
+        case .scroll: reduceMotion || reached
+        }
+    }
+
     var body: some View {
         Circle()
             .fill(DSColor.backgroundPrimary)
             .overlay(Circle().strokeBorder(DSColor.borderBrand, lineWidth: DSBorderWidth.focus))
+            .overlay {
+                Circle()
+                    .fill(DSColor.actionPrimary)
+                    .scaleEffect(passed ? 1 : 0)
+                    .opacity(passed ? 1 : 0)
+            }
             .frame(width: DSSize.iconExtraSmall, height: DSSize.iconExtraSmall)
+            .animation(reduceMotion ? nil : .snappy(duration: 0.2), value: passed)
+            .onGeometryChange(for: Bool.self) { proxy in
+                let frame = proxy.frame(in: .scrollView(axis: .vertical))
+                let visible = proxy.bounds(of: .scrollView(axis: .vertical))?.height ?? frame.height
+                return frame.midY < visible * 0.66
+            } action: { reached = $0 }
             .accessibilityHidden(true)
     }
 }

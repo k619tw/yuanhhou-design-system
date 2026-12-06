@@ -18,6 +18,7 @@ What the design system does not do yet, or does differently on purpose.
 - Brand shape reaches only what the design system draws: Button, Badge, Icon Button, Card, Image Card, Input (Web) and Segmented Control (Web). Native iOS controls (TextField rows, Toggle, segmented Picker, List sections, sheets) keep Apple's corners in every brand, and Checkbox, Radio and Toggle (Web) keep their box, circle and track.
 - A Plain Image Card that is one link shows its pressed fill over the media on web, but over the whole card on iOS, where `.buttonStyle(.dsCard)` does not know the card style.
 - Timeline (web) does not drive its fill from scroll: the page sets `--timeline-progress` (iOS has `fill: .scroll`).
+- Timeline (Figma): the item's marker geometry is fixed for the default Platform mode (Web line heights), so in the iOS mode a marker can sit 1 to 2 off the centre of its first line. `Passed` is set by hand per item; in code it follows the fill.
 - iOS does not respond to Increase Contrast: the Tokens library has no high-contrast values.
 - `DSColor` and `DSTheme` have a fixed set of brands, so adding one changes the public API. Apps cannot bring their own.
 - Below iOS 26 the accordion content uses fixed side insets (20 and 16) instead of the system value.
