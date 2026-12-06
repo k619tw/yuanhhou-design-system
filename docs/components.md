@@ -1510,7 +1510,7 @@ An ordered list of moments on a vertical line: experience, milestones, release h
 - Web: an ordered list (`<ol>`), so screen readers announce the number of moments and each position. The line, markers and fill are decorative (`aria-hidden`).
 - iOS: each item reads as one element (label, title and description); the line and markers are hidden from VoiceOver.
 - The scroll fill is motion: with Reduce Motion, iOS shows it full. On web, the page decides how `--timeline-progress` moves and should respect `prefers-reduced-motion`.
-- A passed marker is filled, not only recoloured, so the state does not rely on colour. Its dot grows in over 0.2 s; with Reduce Motion (`prefers-reduced-motion` on web) it appears at once.
+- A passed marker is filled, not only recoloured, so the state does not rely on colour. It fades in over 0.2 s; with Reduce Motion (`prefers-reduced-motion` on web) it appears at once.
 - Text scales with the type styles (Dynamic Type on iOS), and the marker stays centred on the first line.
 
 ### Code mapping

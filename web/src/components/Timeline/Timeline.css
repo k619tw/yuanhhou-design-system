@@ -71,30 +71,18 @@
   height: var(--_ring);
   box-sizing: border-box;
   border-radius: 50%;
-  background: var(--color-background-primary);
-  border: var(--_line) solid var(--color-border-brand);
-}
-
-/* Passed: a solid dot over the ring, in the fill's colour. --_passed is 0 until the fill is past this marker, then 1. */
-.timeline__item::after {
+  /* Passed: --_passed is 0 until the fill is past this marker's centre, then 1. The ring and its middle both take the
+     fill's colour, so the marker becomes a solid dot. */
   --_passed: clamp(0, (var(--timeline-progress, 0) - var(--timeline-at, 2)) * 100000, 1);
-  content: '';
-  position: absolute;
-  left: calc(-1 * var(--spacing-2xl));
-  top: calc((var(--_item-first-line) - var(--_ring)) / 2);
-  width: var(--_ring);
-  height: var(--_ring);
-  border-radius: 50%;
-  background: var(--color-action-primary);
-  opacity: var(--_passed);
-  transform: scale(var(--_passed));
+  background: color-mix(in srgb, var(--color-action-primary) calc(var(--_passed) * 100%), var(--color-background-primary));
+  border: var(--_line) solid color-mix(in srgb, var(--color-action-primary) calc(var(--_passed) * 100%), var(--color-border-brand));
   transition:
-    transform 0.2s cubic-bezier(0.2, 0, 0, 1),
-    opacity 0.2s cubic-bezier(0.2, 0, 0, 1);
+    background-color 0.2s cubic-bezier(0.2, 0, 0, 1),
+    border-color 0.2s cubic-bezier(0.2, 0, 0, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .timeline__item::after {
+  .timeline__item::before {
     transition: none;
   }
 }

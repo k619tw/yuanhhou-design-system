@@ -119,7 +119,7 @@ private struct DSTimelineRow: View {
 }
 
 /// The 12 pt ring (`size/icon/xs`): `background/primary` with a 2 pt `border/brand` ring. A circle in every brand.
-/// Passed (the fill has reached its centre): a solid `action/primary` dot, the colour of the fill, grows over the ring.
+/// Passed (the fill has reached its centre): a solid `action/primary` dot, the colour of the fill, fades in over the ring.
 private struct DSTimelineMarker: View {
     let fill: DSTimelineFill
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -141,7 +141,6 @@ private struct DSTimelineMarker: View {
             .overlay {
                 Circle()
                     .fill(DSColor.actionPrimary)
-                    .scaleEffect(passed ? 1 : 0)
                     .opacity(passed ? 1 : 0)
             }
             .frame(width: DSSize.iconExtraSmall, height: DSSize.iconExtraSmall)
