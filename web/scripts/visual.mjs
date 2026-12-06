@@ -68,6 +68,11 @@ async function replayFonts(page) {
   })
 }
 
+/* Chromium on Linux hints text to whole pixels by default, so a label's width depends on the runner's font settings
+   (the same Toggle label measured 2 px wider on GitHub than in a local run). Without hinting, text uses the font's own
+   fractional advances everywhere, as Figma does, so widths match between machines and against Figma. */
+export const launch = () => chromium.launch({ args: ['--font-render-hinting=none'] })
+
 /* Opens the demo in one mode: the shell's own Theme and Appearance menus, then waits for the brand's web fonts. */
 export async function openInMode(browser, url, mode, { scale = 1 } = {}) {
   const page = await browser.newPage({ viewport: VIEWPORT, reducedMotion: 'reduce', deviceScaleFactor: scale })
@@ -97,7 +102,7 @@ async function shoot(dist, out) {
   rmSync(out, { recursive: true, force: true })
   mkdirSync(out, { recursive: true })
   const server = await serve(dist)
-  const browser = await chromium.launch()
+  const browser = await launch()
   const titles = {}
   let count = 0
   for (const mode of MODES) {
