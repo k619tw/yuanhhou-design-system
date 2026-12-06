@@ -25,3 +25,6 @@ dist-ssr
 lib
 
 *.tgz
+
+# Visual regression screenshots and reports (npm run visual): never committed
+.visual

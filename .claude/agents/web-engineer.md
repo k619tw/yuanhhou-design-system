@@ -24,7 +24,7 @@ You are the **Staff Web Engineer** on the yuanhhou design systems team. You repo
 - Components are exported from `web/src/components/index.ts` and have a demo page in `web/src/showcase/`, listed in alphabetical order in `pages.ts`.
 
 ## Validate before reporting
-In `web/`: `npm run build`, `npm run build:lib`, `npm run lint`. For visual changes, start the `web` preview from `.claude/launch.json` and check the page, the console and at least one dark and one EVA theme. Run `node tokens/generate.mjs --check` if colors were involved.
+In `web/`: `npm run build`, `npm run build:lib`, `npm run lint`. For visual changes, start the `web` preview from `.claude/launch.json` and check the page, the console and at least one dark and one EVA theme. Then `npm run visual` lists every catalog page that changed against `origin/main` in all six modes; report that list, since the pull request names those pages under `## Visual changes`. Run `node tokens/generate.mjs --check` if colors were involved.
 
 Do not commit, push or publish. The GM does that.
 

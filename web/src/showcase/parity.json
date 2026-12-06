@@ -1,0 +1,20 @@
+{
+  "about": "Figma-vs-web parity cases: each case is one Figma variant and the same component in React, drawn in the six modes. The Figma side lives on the Parity page of DS - Components (built from this file by scripts/figma-parity.mjs setup); the node ids it returns are in parity-figma.json. Keep labels short and identical on both sides.",
+  "figmaFile": "GLymoPHNnAmM4irCifF2Ei",
+  "sets": {"Button": "4:94", "Icon Button": "15:99", "Badge": "75:191", "Toggle (Web)": "18:167", "Checkbox (Web)": "82:36", "Radio (Web)": "82:59"},
+  "cases": [
+    {"id": "button-primary", "figma": {"set": "Button", "variant": {"Type": "Primary", "State": "Default", "Size": "Large"}, "text": {"Label": "Continue"}}, "web": {"component": "Button", "props": {"variant": "primary", "size": "large"}, "children": "Continue"}},
+    {"id": "button-secondary", "figma": {"set": "Button", "variant": {"Type": "Secondary", "State": "Default", "Size": "Large"}, "text": {"Label": "Continue"}}, "web": {"component": "Button", "props": {"variant": "secondary", "size": "large"}, "children": "Continue"}},
+    {"id": "button-tertiary", "figma": {"set": "Button", "variant": {"Type": "Tertiary", "State": "Default", "Size": "Large"}, "text": {"Label": "Continue"}}, "web": {"component": "Button", "props": {"variant": "tertiary", "size": "large"}, "children": "Continue"}},
+    {"id": "button-alert", "figma": {"set": "Button", "variant": {"Type": "Alert", "State": "Default", "Size": "Large"}, "text": {"Label": "Delete"}}, "web": {"component": "Button", "props": {"variant": "alert", "size": "large"}, "children": "Delete"}},
+    {"id": "button-primary-small", "figma": {"set": "Button", "variant": {"Type": "Primary", "State": "Default", "Size": "Small"}, "text": {"Label": "Continue"}}, "web": {"component": "Button", "props": {"variant": "primary", "size": "small"}, "children": "Continue"}},
+    {"id": "button-primary-disabled", "figma": {"set": "Button", "variant": {"Type": "Primary", "State": "Disabled", "Size": "Large"}, "text": {"Label": "Continue"}}, "web": {"component": "Button", "props": {"variant": "primary", "size": "large", "disabled": true}, "children": "Continue"}},
+    {"id": "icon-button-primary", "figma": {"set": "Icon Button", "variant": {"Type": "Primary", "State": "Default", "Size": "Large"}}, "web": {"component": "IconButton", "props": {"icon": "add", "variant": "primary", "size": "large", "aria-label": "Add"}}},
+    {"id": "badge-brand-solid", "figma": {"set": "Badge", "variant": {"Type": "Brand", "Style": "Solid", "Size": "Medium"}, "text": {"Label": "New"}, "boolean": {"Show icon": false}}, "web": {"component": "Badge", "props": {"type": "brand", "badgeStyle": "solid", "size": "medium"}, "children": "New"}},
+    {"id": "badge-success-subtle", "figma": {"set": "Badge", "variant": {"Type": "Success", "Style": "Subtle", "Size": "Medium"}, "text": {"Label": "Paid"}, "boolean": {"Show icon": false}}, "web": {"component": "Badge", "props": {"type": "success", "badgeStyle": "subtle", "size": "medium"}, "children": "Paid"}},
+    {"id": "toggle-on", "figma": {"set": "Toggle (Web)", "variant": {"Checked": "On", "State": "Default"}, "text": {"Label": "Notifications"}}, "web": {"component": "Toggle", "props": {"label": "Notifications", "defaultChecked": true}}},
+    {"id": "toggle-off", "figma": {"set": "Toggle (Web)", "variant": {"Checked": "Off", "State": "Default"}, "text": {"Label": "Notifications"}}, "web": {"component": "Toggle", "props": {"label": "Notifications"}}},
+    {"id": "checkbox-on", "figma": {"set": "Checkbox (Web)", "variant": {"Checked": "On", "State": "Default"}, "text": {"Label": "Remember me"}}, "web": {"component": "Checkbox", "props": {"label": "Remember me", "defaultChecked": true}}},
+    {"id": "radio-on", "figma": {"set": "Radio (Web)", "variant": {"Checked": "On", "State": "Default"}, "text": {"Label": "Monthly"}}, "web": {"component": "Radio", "props": {"label": "Monthly", "defaultChecked": true, "name": "parity"}}}
+  ]
+}

@@ -226,3 +226,7 @@
   border-radius: var(--radius-lg);
   background: var(--color-background-secondary);
 }
+
+/* Figma-vs-web parity fixture (#/parity): each case on its own, hugging its content, on the page background. */
+.parity { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-lg); padding-block: var(--spacing-lg); }
+.parity__case { display: inline-flex; background: var(--color-background-primary); }

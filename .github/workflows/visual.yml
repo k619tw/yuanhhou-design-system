@@ -1,0 +1,78 @@
+# Visual: every web component page, in all six modes (Blue, EVA and Cedar, each Light and Dark), compared pixel by pixel
+# between the base branch and the pull request.
+#
+# Both builds are made and shot on this runner, so fonts and rendering match and no screenshot is stored in git.
+# A change passes when it was meant: the pull request lists the pages it changes under a "Visual changes" heading in its
+# description ("- Button", or "- all" for a token change). A changed page that is not listed fails, which catches a
+# change that ripples into a component nobody touched. Editing the description runs this again.
+# Before, after and the difference of every changed page: the "visual-report" artifact (open index.html).
+# The script and the rules: web/scripts/visual.mjs and docs/checks.md. Locally: cd web && npm run visual.
+name: Visual
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+    paths:
+      - web/**
+      - tokens/**
+      - .github/workflows/visual.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: visual-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Build the pull request
+        working-directory: web
+        run: |
+          npm ci
+          npm run build
+
+      - name: Build the base branch
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git worktree add --detach ../base "$BASE"
+          cd ../base/web
+          npm ci
+          npm run build
+
+      - name: Chromium
+        working-directory: web
+        run: npx playwright install --with-deps chromium
+
+      - name: Shoot both builds in the six modes
+        working-directory: web
+        run: |
+          node scripts/visual.mjs shoot ../../base/web/dist ../.visual/before
+          node scripts/visual.mjs shoot dist ../.visual/after
+
+      - name: Compare (fails on a changed page the description does not list)
+        working-directory: web
+        run: node scripts/visual.mjs compare ../.visual/before ../.visual/after ../.visual/report
+
+      - name: Upload the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-report
+          path: .visual/report
+          if-no-files-found: ignore
+          retention-days: 14

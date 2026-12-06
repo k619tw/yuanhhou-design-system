@@ -4,7 +4,7 @@
 # each catch a mistake that reached main more than once (see docs/checks.md):
 #   check-docs.mjs          docs name only Swift API, CSS variables and colour tokens that exist
 #   check-native-first.mjs  no public iOS view redraws a native control, and each custom one says why in docs/ios.md
-#   check-strings.mjs       every iOS string has Japanese
+#   check-strings.mjs       every iOS string has Japanese, and the catalogs are in the layout Xcode writes
 # iOS builds and tests (xcodebuild) still run on a Mac before release; this job is Linux only.
 name: Checks
 

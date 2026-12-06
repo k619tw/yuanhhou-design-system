@@ -59,7 +59,7 @@ flowchart LR
 
 ## Making a change
 
-The same steps whether the change starts in Figma, in code or with feedback from an app. `/sync-component <Component|tokens> [figma|code]` runs them for React and SwiftUI together. Every change goes in a pull request: the Checks workflow (`.github/workflows/checks.yml`) runs on it, and it merges to `main` once they pass. Only a release commit goes straight to `main`.
+The same steps whether the change starts in Figma, in code or with feedback from an app. `/sync-component <Component|tokens> [figma|code]` runs them for React and SwiftUI together. Every change goes in a pull request: the Checks workflow (`.github/workflows/checks.yml`) and the Visual workflow run on it, and it merges to `main` once they pass. Its description lists the pages it changes under `## Visual changes` ([checks.md](checks.md)). Only a release commit goes straight to `main`.
 
 ```mermaid
 flowchart TD
@@ -67,7 +67,7 @@ flowchart TD
   B --> R["1. Read Figma<br/>use_figma, read-only"]
   R --> D["2. Diff against code<br/>web/ and ios/YuanhhouDSKit"]
   D --> K{"Colors or corners changed?"}
-  K -- yes --> P["Publish Tokens library<br/>export-figma.js → colors.json<br/>node tokens/generate.mjs"]
+  K -- yes --> P["Publish Tokens library<br/>check-published.mjs confirms it<br/>export-figma.js → colors.json<br/>node tokens/generate.mjs"]
   K -- no --> AP
   P --> AP["3. Apply to both platforms<br/>React + SwiftUI, native first,<br/>tokens only, English + Japanese strings"]
   AP --> DOC["4. Update docs<br/>components.md, ios.md, rules"]
@@ -77,12 +77,24 @@ flowchart TD
   V --> OK{"All clean?"}
   OK -- no --> AP
   OK -- yes --> REP["6. Report<br/>what changed, what was not verified"]
-  REP --> PR["Pull request<br/>Checks run in CI: tokens, contrast,<br/>rule checks, web build and lint"]
+  REP --> PR["Pull request, visual changes listed<br/>Checks run in CI: tokens, contrast,<br/>rule checks, web build and lint<br/>Visual: every page in 6 modes vs main<br/>Figma parity report"]
   PR --> M["Merge to main<br/>once the checks pass"]
-  M --> REL["/release<br/>version · CHANGELOG.md · Figma Release Note<br/>test in an outside app · push to main<br/>GitHub Actions: tag vX.Y.Z, GitHub release, npm<br/>Figma libraries: you publish"]
+  M --> REL["/release<br/>Tokens library published? check-published.mjs<br/>version · CHANGELOG.md · Figma Release Note<br/>test in an outside app · push to main<br/>GitHub Actions: tag vX.Y.Z, GitHub release, npm<br/>DS - Components library: you publish"]
   REL --> AD["Adopt<br/>portfolio pull request: new @yuanhhou/ds + YuanhhouDSKit pin<br/>its checks · merge deploys yuanhhou.com · live check<br/>re-sync Claude Design · Figma Live page"]
   AD -. "findings" .-> A
 ```
+
+## What stays manual, and why
+
+Everything else in the flow is a command or a workflow. These steps stay with a person, each for a reason, and each has a check where one is possible.
+
+| Step | Why it is manual | What checks it |
+|---|---|---|
+| Publishing the Figma libraries (Tokens, DS - Components) | Figma has no API to publish a library | `tokens/check-published.mjs` for the Tokens library, in the `/release` preflight. DS - Components: none yet |
+| iOS build, tests and the simulator | They need Xcode on a Mac; CI here is Linux | `xcodebuild` and `xcodebuild test` on the Mac before a release |
+| Native first before building, the Figma doc frames, status colours | They need judgement | The GM assistant and the checks a person makes in [checks.md](checks.md) |
+| Whether a visual change was meant | Only the author knows | The Visual workflow fails on a changed page the pull request does not list |
+| Whether React still looks like Figma | Figma and a browser never draw text the same, so it cannot be a pass or fail | The Figma parity report, weekly and on component pull requests |
 
 ## After a release: adopt
 
@@ -134,7 +146,7 @@ flowchart LR
 | Component specs | [components.md](components.md) |
 | SwiftUI usage | [ios.md](ios.md) |
 | Token export, palette and generation | [tokens/README.md](../tokens/README.md) |
-| Machine checks and the checks a person makes | [checks.md](checks.md), [.github/workflows/checks.yml](../.github/workflows/checks.yml) |
+| Machine checks, screenshot checks and the checks a person makes | [checks.md](checks.md), [.github/workflows/](../.github/workflows/) (`checks.yml`, `visual.yml`, `figma-parity.yml`) |
 | What is missing or accepted | [known-gaps.md](known-gaps.md) |
 | The sync skill | [.claude/skills/sync-component/SKILL.md](../.claude/skills/sync-component/SKILL.md) |
 | Releases and notes | [.claude/skills/release/SKILL.md](../.claude/skills/release/SKILL.md), [CHANGELOG.md](../CHANGELOG.md), [.github/workflows/release.yml](../.github/workflows/release.yml) |

@@ -1,0 +1,80 @@
+# Figma parity: does each React component look like its variant in Figma, in all six modes?
+#
+# Exports the cases on the Parity page of DS - Components through the Figma REST API, shoots the same cases on the
+# demo's #/parity fixture, and reports the size and pixel difference of each. Text never renders identically in Figma
+# and a browser, so this is a report to look at, not a gate: it never blocks a pull request.
+# The cases: web/src/showcase/parity.json. The script and how to rebuild the Figma page: web/scripts/figma-parity.mjs.
+# Needs the repository secret FIGMA_TOKEN (a Figma personal access token with file_content:read); without it the job
+# only says so. Side by side for every case: the "figma-parity-report" artifact (open index.html).
+name: Figma parity
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Mondays, 8 AM in Brisbane.
+    - cron: '0 22 * * 0'
+  pull_request:
+    paths:
+      - web/src/components/**
+      - web/src/showcase/parity*.json
+      - web/scripts/figma-parity.mjs
+      - tokens/colors.json
+      - .github/workflows/figma-parity.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: figma-parity-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    continue-on-error: true
+    env:
+      FIGMA_TOKEN: ${{ secrets.FIGMA_TOKEN }}
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - name: No Figma token yet
+        if: env.FIGMA_TOKEN == ''
+        working-directory: .
+        run: |
+          echo "::notice::Figma parity skipped: add the repository secret FIGMA_TOKEN (docs/checks.md)."
+          echo "Figma parity skipped: add the repository secret FIGMA_TOKEN (see docs/checks.md)." >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/checkout@v5
+        if: env.FIGMA_TOKEN != ''
+
+      - uses: actions/setup-node@v5
+        if: env.FIGMA_TOKEN != ''
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Build
+        if: env.FIGMA_TOKEN != ''
+        run: |
+          npm ci
+          npm run build
+
+      - name: Chromium
+        if: env.FIGMA_TOKEN != ''
+        run: npx playwright install --with-deps chromium
+
+      - name: Export Figma, shoot the web, compare
+        if: env.FIGMA_TOKEN != ''
+        run: node scripts/figma-parity.mjs run
+
+      - name: Upload the report
+        if: always() && env.FIGMA_TOKEN != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: figma-parity-report
+          path: .visual/parity
+          if-no-files-found: ignore
+          retention-days: 14
