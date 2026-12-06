@@ -4,6 +4,18 @@ Every release of the yuanhhou design system: the web package `@yuanhhou/ds`, the
 
 Versions follow [semantic versioning](https://semver.org): a breaking change (a removed or renamed component, property, token or API) is a major release, or a minor one while the version is 0.x; a new component, token or feature is a minor release; fixes and doc-only changes are a patch.
 
+## 1.5.0 · 2026-12-06
+
+Timeline markers fill as the progress fill passes them, on web, iOS and in Figma.
+
+### Added
+- Figma: `_Timeline Item/Medium` and `/Large` have a `Passed` boolean that fills the marker in `action/primary`. Turn it on for each item the fill reaches. Publish DS - Components and accept the update in your files.
+- Web: each `Timeline` marker fills once the fill (`progress` or `--timeline-progress`) is past its centre, with a 0.2 s fade, or at once with `prefers-reduced-motion`. Nothing to change in your code: a scroll-driven fill drives the markers too.
+- iOS: `DSTimeline` markers fill with the line: all with `fill: .full`, as the list scrolls with `.scroll`, and all at once with Reduce Motion.
+
+### Fixed
+- Figma: Timeline markers are centred on the item's first line like code (the label, or the title when there is no label), and the line starts behind the first marker.
+
 ## 1.4.0 · 2026-12-05
 
 All web text now follows the theme's font, not only headings, and the AI gradient keeps text contrast in EVA Light.
