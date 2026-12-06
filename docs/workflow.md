@@ -70,7 +70,7 @@ flowchart TD
   K -- yes --> P["Publish Tokens library<br/>export-figma.js → colors.json<br/>node tokens/generate.mjs"]
   K -- no --> AP
   P --> AP["3. Apply to both platforms<br/>React + SwiftUI, native first,<br/>tokens only, English + Japanese strings"]
-  AP --> DOC["4. Update docs<br/>components.md, ios.md, rules"]
+  AP --> DOC["4. Update docs<br/>components.md, ios.md, rules<br/>vault notes and decisions"]
   DOC --> FR["Update the Figma<br/>Component documentation frame"]
   FR --> SW["Sweep every .md and every<br/>page's doc frame for old wording"]
   SW --> V["5. Validate<br/>generate.mjs --check · palette.mjs --check · rule checks<br/>build · build:lib · lint · browser<br/>xcodebuild · xcodebuild test · simulator (on a Mac)"]
@@ -79,7 +79,7 @@ flowchart TD
   OK -- yes --> REP["6. Report<br/>what changed, what was not verified"]
   REP --> PR["Pull request<br/>Checks run in CI: tokens, contrast,<br/>rule checks, web build and lint"]
   PR --> M["Merge to main<br/>once the checks pass"]
-  M --> REL["/release<br/>version · CHANGELOG.md · Figma Release Note<br/>test in an outside app · push to main<br/>GitHub Actions: tag vX.Y.Z, GitHub release, npm<br/>Figma libraries: you publish"]
+  M --> REL["/release<br/>version · CHANGELOG.md · Figma Release Note<br/>vault release note · test in an outside app · push to main<br/>GitHub Actions: tag vX.Y.Z, GitHub release, npm<br/>Figma libraries: you publish"]
   REL --> AD["Adopt<br/>portfolio pull request: new @yuanhhou/ds + YuanhhouDSKit pin<br/>its checks · merge deploys yuanhhou.com · live check<br/>re-sync Claude Design · Figma Live page"]
   AD -. "findings" .-> A
 ```
@@ -136,6 +136,7 @@ flowchart LR
 | Token export, palette and generation | [tokens/README.md](../tokens/README.md) |
 | Machine checks and the checks a person makes | [checks.md](checks.md), [.github/workflows/checks.yml](../.github/workflows/checks.yml) |
 | What is missing or accepted | [known-gaps.md](known-gaps.md) |
+| Why each decision was made, a note per component, the release journal | This folder as an Obsidian vault: [Home.md](Home.md), [decisions/](decisions/), [components/](components/), [releases/](releases/) |
 | The sync skill | [.claude/skills/sync-component/SKILL.md](../.claude/skills/sync-component/SKILL.md) |
 | Releases and notes | [.claude/skills/release/SKILL.md](../.claude/skills/release/SKILL.md), [CHANGELOG.md](../CHANGELOG.md), [.github/workflows/release.yml](../.github/workflows/release.yml) |
 | The team's roles | [.claude/agents/](../.claude/agents/) |

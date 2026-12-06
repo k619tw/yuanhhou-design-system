@@ -1450,7 +1450,7 @@ See [ios.md](ios.md).
 
 ## Timeline
 
-An ordered list of moments on a vertical line: experience, milestones, release history. Figma: page `Timeline` (node `310:2`), component set `Timeline` (node `310:61`; Size: Medium, Large) with a nested `_Timeline Item` (node `310:13`). Shared: the same component on web and iOS (SwiftUI has no timeline, so iOS has a small custom view; see [ios.md](ios.md)).
+An ordered list of moments on a vertical line: experience, milestones, release history. Figma: page `Timeline` (node `310:2`), component set `Timeline` (node `310:61`; Size: Medium, Large) with nested `_Timeline Item/Medium` and `_Timeline Item/Large` (nodes `310:3`, `310:8`). Shared: the same component on web and iOS (SwiftUI has no timeline, so iOS has a small custom view; see [ios.md](ios.md)).
 
 ### When to use
 - To show steps or moments in order: a work history, project milestones, a release history.

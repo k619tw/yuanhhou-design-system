@@ -1,0 +1,158 @@
+# Tables for the vault. Status capsules come from the formulas below and the CSS snippet
+# .obsidian/snippets/ds-status.css (Settings > Appearance > CSS snippets).
+formulas:
+  figma_badge: if(note.figma_status == "done", html('<span class="ds-status ds-done">Done</span>'), if(note.figma_status == "in progress", html('<span class="ds-status ds-progress">In progress</span>'), if(note.figma_status == "planned", html('<span class="ds-status ds-planned">Planned</span>'), if(note.figma_status == "none", html('<span class="ds-status ds-none">Not built</span>'), ""))))
+  web_badge: if(note.web_status == "done", html('<span class="ds-status ds-done">Done</span>'), if(note.web_status == "in progress", html('<span class="ds-status ds-progress">In progress</span>'), if(note.web_status == "planned", html('<span class="ds-status ds-planned">Planned</span>'), if(note.web_status == "none", html('<span class="ds-status ds-none">Not built</span>'), ""))))
+  ios_badge: if(note.ios_status == "done", html('<span class="ds-status ds-done">Done</span>'), if(note.ios_status == "in progress", html('<span class="ds-status ds-progress">In progress</span>'), if(note.ios_status == "planned", html('<span class="ds-status ds-planned">Planned</span>'), if(note.ios_status == "none", html('<span class="ds-status ds-none">Not built</span>'), ""))))
+  android_badge: if(note.android_status == "done", html('<span class="ds-status ds-done">Done</span>'), if(note.android_status == "in progress", html('<span class="ds-status ds-progress">In progress</span>'), if(note.android_status == "planned", html('<span class="ds-status ds-planned">Planned</span>'), if(note.android_status == "none", html('<span class="ds-status ds-none">Not built</span>'), ""))))
+  decision_badge: if(note.status == "accepted", html('<span class="ds-status ds-done">Accepted</span>'), if(note.status == "proposed", html('<span class="ds-status ds-progress">Proposed</span>'), if(note.status == "superseded", html('<span class="ds-status ds-muted">Superseded</span>'), note.status)))
+  inbox_badge: if(note.status == "new", html('<span class="ds-status ds-planned">New</span>'), if(note.status == "researching", html('<span class="ds-status ds-progress">Researching</span>'), if(note.status == "done", html('<span class="ds-status ds-done">Done</span>'), note.status)))
+properties:
+  note.kind:
+    displayName: Platforms
+  note.ios_build:
+    displayName: Built on iOS as
+  note.web:
+    displayName: Web API
+  note.ios:
+    displayName: iOS API
+  note.since:
+    displayName: Since
+  note.figma:
+    displayName: Figma link
+  note.hig:
+    displayName: Apple HIG
+  note.m3:
+    displayName: Material 3
+  note.date:
+    displayName: Date
+  note.release:
+    displayName: Release
+  note.bump:
+    displayName: Bump
+  note.summary:
+    displayName: Summary
+  note.affects:
+    displayName: Affects
+  note.captured:
+    displayName: Captured
+  note.source:
+    displayName: Source
+  formula.figma_badge:
+    displayName: Figma
+  formula.web_badge:
+    displayName: Web
+  formula.ios_badge:
+    displayName: iOS
+  formula.android_badge:
+    displayName: Android
+  formula.decision_badge:
+    displayName: Status
+  formula.inbox_badge:
+    displayName: Status
+views:
+  - type: table
+    name: Components
+    filters:
+      and:
+        - file.inFolder("components")
+    order:
+      - file.name
+      - kind
+      - formula.figma_badge
+      - formula.web_badge
+      - formula.ios_badge
+      - formula.android_badge
+      - since
+      - figma
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Native first
+    filters:
+      and:
+        - file.inFolder("components")
+    groupBy:
+      property: ios_build
+      direction: ASC
+    order:
+      - file.name
+      - ios
+      - hig
+      - m3
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Decisions
+    filters:
+      and:
+        - file.inFolder("decisions")
+    order:
+      - file.name
+      - formula.decision_badge
+      - date
+      - release
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Releases
+    filters:
+      and:
+        - file.inFolder("releases")
+    order:
+      - file.name
+      - date
+      - bump
+      - summary
+    sort:
+      - property: date
+        direction: DESC
+      - property: file.name
+        direction: DESC
+  - type: table
+    name: Foundations
+    filters:
+      or:
+        - file.inFolder("tokens")
+        - file.inFolder("themes")
+    groupBy:
+      property: type
+      direction: DESC
+    order:
+      - file.name
+      - figma
+      - web
+      - ios
+  - type: kanban
+    name: Inbox board
+    filters:
+      and:
+        - file.inFolder("inbox")
+    groupBy:
+      property: note.status
+      direction: ASC
+    groupOrder:
+      - new
+      - researching
+      - done
+    order:
+      - file.name
+      - captured
+      - affects
+  - type: table
+    name: Inbox
+    filters:
+      and:
+        - file.inFolder("inbox")
+    order:
+      - file.name
+      - formula.inbox_badge
+      - captured
+      - affects
+      - source
+    sort:
+      - property: captured
+        direction: DESC

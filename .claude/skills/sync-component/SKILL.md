@@ -29,6 +29,7 @@ Everything is in this repo: React in `web/`, SwiftUI in `ios/`, shared docs in `
 
 ## 4. Update docs and Figma frames
 - Update the component's section in `docs/components.md`, `design-system-rules.md` if a rule or token pairing changed, and the row in `docs/ios.md`.
+- Obsidian vault (`docs/`, start at `docs/Home.md`): update the component's note in `docs/components/` (properties: Figma node, web and iOS API, platform status; a new component gets a note from `docs/templates/Component template.md`). If the change is a decision (a new rule, token pattern or trade-off), add `docs/decisions/ADR-NNN <decision>.md` from the ADR template. Notes link to the specs; they do not copy them.
 - Update the `Component documentation` frame on the component's Figma page so it matches the markdown. Do not rename that frame. This is part of the change, not a follow-up: the work is not done until the frame matches.
 - **Sweep for the same statement everywhere.** A rule or fact rarely lives in one place. For every sentence you changed (a mode list, a token, a "which icon" rule, a size), search for its old wording in all markdown files (`git ls-files '*.md'`) and in the `Component documentation` frame of **every** component page, not just the one you edited (read-only `use_figma`, one page per call, filter the frame's text with a regex of the old words). Fix each hit in the markdown and in Figma. Changes to tokens, themes, shared rules or icons touch many pages.
 

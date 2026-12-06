@@ -15,6 +15,7 @@ One Figma design system, implemented twice: React in `web/` and SwiftUI in `ios/
 | iOS usage | `docs/ios.md` |
 | What is missing or accepted | `docs/known-gaps.md`: read it before calling something a bug |
 | Machine checks for repeat mistakes | `docs/checks.md`: a mistake made twice becomes a check |
+| Decisions (ADRs), component notes, release journal, research inbox | Obsidian vault: open `docs/` as a vault, start at `docs/Home.md`. Notes link to the specs above, never replace them |
 
 ## Packages
 - Web: `@yuanhhou/ds` from `web/`, public on npm. A plain folder install crashes hook components in production builds; see `web/README.md`.
@@ -33,7 +34,7 @@ One Figma design system, implemented twice: React in `web/` and SwiftUI in `ios/
 Use `/sync-component <Component|tokens> [figma|code]` (`.claude/skills/sync-component`); start Claude in this folder so the skill is found. Its steps apply to any change, with or without the command:
 1. Read Figma first; do not trust docs over it.
 2. Apply to both platforms and, for a code-first change, to the Figma component.
-3. Update `docs/components.md`, `design-system-rules.md` and `docs/ios.md` as needed, and the `Component documentation` frame.
+3. Update `docs/components.md`, `design-system-rules.md` and `docs/ios.md` as needed, the `Component documentation` frame, and the vault notes (`docs/components/`, and a new `docs/decisions/` ADR when the change is a decision).
 4. Sweep every markdown file and every component page's frame for the old wording. The change is not done until the sweep is clean.
 5. Validate: `node tokens/generate.mjs --check` and `node tokens/palette.mjs --check`; the rule checks `node scripts/check-docs.mjs`, `check-native-first.mjs` and `check-strings.mjs` (what each catches: `docs/checks.md`; CI runs them all on every pull request); `npm run build`, `build:lib` and `lint` in `web/`; `xcodebuild` for `ios/` and `xcodebuild test` in `ios/YuanhhouDSKit/`; check visual changes in the browser and the simulator.
 
