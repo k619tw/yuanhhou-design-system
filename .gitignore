@@ -1,14 +1,3 @@
 .DS_Store
 .build/
 .swiftpm/
-
-# Obsidian vault in docs/: share only the vault settings, keep the rest local
-docs/.obsidian/*
-!docs/.obsidian/app.json
-!docs/.obsidian/appearance.json
-!docs/.obsidian/bookmarks.json
-!docs/.obsidian/graph.json
-!docs/.obsidian/templates.json
-!docs/.obsidian/snippets/
-docs/.trash/
-docs/attachments/

@@ -44,8 +44,7 @@ Same text in all places. Sections in this order, only those that apply: **Breaki
 2. `web/package.json` and `web/package-lock.json`: in `web/`, `npm version X.Y.Z --no-git-tag-version`.
 3. `DSVersion.swift`: `current = "X.Y.Z"`.
 4. Figma `Release Note` page: create an instance of `Release entry` (`161:2`), insert it at the top of the `Releases` list (`insertChild(0, …)`), name it `vX.Y.Z`, and set its properties: `Version` (`vX.Y.Z`), `Date`, `Summary`, each section's text (bullets joined with `\n`, each starting with `• `) and `Show Breaking/Added/Changed/Fixed` (off for empty sections). Read the property keys from the component; do not hardcode their ids. Take one screenshot of the `Release notes` frame to check it.
-5. Release journal in the Obsidian vault: add `docs/releases/Release X.Y.Z.md` from `docs/templates/Release template.md` (version, date, bump, the summary, links to the component and decision notes it touches), and set `since` on any new component note.
-6. If the workflow or packages changed, also update `docs/workflow.md` and the Figma workflow diagram (see `CLAUDE.md`).
+5. If the workflow or packages changed, also update `docs/workflow.md` and the Figma workflow diagram (see `CLAUDE.md`).
 
 ## 6. Validate
 Rerun `npm run build:lib` and the iOS build (the version changed). Then test as an outside app: `npm pack`, install the file in a new test app outside this repo, and open a production build in the browser with Button, Input, Toggle, Checkbox, Radio and Accordion, checking for no console errors. Dev mode and the demo catalog do not catch install problems. Confirm `CHANGELOG.md`, `package.json`, `DSVersion.swift` and the Figma entry all show `X.Y.Z`.
