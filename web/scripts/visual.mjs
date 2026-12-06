@@ -48,9 +48,9 @@ export function serve(dist) {
   return new Promise((done) => server.listen(0, () => done({ url: `http://localhost:${server.address().port}/`, close: () => server.close() })))
 }
 
-/* The brand fonts come from Google Fonts, whose servers do not all return the same bytes for one URL: two runs a minute
-   apart once drew Cedar's text a shade differently on every page. So every font response is saved the first time and
-   replayed after that, and both builds (and both shoots of one run) draw text with exactly the same files. */
+/* The brand fonts come from Google Fonts, whose servers do not all answer one URL from the same cache. Every font
+   response is saved the first time and replayed after that, so both builds (and both shoots of one run) draw text with
+   exactly the same files, whatever the servers do in between. */
 const FONT_HOSTS = /^https:\/\/fonts\.(googleapis|gstatic)\.com\//
 const FONT_CACHE = resolve(process.env.VISUAL_FONT_CACHE ?? join(import.meta.dirname, '..', '.visual', 'fonts'))
 async function replayFonts(page) {
@@ -67,6 +67,11 @@ async function replayFonts(page) {
     await route.fulfill({ status: 200, body: readFileSync(file), headers: { 'content-type': readFileSync(`${file}.type`, 'utf8'), 'access-control-allow-origin': '*' } })
   })
 }
+
+/* Chromium on Linux hints text to whole pixels by default, so a label's width depends on the runner's font settings
+   (the same Toggle label measured 2 px wider on GitHub than in a local run). Without hinting, text uses the font's own
+   fractional advances everywhere, as Figma does, so widths match between machines and against Figma. */
+export const launch = () => chromium.launch({ args: ['--font-render-hinting=none'] })
 
 /* Opens the demo in one mode: the shell's own Theme and Appearance menus, then waits for the brand's web fonts. */
 export async function openInMode(browser, url, mode, { scale = 1 } = {}) {
@@ -97,7 +102,7 @@ async function shoot(dist, out) {
   rmSync(out, { recursive: true, force: true })
   mkdirSync(out, { recursive: true })
   const server = await serve(dist)
-  const browser = await chromium.launch()
+  const browser = await launch()
   const titles = {}
   let count = 0
   for (const mode of MODES) {
@@ -107,7 +112,10 @@ async function shoot(dist, out) {
       await page.waitForSelector('article.showcase-page')
       await settle(page)
       titles[id] = await page.$eval('article.showcase-page h1, article.showcase-page h2', (h) => h.textContent.trim()).catch(() => id)
-      await page.screenshot({ path: join(out, `${id}--${mode.id}.png`), fullPage: true, animations: 'disabled', caret: 'hide' })
+      // The demo's own menus (language, theme, appearance, density) are native selects, not design system components.
+      // Chromium draws a select's text a pixel higher or lower depending on when the brand font finished loading, so
+      // they are masked: otherwise every page "changes" in whichever mode the font loads late.
+      await page.screenshot({ path: join(out, `${id}--${mode.id}.png`), fullPage: true, animations: 'disabled', caret: 'hide', mask: [page.locator('select')], maskColor: '#808080' })
       count++
     }
     await page.close()

@@ -16,9 +16,8 @@
  * Figma side comes from the REST API; the GitHub workflow .github/workflows/figma-parity.yml does this. */
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import { chromium } from 'playwright'
 import { PNG } from 'pngjs'
-import { MODES, diffImages, openInMode, serve } from './visual.mjs'
+import { MODES, diffImages, launch, openInMode, serve } from './visual.mjs'
 
 const web = resolve(import.meta.dirname, '..')
 const parity = JSON.parse(readFileSync(join(web, 'src/showcase/parity.json'), 'utf8'))
@@ -109,7 +108,7 @@ async function figmaFromApi(out) {
 
 async function shootWeb(out) {
   const server = await serve(join(web, 'dist'))
-  const browser = await chromium.launch()
+  const browser = await launch()
   for (const mode of MODES) {
     const page = await openInMode(browser, `${server.url}#/parity`, mode, { scale: SCALE })
     for (const { id } of parity.cases) await page.locator(`[data-parity="${id}"]`).screenshot({ path: join(out, `${id}--${mode.id}.png`), animations: 'disabled' })
