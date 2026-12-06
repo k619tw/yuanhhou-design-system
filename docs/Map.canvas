@@ -1,0 +1,593 @@
+{
+	"nodes": [
+		{
+			"type": "group",
+			"label": "Figma: source of truth",
+			"x": -20,
+			"y": -40,
+			"width": 320,
+			"height": 540,
+			"color": "6",
+			"id": "d8169b6fb629b829"
+		},
+		{
+			"type": "text",
+			"text": "**Tokens library**\n01 Primitives, 02 Semantics: colours, corners, fonts, 6 modes\n[Open](https://www.figma.com/design/5iR1wP3qoTT4uD6d20ekVv/Tokens)",
+			"x": 0,
+			"y": 0,
+			"width": 280,
+			"height": 140,
+			"id": "c996e61804bd1895"
+		},
+		{
+			"type": "text",
+			"text": "**DS - Components**\nComponents and their doc frames\n[Open](https://www.figma.com/design/GLymoPHNnAmM4irCifF2Ei/DS-Components)",
+			"x": 0,
+			"y": 160,
+			"width": 280,
+			"height": 140,
+			"id": "21350b8a67269b12"
+		},
+		{
+			"type": "text",
+			"text": "**iOS System Components**\nNative iOS controls with the brand\n[Open](https://www.figma.com/design/Ow4FgnInMQhUgn0LEz4ugM/iOS-System-Components)",
+			"x": 0,
+			"y": 320,
+			"width": 280,
+			"height": 140,
+			"id": "132eaf25ca2d587c"
+		},
+		{
+			"type": "group",
+			"label": "Tokens",
+			"x": 380,
+			"y": -40,
+			"width": 300,
+			"height": 740,
+			"color": "5",
+			"id": "09cc59591be35096"
+		},
+		{
+			"type": "file",
+			"file": "tokens/Colour palette.md",
+			"x": 400,
+			"y": 0,
+			"width": 260,
+			"height": 80,
+			"id": "09b8725d5a009937"
+		},
+		{
+			"type": "file",
+			"file": "tokens/Semantic colours.md",
+			"x": 400,
+			"y": 100,
+			"width": 260,
+			"height": 80,
+			"id": "694bc6e4f8072c1c"
+		},
+		{
+			"type": "file",
+			"file": "tokens/Accent colours.md",
+			"x": 400,
+			"y": 200,
+			"width": 260,
+			"height": 80,
+			"id": "30478c05bd449bbc"
+		},
+		{
+			"type": "file",
+			"file": "tokens/Brand shape.md",
+			"x": 400,
+			"y": 300,
+			"width": 260,
+			"height": 80,
+			"id": "b249223fd37b6c5d"
+		},
+		{
+			"type": "file",
+			"file": "tokens/Typography.md",
+			"x": 400,
+			"y": 400,
+			"width": 260,
+			"height": 80,
+			"id": "d854b02de2ff5ed3"
+		},
+		{
+			"type": "file",
+			"file": "tokens/Theme fonts.md",
+			"x": 400,
+			"y": 500,
+			"width": 260,
+			"height": 80,
+			"id": "d3cb9ac3f2276272"
+		},
+		{
+			"type": "file",
+			"file": "tokens/Spacing and sizes.md",
+			"x": 400,
+			"y": 600,
+			"width": 260,
+			"height": 80,
+			"id": "77ea303639fa6c7b"
+		},
+		{
+			"type": "group",
+			"label": "Themes: 6 modes",
+			"x": 780,
+			"y": -40,
+			"width": 300,
+			"height": 340,
+			"color": "1",
+			"id": "85052e36f977134c"
+		},
+		{
+			"type": "file",
+			"file": "themes/Default theme.md",
+			"x": 800,
+			"y": 0,
+			"width": 260,
+			"height": 80,
+			"id": "9e2260eed4827f03"
+		},
+		{
+			"type": "file",
+			"file": "themes/EVA theme.md",
+			"x": 800,
+			"y": 100,
+			"width": 260,
+			"height": 80,
+			"id": "64941deef7983075"
+		},
+		{
+			"type": "file",
+			"file": "themes/Cedar theme.md",
+			"x": 800,
+			"y": 200,
+			"width": 260,
+			"height": 80,
+			"id": "052aeee1e785e831"
+		},
+		{
+			"type": "group",
+			"label": "Components",
+			"x": 1180,
+			"y": -40,
+			"width": 580,
+			"height": 1080,
+			"color": "4",
+			"id": "80446263006b3370"
+		},
+		{
+			"type": "text",
+			"text": "**Shared** (no suffix)",
+			"x": 1200,
+			"y": 0,
+			"width": 260,
+			"height": 40,
+			"id": "a8abfa399f952338"
+		},
+		{
+			"type": "text",
+			"text": "**(Web) + native on iOS**",
+			"x": 1480,
+			"y": 0,
+			"width": 260,
+			"height": 40,
+			"id": "7b2916ade5190dc4"
+		},
+		{
+			"type": "file",
+			"file": "components/Button.md",
+			"x": 1200,
+			"y": 50,
+			"width": 260,
+			"height": 80,
+			"id": "b1c1cdd62c83fbb8"
+		},
+		{
+			"type": "file",
+			"file": "components/Icon Button.md",
+			"x": 1200,
+			"y": 150,
+			"width": 260,
+			"height": 80,
+			"id": "8213c8e54a37bebd"
+		},
+		{
+			"type": "file",
+			"file": "components/Utility Icon.md",
+			"x": 1200,
+			"y": 250,
+			"width": 260,
+			"height": 80,
+			"id": "c50c89e605231ba8"
+		},
+		{
+			"type": "file",
+			"file": "components/Badge.md",
+			"x": 1200,
+			"y": 350,
+			"width": 260,
+			"height": 80,
+			"id": "713a1602180089b6"
+		},
+		{
+			"type": "file",
+			"file": "components/Card.md",
+			"x": 1200,
+			"y": 450,
+			"width": 260,
+			"height": 80,
+			"id": "40407bc9b4a8bece"
+		},
+		{
+			"type": "file",
+			"file": "components/Image Card.md",
+			"x": 1200,
+			"y": 550,
+			"width": 260,
+			"height": 80,
+			"id": "6b1f1aaacd204157"
+		},
+		{
+			"type": "file",
+			"file": "components/Timeline.md",
+			"x": 1200,
+			"y": 650,
+			"width": 260,
+			"height": 80,
+			"id": "4b6cf671f50af012"
+		},
+		{
+			"type": "file",
+			"file": "components/Link.md",
+			"x": 1480,
+			"y": 50,
+			"width": 260,
+			"height": 80,
+			"id": "b323a8532858a1b5"
+		},
+		{
+			"type": "file",
+			"file": "components/Input.md",
+			"x": 1480,
+			"y": 150,
+			"width": 260,
+			"height": 80,
+			"id": "c62479b3ddc4f46d"
+		},
+		{
+			"type": "file",
+			"file": "components/Toggle.md",
+			"x": 1480,
+			"y": 250,
+			"width": 260,
+			"height": 80,
+			"id": "e562290cfaccfcbd"
+		},
+		{
+			"type": "file",
+			"file": "components/Checkbox.md",
+			"x": 1480,
+			"y": 350,
+			"width": 260,
+			"height": 80,
+			"id": "08e87822bbc10ea4"
+		},
+		{
+			"type": "file",
+			"file": "components/Radio.md",
+			"x": 1480,
+			"y": 450,
+			"width": 260,
+			"height": 80,
+			"id": "eed80aa651ec0903"
+		},
+		{
+			"type": "file",
+			"file": "components/Segmented Control.md",
+			"x": 1480,
+			"y": 550,
+			"width": 260,
+			"height": 80,
+			"id": "0517ea65aa2cb883"
+		},
+		{
+			"type": "file",
+			"file": "components/Accordion.md",
+			"x": 1480,
+			"y": 650,
+			"width": 260,
+			"height": 80,
+			"id": "5b10ee726e1d75d3"
+		},
+		{
+			"type": "file",
+			"file": "components/Modal.md",
+			"x": 1480,
+			"y": 750,
+			"width": 260,
+			"height": 80,
+			"id": "9e11ffaaa9aadd91"
+		},
+		{
+			"type": "file",
+			"file": "components/Description List.md",
+			"x": 1480,
+			"y": 850,
+			"width": 260,
+			"height": 80,
+			"id": "d7c236256e690d9d"
+		},
+		{
+			"type": "file",
+			"file": "components/List Section (iOS).md",
+			"x": 1480,
+			"y": 950,
+			"width": 260,
+			"height": 80,
+			"id": "54f422f831da7e41"
+		},
+		{
+			"type": "group",
+			"label": "Platforms and apps",
+			"x": 1840,
+			"y": -40,
+			"width": 320,
+			"height": 600,
+			"color": "3",
+			"id": "8c93d72f482d379d"
+		},
+		{
+			"type": "text",
+			"text": "**Web**: `@yuanhhou/ds` on npm\nReact, CSS variables, English and Japanese",
+			"x": 1860,
+			"y": 0,
+			"width": 280,
+			"height": 120,
+			"id": "07fd4544873079d8"
+		},
+		{
+			"type": "text",
+			"text": "**iOS**: YuanhhouDSKit\nSwiftUI, native controls styled with tokens, Dynamic Type",
+			"x": 1860,
+			"y": 140,
+			"width": 280,
+			"height": 120,
+			"id": "182935ec9575229e"
+		},
+		{
+			"type": "text",
+			"text": "**Android** (planned)\nMaterial 3 and Compose\n[[Android Material 3 mode]]",
+			"x": 1860,
+			"y": 280,
+			"width": 280,
+			"height": 120,
+			"id": "67a7e02901890829"
+		},
+		{
+			"type": "text",
+			"text": "**Portfolio**: yuanhhou.com and the iOS app\nAdopts each release like an outside app",
+			"x": 1860,
+			"y": 420,
+			"width": 280,
+			"height": 120,
+			"id": "fab9a839fc9d1113"
+		},
+		{
+			"type": "group",
+			"label": "Decisions (why)",
+			"x": -20,
+			"y": -380,
+			"width": 1700,
+			"height": 240,
+			"color": "2",
+			"id": "bcdc505b1b69efe7"
+		},
+		{
+			"type": "file",
+			"file": "decisions/ADR-001 Figma is the source of truth.md",
+			"x": 0,
+			"y": -340,
+			"width": 260,
+			"height": 80,
+			"id": "c55bce55a79fb710"
+		},
+		{
+			"type": "file",
+			"file": "decisions/ADR-002 Native first on every platform.md",
+			"x": 280,
+			"y": -340,
+			"width": 260,
+			"height": 80,
+			"id": "ee8d143049a3d220"
+		},
+		{
+			"type": "file",
+			"file": "decisions/ADR-003 Colours and corners are generated from one export.md",
+			"x": 560,
+			"y": -340,
+			"width": 260,
+			"height": 80,
+			"id": "8b12582d801f0a51"
+		},
+		{
+			"type": "file",
+			"file": "decisions/ADR-004 Corners follow the brand.md",
+			"x": 840,
+			"y": -340,
+			"width": 260,
+			"height": 80,
+			"id": "659489b293d2b60f"
+		},
+		{
+			"type": "file",
+			"file": "decisions/ADR-005 Accent colours stay apart from status colours.md",
+			"x": 1120,
+			"y": -340,
+			"width": 260,
+			"height": 80,
+			"id": "925d423144650556"
+		},
+		{
+			"type": "file",
+			"file": "decisions/ADR-006 One colour palette for every brand.md",
+			"x": 1400,
+			"y": -340,
+			"width": 260,
+			"height": 80,
+			"id": "3591179bf3597a1f"
+		},
+		{
+			"type": "file",
+			"file": "decisions/ADR-007 Foreground pair names have no extra on group.md",
+			"x": 0,
+			"y": -240,
+			"width": 260,
+			"height": 80,
+			"id": "3e428c9e63f839db"
+		},
+		{
+			"type": "file",
+			"file": "decisions/ADR-008 Theme fonts on web, system font on iOS.md",
+			"x": 280,
+			"y": -240,
+			"width": 260,
+			"height": 80,
+			"id": "6c7194472e46c409"
+		},
+		{
+			"type": "file",
+			"file": "decisions/ADR-009 EVA is red and black.md",
+			"x": 560,
+			"y": -240,
+			"width": 260,
+			"height": 80,
+			"id": "31038a7a20a69652"
+		},
+		{
+			"type": "file",
+			"file": "decisions/ADR-010 A mistake made twice becomes a check.md",
+			"x": 840,
+			"y": -240,
+			"width": 260,
+			"height": 80,
+			"id": "588f7e81b701bca5"
+		},
+		{
+			"type": "file",
+			"file": "decisions/ADR-011 Grouped lists use Apple's grouped backgrounds.md",
+			"x": 1120,
+			"y": -240,
+			"width": 260,
+			"height": 80,
+			"id": "d5668a5a0b8e6845"
+		},
+		{
+			"type": "file",
+			"file": "Home.md",
+			"x": 1720,
+			"y": -340,
+			"width": 260,
+			"height": 80,
+			"id": "22fb1ed241545d6f"
+		},
+		{
+			"type": "file",
+			"file": "workflow.md",
+			"x": 1720,
+			"y": -240,
+			"width": 260,
+			"height": 80,
+			"id": "e3a2501a1a24e901"
+		}
+	],
+	"edges": [
+		{
+			"id": "f7ea81a3a9f960b5",
+			"fromNode": "d8169b6fb629b829",
+			"fromSide": "right",
+			"toNode": "09cc59591be35096",
+			"toSide": "left",
+			"toEnd": "arrow",
+			"label": "export-figma.js \u2192 colors.json \u2192 generate.mjs"
+		},
+		{
+			"id": "4a1b8e2b759c8446",
+			"fromNode": "09b8725d5a009937",
+			"fromSide": "bottom",
+			"toNode": "694bc6e4f8072c1c",
+			"toSide": "top",
+			"toEnd": "arrow",
+			"label": "aliases"
+		},
+		{
+			"id": "b19b59e866d54c88",
+			"fromNode": "09cc59591be35096",
+			"fromSide": "right",
+			"toNode": "85052e36f977134c",
+			"toSide": "left",
+			"toEnd": "arrow",
+			"label": "one value per mode"
+		},
+		{
+			"id": "11099b449eb286ed",
+			"fromNode": "85052e36f977134c",
+			"fromSide": "right",
+			"toNode": "80446263006b3370",
+			"toSide": "left",
+			"toEnd": "arrow",
+			"label": "components bind to tokens"
+		},
+		{
+			"id": "5ddcdd83486aa8fa",
+			"fromNode": "80446263006b3370",
+			"fromSide": "right",
+			"toNode": "8c93d72f482d379d",
+			"toSide": "left",
+			"toEnd": "arrow",
+			"label": "/sync-component"
+		},
+		{
+			"id": "34f9d4b311c537c8",
+			"fromNode": "fab9a839fc9d1113",
+			"fromSide": "left",
+			"toNode": "80446263006b3370",
+			"toSide": "right",
+			"toEnd": "arrow",
+			"label": "findings come back"
+		},
+		{
+			"id": "ac03d210b1df84a7",
+			"fromNode": "c55bce55a79fb710",
+			"fromSide": "bottom",
+			"toNode": "d8169b6fb629b829",
+			"toSide": "top",
+			"toEnd": "arrow"
+		},
+		{
+			"id": "4287d66c2ad82974",
+			"fromNode": "3591179bf3597a1f",
+			"fromSide": "bottom",
+			"toNode": "09b8725d5a009937",
+			"toSide": "top",
+			"toEnd": "arrow"
+		},
+		{
+			"id": "b190bc042a17b8f7",
+			"fromNode": "31038a7a20a69652",
+			"fromSide": "bottom",
+			"toNode": "64941deef7983075",
+			"toSide": "top",
+			"toEnd": "arrow"
+		},
+		{
+			"id": "75fef37f4ad667c8",
+			"fromNode": "ee8d143049a3d220",
+			"fromSide": "bottom",
+			"toNode": "80446263006b3370",
+			"toSide": "top",
+			"toEnd": "arrow"
+		}
+	]
+}

@@ -11,6 +11,7 @@ One Figma design system, built for two platforms: **React** for web and **SwiftU
 | `docs/workflow.md` | Diagrams of how Figma, the token generator, the two packages and the apps fit together, and the steps of every change (also in Figma: Ai Design Systems Workflow) |
 | `docs/components.md` | One section per component: when to use, properties, layout, color tokens, do and don't, accessibility, code |
 | `docs/ios.md` | How each component is used in SwiftUI, and the native-first rule |
+| `docs/` as an Obsidian vault | Open the folder in Obsidian and start at `Home.md`: decisions (ADRs), a note per component, token and theme notes, a release journal, a research inbox, tables and a map. Plain Markdown, so it also reads on GitHub |
 | `design-system-rules.md` | Token layers, color pairing, contrast audit, platform rules |
 | `.claude/skills/sync-component/` | The one command that syncs Figma, React and SwiftUI |
 | `.claude/skills/release/` | `/release`: version, release notes (`CHANGELOG.md` and the Figma `Release Note` page) and tag |
