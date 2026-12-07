@@ -1,7 +1,7 @@
 /* Timeline: a ring for each item on a 2px line. The text starts 32 in; the ring keeps its circle in every brand.
    The ring is centred on the item's first line (the label, or the title when there is no label).
    --timeline-progress (0 to 1) fills the line from the top in action/primary; unset, the fill is 0.
-   A marker fills in action/primary (Figma `Passed`) once the fill is past its centre: --timeline-at, written on each
+   A marker fills in action/primary (Figma `Show filled marker`) once the fill is past its centre: --timeline-at, written on each
    item by the component, is where that centre sits along the line (0 to 1). */
 .timeline {
   --_ring: var(--size-icon-xs);
@@ -71,7 +71,7 @@
   height: var(--_ring);
   box-sizing: border-box;
   border-radius: 50%;
-  /* Passed: --_passed is 0 until the fill is past this marker's centre, then 1. The ring and its middle both take the
+  /* Filled: --_passed is 0 until the fill is past this marker's centre, then 1. The ring and its middle both take the
      fill's colour, so the marker becomes a solid dot. */
   --_passed: clamp(0, (var(--timeline-progress, 0) - var(--timeline-at, 2)) * 100000, 1);
   background: color-mix(in srgb, var(--color-action-primary) calc(var(--_passed) * 100%), var(--color-background-primary));

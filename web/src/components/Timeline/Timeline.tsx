@@ -17,7 +17,7 @@ export interface TimelineProps extends HTMLAttributes<HTMLOListElement> {
   size?: TimelineSize
   /**
    * How much of the line is filled in `action/primary`, 0 to 1, from the top. Leave it out for no fill. Each marker
-   * fills (Figma `Passed`) once the fill is past its centre. To drive it from scroll without re-rendering, set the
+   * fills (Figma `Show filled marker`) once the fill is past its centre. To drive it from scroll without re-rendering, set the
    * `--timeline-progress` CSS variable on the list or a parent instead.
    */
   progress?: number

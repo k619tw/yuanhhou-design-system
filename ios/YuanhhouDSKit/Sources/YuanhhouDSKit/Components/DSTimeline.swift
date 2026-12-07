@@ -8,7 +8,7 @@ public enum DSTimelineSize: String, CaseIterable, Identifiable {
     public var label: Text { Text(LocalizedStringKey(title), bundle: .module) }
 }
 
-/// How much of the line is filled in `action/primary`. Each marker fills too (Figma `Passed`) once the fill reaches it.
+/// How much of the line is filled in `action/primary`. Each marker fills too (Figma `Show filled marker`) once the fill reaches it.
 public enum DSTimelineFill: String, CaseIterable, Identifiable {
     /// No fill: the line in `border/primary` only.
     case none
@@ -119,7 +119,7 @@ private struct DSTimelineRow: View {
 }
 
 /// The 12 pt ring (`size/icon/xs`): `background/primary` with a 2 pt `border/brand` ring. A circle in every brand.
-/// Passed (the fill has reached its centre): a solid `action/primary` dot, the colour of the fill, fades in over the ring.
+/// Filled (the fill has reached its centre): a solid `action/primary` dot, the colour of the fill, fades in over the ring.
 private struct DSTimelineMarker: View {
     let fill: DSTimelineFill
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
