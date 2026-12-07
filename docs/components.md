@@ -1468,9 +1468,9 @@ An ordered list of moments on a vertical line: experience, milestones, release h
 | Property | Values | Notes |
 |---|---|---|
 | Size | Medium (default), Large | Medium for milestones in a page; Large for an experience section |
-| Items | `_Timeline Item` instances | Each has Label, Title and Description text, and `Show label`, `Show description` and `Passed` booleans |
+| Items | `_Timeline Item` instances | Each has Label, Title and Description text, and `Show label`, `Show description` and `Show filled marker` booleans |
 | Show fill | boolean, default off | The line fills in `action/primary` from the top. Figma shows it to the third marker as an example; code sets how far. Web: `progress` from 0 to 1, or set `--timeline-progress` yourself, for example from scroll. iOS: `fill: .none`, `.full` or `.scroll` |
-| Passed (on each item) | boolean, default off | The marker fills in `action/primary`, the colour of the fill. In Figma, turn it on for each item the fill reaches. In code it follows the fill: a marker fills once the fill is past its centre (web and iOS) |
+| Show filled marker (on each item) | boolean, default off | The ring becomes a solid `action/primary` dot, the colour of the fill. In Figma, select an item inside the timeline and turn it on for each item the fill reaches. In code it follows the fill: a marker fills once the fill is past its centre (web and iOS) |
 
 ### Layout
 | Part | Medium | Large |
@@ -1481,7 +1481,7 @@ An ordered list of moments on a vertical line: experience, milestones, release h
 | Between label, title and description | 4 (`spacing/50`) | 4 |
 | Between items | 24 (`spacing/300`) | 32 (`space/gap/section`) |
 
-- Marker: a 12 circle (`size/icon/xs`), centred on the first line of its item (the label, or the title when there is no label), with a 2 ring (`border/width/focus`). Passed, a solid 12 dot covers the ring. It stays a circle in every brand.
+- Marker: a 12 circle (`size/icon/xs`), centred on the first line of its item (the label, or the title when there is no label), with a 2 ring (`border/width/focus`). Filled, a solid 12 dot covers the ring. It stays a circle in every brand.
 - Line: 2 wide (`border/width/focus`), rounded ends, centred under the markers, from the first marker to 8 above the bottom of the list (`spacing/100`). In Figma it starts 8 from the top, behind the first marker in every case.
 - Text starts 32 from the start of the line (`spacing/400`).
 
@@ -1492,7 +1492,7 @@ An ordered list of moments on a vertical line: experience, milestones, release h
 | Title | `foreground/primary` |
 | Description | `foreground/secondary` |
 | Marker | fill `background/primary`, ring `border/brand` |
-| Marker, passed | `action/primary` (4.6:1 or better against `background/primary` and `background/secondary` in all six modes) |
+| Marker, filled | `action/primary` (4.6:1 or better against `background/primary` and `background/secondary` in all six modes) |
 | Line | `border/primary` |
 | Fill | `action/primary` |
 
@@ -1510,7 +1510,7 @@ An ordered list of moments on a vertical line: experience, milestones, release h
 - Web: an ordered list (`<ol>`), so screen readers announce the number of moments and each position. The line, markers and fill are decorative (`aria-hidden`).
 - iOS: each item reads as one element (label, title and description); the line and markers are hidden from VoiceOver.
 - The scroll fill is motion: with Reduce Motion, iOS shows it full. On web, the page decides how `--timeline-progress` moves and should respect `prefers-reduced-motion`.
-- A passed marker is filled, not only recoloured, so the state does not rely on colour. It fades in over 0.2 s; with Reduce Motion (`prefers-reduced-motion` on web) it appears at once.
+- A filled marker is solid, not only recoloured, so the state does not rely on colour. It fades in over 0.2 s; with Reduce Motion (`prefers-reduced-motion` on web) it appears at once.
 - Text scales with the type styles (Dynamic Type on iOS), and the marker stays centred on the first line.
 
 ### Code mapping
