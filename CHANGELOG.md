@@ -4,6 +4,16 @@ Every release of the yuanhhou design system: the web package `@yuanhhou/ds`, the
 
 Versions follow [semantic versioning](https://semver.org): a breaking change (a removed or renamed component, property, token or API) is a major release, or a minor one while the version is 0.x; a new component, token or feature is a minor release; fixes and doc-only changes are a patch.
 
+## 1.5.1 · 2026-12-13
+
+Segmented Control, Toggle and Radio show their state in Windows contrast themes (forced colours) on web.
+
+### Changed
+- Figma: the Timeline item boolean `Passed` is now `Show filled marker`, named like `Show label` and `Show description`. Select an item inside a timeline to find it. Publish DS - Components and accept the update in your files.
+
+### Fixed
+- Web: in forced colours (a Windows contrast theme), the selected `SegmentedControl` option is drawn in the system highlight colour, a `Toggle` track is outlined and fills with the highlight colour when on, and a checked `Radio` shows its dot. Disabled toggles, radios, checkboxes and segments use the system grey text colour. Nothing to change in your code; the Component documentation in Figma and `docs/components.md` describe it.
+
 ## 1.5.0 · 2026-12-06
 
 Timeline markers fill as the progress fill passes them, on web, iOS and in Figma.
