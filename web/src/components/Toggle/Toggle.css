@@ -72,3 +72,54 @@
 .toggle__input:disabled ~ .toggle__label {
   color: var(--color-foreground-disabled);
 }
+
+/* Forced colours (Windows contrast themes): the browser swaps every background for the system's, so the track and
+   the knob, which are only backgrounds, disappear and On cannot be told from Off. Draw them in the system's own
+   colours instead: an outlined track with the knob on the left for Off, a filled track with the knob on the right
+   for On, as a native switch is drawn there. The 1px border takes 1px of padding, so the knob keeps its size. */
+@media (forced-colors: active) {
+  .toggle__track {
+    forced-color-adjust: none;
+    padding: calc(var(--spacing-2xs) - 1px);
+    border: 1px solid CanvasText;
+    background: Canvas;
+  }
+
+  .toggle__knob {
+    background: CanvasText;
+  }
+
+  .toggle__input:checked + .toggle__track {
+    border-color: Highlight;
+    background: Highlight;
+  }
+
+  .toggle__input:checked + .toggle__track .toggle__knob {
+    background: HighlightText;
+  }
+
+  .toggle__input:focus-visible + .toggle__track {
+    outline-color: CanvasText;
+  }
+
+  .toggle__input:disabled + .toggle__track {
+    border-color: GrayText;
+    background: Canvas;
+  }
+
+  .toggle__input:disabled + .toggle__track .toggle__knob {
+    background: GrayText;
+  }
+
+  .toggle__input:disabled:checked + .toggle__track {
+    background: GrayText;
+  }
+
+  .toggle__input:disabled:checked + .toggle__track .toggle__knob {
+    background: Canvas;
+  }
+
+  .toggle__input:disabled ~ .toggle__label {
+    color: GrayText;
+  }
+}

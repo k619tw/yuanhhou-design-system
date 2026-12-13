@@ -77,3 +77,43 @@
 .radio__input:disabled ~ .radio__label {
   color: var(--color-foreground-disabled);
 }
+
+/* Forced colours (Windows contrast themes): the browser swaps every background for the system's, so the dot, which
+   is only a background, disappears and the selected option cannot be seen. Draw the ring and the dot in the system's
+   own colours instead, as a native radio is drawn there. */
+@media (forced-colors: active) {
+  .radio__circle {
+    forced-color-adjust: none;
+    border-color: CanvasText;
+    background: Canvas;
+  }
+
+  .radio__dot {
+    background: Highlight;
+  }
+
+  .radio--invalid .radio__input:not(:checked) + .radio__circle {
+    border-color: CanvasText;
+  }
+
+  .radio__input:checked + .radio__circle {
+    border-color: Highlight;
+  }
+
+  .radio__input:focus-visible + .radio__circle {
+    outline-color: CanvasText;
+  }
+
+  .radio__input:disabled + .radio__circle,
+  .radio__input:disabled:checked + .radio__circle {
+    border-color: GrayText;
+  }
+
+  .radio__input:disabled + .radio__circle .radio__dot {
+    background: GrayText;
+  }
+
+  .radio__input:disabled ~ .radio__label {
+    color: GrayText;
+  }
+}

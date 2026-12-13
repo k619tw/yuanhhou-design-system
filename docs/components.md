@@ -29,6 +29,7 @@ Component documentation for the DS - Components Figma file (`GLymoPHNnAmM4irCifF
 - **Color** binds only to the Tokens library (`02 Semantics`) and follows the pairing table in the rules file. All text pairs pass 4.5:1 in all six modes (Light, Dark, EVA Light, EVA Dark, Cedar Light, Cedar Dark).
 - **Type** uses the text styles `<Style>/Regular|Emphasized`. On web every style follows the brand's fonts: Figtree in Default, Noto Serif JP in EVA, Cormorant Garamond (BIZ UDPMincho for Japanese) in Cedar, with heavier weights for Large Title and Title 1 to 3 in EVA. Platform mode `iOS` switches to SF Pro in every brand.
 - **States:** Pressed and Disabled are designed. Hover and Focus are not yet in Figma; implement focus as a 2px `--color-border-focus` outline.
+- **Forced colours** (Windows contrast themes): the browser replaces background colours there, so a state shown only by a background (a thumb, a knob, a dot) disappears. Such parts also get a `@media (forced-colors: active)` style in system colours (`Highlight` for the selection, `GrayText` for Disabled), as native controls are drawn there. Check it in Chromium with forced colours emulated.
 - **Sizes** use size tokens where they exist (icons: `size/icon/*`).
 - **Platform suffix in the name** tells you where a component can be used:
   | Name | Use on | Today |
@@ -797,6 +798,7 @@ An on/off switch for a setting that takes effect immediately. Figma: page `Toggl
 - Space and Enter toggle it.
 - Visible focus ring: `outline: 2px solid var(--color-border-focus)` (not yet in Figma).
 - Track contrast against the surface: both Off (`border/tertiary`) and On (`action/primary`) pass 3:1 in all six modes. Do not use `action/secondary` for the Off track; it is 2.1:1 in Light.
+- Forced colours (web): the track and knob are drawn in system colours, an outlined track with the knob on the left for Off and a filled `Highlight` track for On. The iOS Toggle is native and needs nothing.
 
 ### Code mapping
 Source: `web/src/components/Toggle`.
@@ -933,6 +935,7 @@ Group helper: `foreground/secondary`; in Error `foreground/error`.
 - Group: `<fieldset>` with a `<legend>`; the helper is linked with `aria-describedby`; Error sets `aria-invalid`.
 - Unchecked outline `border/tertiary` and Error outline `border/error` pass 3:1 against the surface in all six modes; checked fill `action/primary` also passes 3:1.
 - Visible focus ring: `outline: 2px solid var(--color-border-focus)` around the box (not yet in Figma).
+- Forced colours: the box and the mark show in the system text colour; Disabled uses `GrayText`.
 
 ### Code mapping
 Source: `web/src/components/Checkbox`, `web/src/components/CheckboxGroup`.
@@ -1043,6 +1046,7 @@ Group helper: `foreground/secondary`; in Error `foreground/error`.
 - Error sets `aria-invalid` on the fieldset; the helper is linked with `aria-describedby`.
 - Unselected ring `border/tertiary` and Error ring `border/error` pass 3:1 against the surface in all six modes; the selected ring and dot use `action/primary`, which also passes 3:1.
 - Visible focus ring: `outline: 2px solid var(--color-border-focus)` around the circle (not yet in Figma).
+- Forced colours: the ring and the dot are drawn in system colours, `Highlight` for the selected ring and dot and `GrayText` for Disabled.
 
 ### Code mapping
 Source: `web/src/components/Radio`, `web/src/components/RadioGroup`.
@@ -1153,6 +1157,7 @@ Picks one of 2 to 5 short options that switch a view or a setting right away. Fi
 - Text pairs pass 4.5:1 in all six modes: `foreground/primary` on `background/primary`, `foreground/secondary` on `background/secondary`.
 - Selection is shown by the thumb and the label color together, not color alone.
 - Visible focus ring: `outline: 2px solid var(--color-border-focus)` around the focused segment (not yet in Figma). With reduced motion the thumb moves without animating.
+- Forced colours: the track gets an outline, and the thumb and the selected label use `Highlight` and `HighlightText`.
 
 ### Code mapping
 Source: `web/src/components/SegmentedControl`.

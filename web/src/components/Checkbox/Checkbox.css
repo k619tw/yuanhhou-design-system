@@ -93,3 +93,22 @@
 .checkbox__input:disabled ~ .checkbox__label {
   color: var(--color-foreground-disabled);
 }
+
+/* Forced colours (Windows contrast themes): the box and its mark already show (the browser draws the border and the
+   mark in the system's text colour). Only a disabled box looked like an enabled one: draw it in the system's colour
+   for disabled things. */
+@media (forced-colors: active) {
+  .checkbox__input:disabled + .checkbox__box,
+  .checkbox__input:disabled:checked + .checkbox__box,
+  .checkbox__input:disabled:indeterminate + .checkbox__box {
+    border-color: GrayText;
+  }
+
+  .checkbox__input:disabled + .checkbox__box .checkbox__mark {
+    stroke: GrayText;
+  }
+
+  .checkbox__input:disabled ~ .checkbox__label {
+    color: GrayText;
+  }
+}
