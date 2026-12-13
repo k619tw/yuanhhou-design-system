@@ -107,3 +107,40 @@
   letter-spacing: var(--typography-caption-1-letter-spacing);
   font-weight: var(--typography-caption-1-weight-emphasized);
 }
+
+/* Forced colours (Windows contrast themes): the browser swaps every background for the system's, so the thumb, which
+   is only a background, disappears and the choice cannot be seen. Draw the track, the thumb and the selected label in
+   the system's own colours instead, as a native radio is drawn there. */
+@media (forced-colors: active) {
+  .segmented-control {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+
+  .segmented-control__thumb {
+    forced-color-adjust: none;
+    background: Highlight;
+    box-shadow: none;
+  }
+
+  .segmented-control__option:has(> .segmented-control__input:checked) {
+    forced-color-adjust: none;
+    color: HighlightText;
+  }
+
+  .segmented-control__option:has(> .segmented-control__input:disabled) {
+    color: GrayText;
+  }
+
+  .segmented-control:has(.segmented-control__input:checked:disabled) .segmented-control__thumb {
+    background: GrayText;
+  }
+
+  .segmented-control__option:has(> .segmented-control__input:checked:disabled) {
+    color: Canvas;
+  }
+
+  .segmented-control__option:has(> .segmented-control__input:focus-visible) {
+    outline-color: CanvasText;
+  }
+}

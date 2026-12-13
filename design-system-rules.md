@@ -79,6 +79,7 @@ Accents are decorative colors with no meaning: categories, tags, avatars, illust
 3. Pressed and Disabled map to `:active` and `:disabled` / `aria-disabled`, not props.
 4. Heading styles map to real `h1/h2/h3`; Body to `p`; Button, Caption and Headline are utility classes.
 5. Every component gets a section in `docs/components.md`, and a row in `docs/ios.md`. Figma is the only source of truth: when code, docs and Figma disagree, read the Figma variables and update the docs to match.
+6. A state drawn only with a background (a thumb, a knob, a dot) also gets a `@media (forced-colors: active)` style in system colours (`Highlight`, `HighlightText`, `GrayText`, `CanvasText`). Windows contrast themes replace background colours, and the state would vanish.
 
 ## Platform rule: follow the native pattern first (hard rule)
 A Figma component is a design, not an order to redraw it on every platform. On each platform, check what the platform already provides before building a custom control. If the platform has an equivalent, no component is built for that platform: the native control is used and styled with tokens, and it is shown (Figma `<Component> (iOS)`, the app's iOS System catalog, `docs/ios.md`) rather than rebuilt.
