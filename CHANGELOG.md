@@ -4,6 +4,13 @@ Every release of the yuanhhou design system: the web package `@yuanhhou/ds`, the
 
 Versions follow [semantic versioning](https://semver.org): a breaking change (a removed or renamed component, property, token or API) is a major release, or a minor one while the version is 0.x; a new component, token or feature is a minor release; fixes and doc-only changes are a patch.
 
+## 1.6.1 · 2026-12-14
+
+Segmented Control reads an option in another language with that language's voice, on web.
+
+### Fixed
+- Web: an option's `lang` is now set on the whole segment, so the radio a screen reader announces takes it too. Before, only the visible text had it, and a Japanese option in an English page was read with the English voice. Nothing to change in your code; write the option's `ariaLabel` in the same language.
+
 ## 1.6.0 · 2026-12-14
 
 Button can be a link: give it `href` on web and it renders a real link with the button's look.
