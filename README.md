@@ -1,6 +1,6 @@
 # yuanhhou design system
 
-One Figma design system, built for two platforms: **React** for web and **SwiftUI** for iOS. Figma is the source of truth; a Claude Code skill (`/sync-component`) applies each change to both codebases, updates the docs and validates the result.
+One design system, in Figma and in code: **React** for web and **SwiftUI** for iOS. No single file is the source of truth: the person making the change is. A designer starts in Figma, an engineer in code, and a PM in a prototype built from the system. A Claude Code skill (`/sync-component`) carries each change to the rest, in either direction, updates the docs and validates the result, so design and code follow.
 
 | Folder | What |
 |---|---|

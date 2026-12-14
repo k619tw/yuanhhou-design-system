@@ -1,6 +1,6 @@
-# Design system rules (Figma to code)
+# Design system rules (Figma and code)
 
-Source of truth: Figma file `DS - Components` (key `GLymoPHNnAmM4irCifF2Ei`). Targets: web first (React + CSS custom properties), iOS/SwiftUI in sync (`ios/`, usage in `docs/ios.md`).
+Figma file: `DS - Components` (key `GLymoPHNnAmM4irCifF2Ei`). Targets: web first (React + CSS custom properties), iOS/SwiftUI in sync (`ios/`, usage in `docs/ios.md`).
 
 ## Token layers
 
@@ -78,7 +78,7 @@ Accents are decorative colors with no meaning: categories, tags, avatars, illust
 2. Use semantic tokens (CSS variables), never hex or raw px for spacing and radius.
 3. Pressed and Disabled map to `:active` and `:disabled` / `aria-disabled`, not props.
 4. Heading styles map to real `h1/h2/h3`; Body to `p`; Button, Caption and Headline are utility classes.
-5. Every component gets a section in `docs/components.md`, and a row in `docs/ios.md`. Figma is the only source of truth: when code, docs and Figma disagree, read the Figma variables and update the docs to match.
+5. Every component gets a section in `docs/components.md`, and a row in `docs/ios.md`. Docs follow Figma and code, never the other way round. When code, docs and Figma disagree, start from the change the person made (ask if it is not clear), bring the other side in line, then update the docs to match.
 6. A state drawn only with a background (a thumb, a knob, a dot) also gets a `@media (forced-colors: active)` style in system colours (`Highlight`, `HighlightText`, `GrayText`, `CanvasText`). Windows contrast themes replace background colours, and the state would vanish.
 
 ## Platform rule: follow the native pattern first (hard rule)

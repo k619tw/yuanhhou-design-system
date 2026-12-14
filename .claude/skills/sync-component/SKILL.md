@@ -10,10 +10,11 @@ One command, same steps for both platforms. `$ARGUMENTS` is a component name (`B
 
 Everything is in this repo: React in `web/`, SwiftUI in `ios/`, shared docs in `docs/` and the root. Paths below are relative to the repo root. Figma files: components `GLymoPHNnAmM4irCifF2Ei`, Tokens library `5iR1wP3qoTT4uD6d20ekVv`. Read the root `CLAUDE.md` and `design-system-rules.md` first if you have not this session: they hold the rules and the color-pairing table.
 
-## 1. Read Figma (the source of truth)
+## 1. Read Figma
+- The person's change is what counts, not Figma or the code on its own. With `figma`, the change is in the component read here. With `code`, read the code change first, then read Figma here to see what it lacks.
 - Load the `figma-use` skill, call `create_session` for the file, then read with `use_figma` (read-only). Never run two `use_figma` calls at once.
 - Component set node ids are in `docs/components.md`. Read variants, properties, bound variables, text styles, sizes. For `tokens`, run `tokens/export-figma.js` on the Tokens file and save the result as `tokens/colors.json`, then run `node tokens/generate.mjs` (never edit the generated color files); read the `Dimension` collection for spacing, radius and sizes.
-- Do not trust the markdown over Figma. If a screenshot call drops the connection, rely on the structural read instead.
+- Do not trust the markdown over Figma or the code. If a screenshot call drops the connection, rely on the structural read instead.
 
 ## 2. Diff against code
 - Web: `web/src/components/<Name>/` (`.tsx`, `.css`), exported from `web/src/components/index.ts` (the `@yuanhhou/ds` package), `web/src/styles/tokens.css`, `web/src/styles/primitives.css`, the generated `web/src/styles/colors.css`, the demo page in `web/src/showcase/` (listed in `pages.ts`).

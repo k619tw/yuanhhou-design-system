@@ -1,14 +1,14 @@
 # Workflow
 
-How the design system moves from Figma to the two packages and the apps, and the steps every change follows. The same flow is on the board in the Figma file [Ai Design Systems Workflow](https://www.figma.com/design/IJKMYKXRddNKjFwY9yWYAv/Ai-Design-Systems-Workflow?node-id=4-2).
+How a change moves between Figma, the two packages and the apps, who can start one, and the steps every change follows. The same flow is on the board in the Figma file [Ai Design Systems Workflow](https://www.figma.com/design/IJKMYKXRddNKjFwY9yWYAv/Ai-Design-Systems-Workflow?node-id=4-2).
 
 ## How the pieces fit
 
-Figma is the source of truth. Colors and the brand corners are exported once and generated for both platforms; components are synced by hand, through Claude, with the `/sync-component` skill. Real apps, starting with the portfolio, adopt each release and send back what they find.
+No single file is the source of truth: the person making the change is, and design and code follow (see [Who starts a change](#who-starts-a-change)). Colors and the brand corners are exported once from the Tokens library and generated for both platforms; components are synced through Claude with the `/sync-component` skill, from Figma to code or from code to Figma. Real apps, starting with the portfolio, adopt each release and send back what they find.
 
 ```mermaid
 flowchart LR
-  subgraph Figma["Figma (source of truth)"]
+  subgraph Figma["Figma"]
     T["Tokens library<br/>01 Primitives: one palette, 11 hues<br/>02 Semantics: colors + brand corners, 6 modes"]
     C["DS - Components<br/>components + doc frames"]
     S["iOS System Components<br/>native iOS controls, brand applied"]
@@ -44,6 +44,7 @@ flowchart LR
   PA -- "primitives" --> WR
   PA -- "primitives" --> IR
   C -- "/sync-component" --> WR
+  WR -. "/sync-component code" .-> C
   C -- "/sync-component" --> IR
   S -. "native controls,<br/>styled with tokens" .-> IR
   WC --> WL
@@ -57,14 +58,26 @@ flowchart LR
   X -. "findings go through<br/>the same loop" .-> C
 ```
 
+## Who starts a change
+
+Each role starts where they already work, and Claude carries the change to the rest.
+
+| Who | Starts in | What happens next |
+|---|---|---|
+| Designer | Figma: a component in DS - Components, or a colour in the Tokens library | `/sync-component <Component> figma` updates React, SwiftUI and the docs. A colour is published, exported and generated for both platforms |
+| Engineer | Code, in `web/` or `ios/` | `/sync-component <Component> code` updates the Figma component and its doc frame, the other platform and the docs |
+| PM | A prototype in Claude Design, built from the system's real components | What the prototype needs and the system lacks comes back as a change and goes through the same loop |
+
+Colors and the brand corners are the one fixed start: the code is generated from the Tokens library, so a colour change begins there, whoever asks for it.
+
 ## Making a change
 
 The same steps whether the change starts in Figma, in code or with feedback from an app. `/sync-component <Component|tokens> [figma|code]` runs them for React and SwiftUI together. Every change goes in a pull request: the Checks workflow (`.github/workflows/checks.yml`) and the Visual workflow run on it, and it merges to `main` once they pass. Its description lists the pages it changes under `## Visual changes` ([checks.md](checks.md)). Only a release commit goes straight to `main`.
 
 ```mermaid
 flowchart TD
-  A["Change in Figma or in code,<br/>or feedback from an app"] --> B["/sync-component"]
-  B --> R["1. Read Figma<br/>use_figma, read-only"]
+  A["Change in Figma or in code,<br/>a prototype, or feedback from an app"] --> B["/sync-component"]
+  B --> R["1. Read where it changed<br/>then Figma, use_figma, read-only"]
   R --> D["2. Diff against code<br/>web/ and ios/YuanhhouDSKit"]
   D --> K{"Colors or corners changed?"}
   K -- yes --> P["Publish Tokens library<br/>check-published.mjs confirms it<br/>export-figma.js → colors.json<br/>node tokens/generate.mjs"]

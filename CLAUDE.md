@@ -1,8 +1,8 @@
 # yuanhhou design system
 
-One Figma design system, implemented twice: React in `web/` and SwiftUI in `ios/`. Figma and both codebases are kept in sync by hand (through Claude), so every change that touches one must be checked against the others. Platform notes are in `web/CLAUDE.md` and `ios/CLAUDE.md`. The repository is public, so everything committed here is public.
+One design system, in Figma and implemented twice: React in `web/` and SwiftUI in `ios/`. No single file is the source of truth: the person making the change is. A designer starts in Figma, an engineer in code, a PM in a prototype built from the system (Claude Design). Figma and both codebases are kept in sync through Claude, so every change that touches one must be carried to the others. Platform notes are in `web/CLAUDE.md` and `ios/CLAUDE.md`. The repository is public, so everything committed here is public.
 
-## Sources of truth
+## Where things live
 | What | Where |
 |---|---|
 | Components | Figma file `GLymoPHNnAmM4irCifF2Ei` (DS - Components); node ids in `docs/components.md` |
@@ -31,7 +31,7 @@ One Figma design system, implemented twice: React in `web/` and SwiftUI in `ios/
 
 ## Making a change
 Use `/sync-component <Component|tokens> [figma|code]` (`.claude/skills/sync-component`); start Claude in this folder so the skill is found. Its steps apply to any change, with or without the command:
-1. Read Figma first; do not trust docs over it.
+1. Read where the change was made first: Figma for a design change, code for a code change. Then read the other side. Do not trust docs over either.
 2. Apply to both platforms and, for a code-first change, to the Figma component.
 3. Update `docs/components.md`, `design-system-rules.md` and `docs/ios.md` as needed, and the `Component documentation` frame.
 4. Sweep every markdown file and every component page's frame for the old wording. The change is not done until the sweep is clean.
