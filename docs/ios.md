@@ -8,7 +8,7 @@ Before building a control, use what SwiftUI and the HIG already provide, and sty
 ## Component map
 | Figma | Use this on iOS | Notes |
 |---|---|---|
-| [Button](components.md#button) | `Button("Save") {}.buttonStyle(.ds(.primary, size: .large))` | `ButtonStyle`; Pressed is `isPressed`, Disabled is `.disabled()`. Height comes from padding on both sizes: Large is 46 pt and Small 36 pt at the default Dynamic Type, and both grow with it. Small gets a 44 pt hit area (`expandsHitArea`). Labels wrap instead of truncating. Use `.ds(.primary, fullWidth: true)` for a full-width button. For icons in the label, `Button {} label: { DSButtonLabel("Continue", trailing: .chevronRight) }`: custom because SwiftUI's `Label` has one icon and the Figma button can show one on each side (both display only). A link that looks like a button is the native `Link(destination:) { Text("Read the case study") }.buttonStyle(.ds(.secondary))` (VoiceOver reads it as a link); in-app navigation is `NavigationLink(value:)` with the same style. |
+| [Button](components.md#button) | `Button("Save") {}.buttonStyle(.ds(.primary, size: .large))` | `ButtonStyle`; Pressed is `isPressed`, Disabled is `.disabled()`. Height comes from padding on both sizes: Large is 46 pt and Small 36 pt at the default Dynamic Type, and both grow with it. Small gets a 44 pt hit area (`expandsHitArea`). Labels wrap instead of truncating. Use `.ds(.primary, fullWidth: true)` for a full-width button. For icons in the label, `Button {} label: { DSButtonLabel("Continue", trailing: .chevronRight) }`: custom because SwiftUI's `Label` has one icon and the Figma button can show one on each side (both display only). A link that looks like a button is the native `Link(destination:) { Text("Read the case study") }.buttonStyle(.ds(.secondary))` (VoiceOver reads it as a link); in-app navigation is `NavigationLink(value:)` with the same style. The web twin is Button with `href`. |
 | [Icon Button](components.md#icon-button) | `DSIconButton(.close, label: "Close", kind: .tertiary, size: .small) { }` | A native `Button` with a `ButtonStyle`. `label` is the accessibility label; Small gets a 44 pt hit area. The box and glyph grow with Dynamic Type |
 | [Utility Icon](components.md#utility-icon) | `DSIcon.search.image`, or `DSUtilityIcon(.search, size: .medium)` at a Utility Icon size | Maps each Material icon to an SF Symbol. `DSUtilityIcon` is a native `Image` of that symbol, scaled with Dynamic Type and hidden from VoiceOver. Figma shows the Material glyph; `(iOS)` Figma components draw SF Symbols directly |
 | [Badge](components.md#badge) | `DSBadge("Paid", kind: .success, style: .subtle, icon: .check)` | Display only. Custom because SwiftUI's `.badge(_:)` is only a count or text on a list row or tab item, not a status label |
@@ -60,6 +60,7 @@ React and SwiftUI each follow their platform's habits, so the code names are not
 | Figma | Web | iOS |
 |---|---|---|
 | Button `Type` | `variant` | `.ds(.primary)` |
+| Button as a link | `href` (renders `<a>`) | `Link` or `NavigationLink` with `.buttonStyle(.ds(…))` |
 | Icon Button `Type` | `variant` | `kind:` |
 | Badge `Type` | `type` | `kind:` |
 | Badge `Style` | `badgeStyle` | `style:` |

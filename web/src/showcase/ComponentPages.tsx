@@ -90,6 +90,16 @@ export function ButtonPage() {
           </Button>
         </div>
       </ShowcaseSection>
+      <ShowcaseSection title={t('button.asLink')} note={t('button.linkNote')}>
+        <div className="showcase__row">
+          <Button href="#/link" trailingIcon="arrow_forward">
+            {t('button.linkLabel')}
+          </Button>
+          <Button href="#/link" variant="secondary">
+            {t('button.linkLabel')}
+          </Button>
+        </div>
+      </ShowcaseSection>
     </ShowcasePage>
   )
 }

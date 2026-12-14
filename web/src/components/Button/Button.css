@@ -18,6 +18,13 @@
   letter-spacing: var(--typography-button-1-letter-spacing);
   white-space: nowrap;
   cursor: pointer;
+  /* With href the button is an <a>: no link underline. */
+  text-decoration: none;
+}
+
+.btn:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: 2px;
 }
 
 /* Outline is a pseudo-element border: it never changes the box size (Figma draws it inside the frame),
