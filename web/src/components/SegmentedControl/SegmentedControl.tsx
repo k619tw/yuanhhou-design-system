@@ -8,7 +8,8 @@ export interface SegmentedOption<T extends string = string> {
   label: ReactNode
   /** Accessible name when `label` is not plain text or is abbreviated (for example "EN" for "English"). */
   ariaLabel?: string
-  /** Language of the label, when it differs from the page (for example "ja" for 日本語). */
+  /** Language of the option, when it differs from the page (for example "ja" for 日本語). Set on the whole segment, so
+   *  the radio a screen reader announces takes it too, not only the visible text. Write `ariaLabel` in that language. */
   lang?: string
   disabled?: boolean
 }
@@ -61,7 +62,7 @@ export function SegmentedControl<T extends string = string>({
     <div role="radiogroup" aria-label={label} aria-disabled={disabled || undefined} className={classes} style={style}>
       {index >= 0 && <span className="segmented-control__thumb" aria-hidden="true" />}
       {options.map((o) => (
-        <label key={o.value} className="segmented-control__option">
+        <label key={o.value} className="segmented-control__option" lang={o.lang}>
           <input
             type="radio"
             className="segmented-control__input"
@@ -75,7 +76,7 @@ export function SegmentedControl<T extends string = string>({
               onValueChange?.(o.value, event)
             }}
           />
-          <span className="segmented-control__label" lang={o.lang}>
+          <span className="segmented-control__label">
             {o.label}
           </span>
         </label>
