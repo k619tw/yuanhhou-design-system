@@ -4,6 +4,16 @@ Every release of the yuanhhou design system: the web package `@yuanhhou/ds`, the
 
 Versions follow [semantic versioning](https://semver.org): a breaking change (a removed or renamed component, property, token or API) is a major release, or a minor one while the version is 0.x; a new component, token or feature is a minor release; fixes and doc-only changes are a patch.
 
+## 1.6.0 · 2026-12-14
+
+Button can be a link: give it `href` on web and it renders a real link with the button's look.
+
+### Added
+- Web: `Button` takes `href` and then renders an `<a>` with the same variants, sizes and icons, plus any link attribute (`target`, `rel`, `download`). Use it for navigation that needs a button's emphasis, such as "View work"; keep a plain `Button` for actions. A link has no Disabled state: leave the link out instead. On iOS the twin is the native `Link` or `NavigationLink` with `.buttonStyle(.ds(...))`, as before.
+
+### Changed
+- Web: `Button` shows the documented focus ring (2 px `border/focus`, 2 px offset) on keyboard focus, instead of the browser's own ring.
+
 ## 1.5.1 · 2026-12-13
 
 Segmented Control, Toggle and Radio show their state in Windows contrast themes (forced colours) on web.
