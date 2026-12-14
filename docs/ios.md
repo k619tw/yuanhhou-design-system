@@ -39,7 +39,7 @@ There is no checkbox or radio control (macOS has a checkbox `Toggle` style; iOS 
 See **iOS System > Selection** and the DS Checkbox and Radio pages. There is no DS checkbox or radio on iOS: always use `Toggle`, `Picker` and checkmark rows.
 
 ## Tokens
-Tokens are Swift types named like the Figma variables; the iOS code syntax in Figma is the source of truth.
+Tokens are Swift types named like the Figma variables, using the iOS code syntax set on each variable in Figma.
 
 | Figma | Swift |
 |---|---|
