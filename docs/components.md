@@ -48,7 +48,7 @@ Triggers an action or submits a form. Figma: page `Button`, component set `Butto
 
 ### When to use
 - Use a Button for actions ("Save", "Continue", "Delete account").
-- Use a link for navigation to another page or location.
+- Use a link for navigation to another page or location. When that link needs a button's emphasis (a call to action such as "View work" or "Read the case study"), give the Button an `href`: it is then a real link with the button's look. iOS: `Link` or `NavigationLink` with `.buttonStyle(.ds(...))`.
 - Use an [Icon Button](#icon-button) when there is no visible label.
 
 ### Anatomy
@@ -109,14 +109,15 @@ Width hugs the label. Both sizes get their height from padding plus the line hei
 
 ### Don't
 - Don't place two Primary Buttons side by side.
-- Don't use a Button for navigation; use a link.
+- Don't make an action Button (`<button>` with a click handler) navigate; use a link, or a Button with `href` when it needs a button's look. A link opens in a new tab, shows its address and is read as a link.
 - Don't turn the icon into its own click target. Icons inside a Button are display only because the Button is already the control. If the icon needs its own action, use an Icon Button next to it.
 - Don't use long labels or sentence-length text; Buttons don't wrap in the design.
 - Don't disable a Button without explaining why (helper text, tooltip on the container).
 - Don't hardcode colors or sizes; bind to tokens.
 
 ### Accessibility
-- Use a real `<button>` (or `type="submit"`). Never a `div`.
+- Use a real `<button>` (or `type="submit"`). Never a `div`. With `href` it is a real `<a href>`: screen readers call it a link, and Enter opens it (Space does not, as for any link).
+- A link has no Disabled state: leave the link out until it can be followed, or show a disabled Button without `href`.
 - Visible focus ring: `outline: 2px solid var(--color-border-focus)` with 2px offset (not yet in Figma).
 - Disabled: use `disabled` for native buttons or `aria-disabled="true"` if it must stay focusable.
 - Small (36) needs a 44 by 44 hit area on touch: pad the clickable element, keep the visual size.
@@ -128,6 +129,7 @@ Source: `web/src/components/Button`.
 import { Button } from '../components'
 
 <Button variant="primary" size="large" leadingIcon="add">Save changes</Button>
+<Button variant="secondary" href="/work/ds" trailingIcon="arrow_forward">Read the case study</Button>
 ```
 | Prop | Values | Figma |
 |---|---|---|
@@ -135,8 +137,9 @@ import { Button } from '../components'
 | `size` | `large` `small` | Size |
 | `leadingIcon` / `trailingIcon` | Material Symbols name | Show leading/trailing icon + icon swap |
 | `fullWidth` | boolean | layout only, not a Figma variant |
+| `href` | URL | Renders an `<a>` with the button's look; link attributes (`target`, `rel`, `download`) pass through. Behaviour only, not a Figma variant |
 
-Pressed is `:active` and Disabled is `:disabled` (or `aria-disabled="true"`); they are not props. Large's 48px height comes from its 12px vertical padding plus the 24px line height; the outline is a pseudo-element border (not a real border or inset shadow), so it never changes the size and renders evenly on all four edges.
+Pressed is `:active` and Disabled is `:disabled` (or `aria-disabled="true"`); they are not props. Focus is a 2px `border/focus` outline with a 2px offset, for both the button and the link. Large's 48px height comes from its 12px vertical padding plus the 24px line height; the outline is a pseudo-element border (not a real border or inset shadow), so it never changes the size and renders evenly on all four edges.
 
 ### Related
 [Icon Button](#icon-button) · [Utility Icon](#utility-icon) · [Input](#input)
@@ -553,7 +556,7 @@ import { Badge, Button, ImageCard } from '@yuanhhou/ds'
   title="Pet insurance"
   titleAs="h2"
   description="One line on the problem and the outcome."
-  href="#/work/pet"
+  href="/work/pet"
   linkLabel="Read the case study"
   linkNote={<><Icon name="lock" size="sm" />Password needed</>}
 />
