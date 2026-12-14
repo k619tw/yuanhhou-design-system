@@ -70,8 +70,11 @@ async function replayFonts(page) {
 
 /* Chromium on Linux hints text to whole pixels by default, so a label's width depends on the runner's font settings
    (the same Toggle label measured 2 px wider on GitHub than in a local run). Without hinting, text uses the font's own
-   fractional advances everywhere, as Figma does, so widths match between machines and against Figma. */
-export const launch = () => chromium.launch({ args: ['--font-render-hinting=none'] })
+   fractional advances everywhere, as Figma does, so widths match between machines and against Figma.
+   Text is smoothed in grey, not in colour: the runner's font settings turn on subpixel (LCD) smoothing, whose blue and
+   yellow fringes reached one pixel further on some shots than others. The Link page failed on a single fringe pixel
+   at the left edge of "Body 1" in Blue Dark, on two pull requests that did not touch it (#21, #23). */
+export const launch = () => chromium.launch({ args: ['--font-render-hinting=none', '--disable-lcd-text'] })
 
 /* Opens the demo in one mode: the shell's own Theme and Appearance menus, then waits for the brand's web fonts. */
 export async function openInMode(browser, url, mode, { scale = 1 } = {}) {
