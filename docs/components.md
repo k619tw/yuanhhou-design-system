@@ -1161,6 +1161,7 @@ Picks one of 2 to 5 short options that switch a view or a setting right away. Fi
 - Selection is shown by the thumb and the label color together, not color alone.
 - Visible focus ring: `outline: 2px solid var(--color-border-focus)` around the focused segment (not yet in Figma). With reduced motion the thumb moves without animating.
 - Forced colours: the track gets an outline, and the thumb and the selected label use `Highlight` and `HighlightText`.
+- An option in another language (日本語 in an English page) takes `lang` on the whole segment, radio included, so a screen reader reads its name in that language. Write its `ariaLabel` in the same language.
 
 ### Code mapping
 Source: `web/src/components/SegmentedControl`.
@@ -1178,7 +1179,7 @@ import { SegmentedControl } from '@yuanhhou/ds'
   ]}
 />
 ```
-Controlled with `value`, uncontrolled with `defaultValue`. `size="small"` is Small, `fullWidth` stretches the track and `disabled` disables the whole control; an option can also be `disabled`. An option's `label` can be text or text with a small mark; give it `ariaLabel` when the visible text is abbreviated ("EN" for English) and `lang` when it is in another language. `onValueChange(value, event)` passes the change event too: its `currentTarget` is the chosen segment's radio, which covers the segment.
+Controlled with `value`, uncontrolled with `defaultValue`. `size="small"` is Small, `fullWidth` stretches the track and `disabled` disables the whole control; an option can also be `disabled`. An option's `label` can be text or text with a small mark; give it `ariaLabel` when the visible text is abbreviated ("EN" for English) and `lang` when it is in another language (set on the whole segment, so the radio takes it too). `onValueChange(value, event)` passes the change event too: its `currentTarget` is the chosen segment's radio, which covers the segment.
 
 ### iOS: Segmented Control
 Apple has a native segmented control, so there is no DS one on iOS (hard rule: native first), and DS - Components has no iOS copy of it: use the Segmented Control on the Segmented Controls page of the iOS System Components file (`Ow4FgnInMQhUgn0LEz4ugM`, node `507:24683`), as sheets are for Modal. Apple draws it, and `.tint` does not reach it, so it keeps Apple's colors and corners in every brand. SwiftUI: `Picker("Range", selection: $range) { … }.pickerStyle(.segmented)`. Do not redraw it. Shown in the app under iOS System > Selection.
