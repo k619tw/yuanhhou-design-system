@@ -1,4 +1,4 @@
-import { Icon } from '@yuanhhou/ds'
+import { dsIconNames, Icon } from '@yuanhhou/ds'
 import { useI18n } from '@/i18n/i18n'
 import type { MessageKey } from '@/i18n/messages'
 import { cssVar, useDocumentMode } from './documentMode'
@@ -150,14 +150,6 @@ export function SpacingPage() {
   )
 }
 
-// The 31 Utility Icons (Figma page `Icons`), by Material Symbols name.
-const utilityIcons = [
-  'home', 'search', 'menu', 'close', 'settings', 'person', 'favorite', 'star', 'add', 'remove',
-  'check', 'arrow_back', 'arrow_forward', 'chevron_left', 'chevron_right', 'expand_more', 'expand_less',
-  'more_horiz', 'more_vert', 'delete', 'edit', 'share', 'info', 'warning', 'error', 'notifications',
-  'mail', 'calendar_today', 'visibility', 'download', 'lock',
-]
-
 export function IconsPage() {
   const { t } = useI18n()
 
@@ -165,9 +157,9 @@ export function IconsPage() {
     <ShowcasePage title={t('page.icons')}>
       <p className="showcase-note text-body-2">{t('icons.note')}</p>
       <div className="icon-grid">
-        {utilityIcons.map((name) => (
+        {dsIconNames.map((name) => (
           <div className="icon-sample" key={name}>
-            <Icon name={name} size="lg" />
+            <Icon name={name} size="large" />
             <span className="text-caption-1 text-emphasized">{name}</span>
           </div>
         ))}

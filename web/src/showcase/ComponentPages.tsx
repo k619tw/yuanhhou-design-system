@@ -50,11 +50,11 @@ export function BadgePage() {
         <ShowcaseSection key={s} title={t(`badge.${s}`)}>
           <div className="showcase__row">
             {badgeTypes.map((bt) => (
-              <Badge key={bt} type={bt} badgeStyle={s}>
+              <Badge key={bt} variant={bt} appearance={s}>
                 {t(`badge.${bt}`)}
               </Badge>
             ))}
-            <Badge badgeStyle={s} size="small" icon="star">
+            <Badge appearance={s} size="small" icon="star">
               {t('small')}
             </Badge>
           </div>
@@ -173,7 +173,7 @@ export function IconButtonPage() {
 export function ImageCardPage() {
   const { t } = useI18n()
   const badge = (
-    <Badge size="small" badgeStyle="subtle">
+    <Badge size="small" appearance="subtle">
       {t('card.badge')}
     </Badge>
   )
@@ -193,7 +193,7 @@ export function ImageCardPage() {
       <ShowcaseSection title={t('card.styles')}>
         <div className="showcase__row showcase__row--top">
           {(['elevated', 'outlined', 'filled', 'plain'] as const).map((variant) => (
-            <ImageCard key={variant} variant={variant} badge={badge} title={t(`card.${variant}`)} description={t('card.description')} />
+            <ImageCard key={variant} appearance={variant} badge={badge} title={t(`card.${variant}`)} description={t('card.description')} />
           ))}
         </div>
       </ShowcaseSection>
@@ -206,12 +206,12 @@ export function ImageCardPage() {
       </ShowcaseSection>
       <ShowcaseSection title={t('card.linkCard')}>
         <ImageCard
-          variant="plain"
+          appearance="plain"
           size="large"
           mediaRatio="4 / 3"
           badge={
             <>
-              <Badge size="small" badgeStyle="solid">{t('card.badge')}</Badge>
+              <Badge size="small" appearance="solid">{t('card.badge')}</Badge>
               <Badge size="small">{t('card.badge')}</Badge>
               <Badge size="small">{t('card.badge')}</Badge>
             </>
@@ -222,7 +222,7 @@ export function ImageCardPage() {
           linkLabel={t('card.readMore')}
           linkNote={
             <>
-              <Icon name="lock" size="sm" />
+              <Icon name="lock" size="small" />
               {t('card.note')}
             </>
           }
@@ -245,7 +245,7 @@ export function CardPage() {
       <ShowcaseSection title={t('card.styles')}>
         <div className="showcase__row showcase__row--top">
           {(['filled', 'outlined', 'elevated'] as const).map((variant) => (
-            <Card key={variant} variant={variant} style={{ width: 240 }}>
+            <Card key={variant} appearance={variant} style={{ width: 240 }}>
               <span className="text-caption-1 text-emphasized">{t(`card.${variant}`)}</span>
               {content}
             </Card>
@@ -255,7 +255,7 @@ export function CardPage() {
       <ShowcaseSection title={t('card.padding')}>
         <div className="showcase__row showcase__row--top">
           {(['default', 'comfortable', 'none'] as const).map((padding) => (
-            <Card key={padding} variant="outlined" padding={padding} style={{ width: 240 }}>
+            <Card key={padding} appearance="outlined" padding={padding} style={{ width: 240 }}>
               <span className="text-caption-1 text-emphasized">
                 {t(`card.padding${padding[0].toUpperCase()}${padding.slice(1)}` as 'card.paddingDefault')}
               </span>
@@ -267,7 +267,7 @@ export function CardPage() {
       <ShowcaseSection title={t('card.onSecondary')}>
         <div className="showcase__row showcase__row--top showcase__band">
           {(['filled', 'outlined', 'elevated'] as const).map((variant) => (
-            <Card key={variant} variant={variant} surface="secondary" style={{ width: 240 }}>
+            <Card key={variant} appearance={variant} surface="secondary" style={{ width: 240 }}>
               <span className="text-caption-1 text-emphasized">{t(`card.${variant}`)}</span>
               {content}
             </Card>
@@ -343,7 +343,7 @@ export function InputPage() {
           label={t('input.withAction')}
           helper={t('input.clearable')}
           defaultValue={t('input.someValue')}
-          trailingAction={<IconButton variant="tertiary" size="small" iconSize="md" icon="close" aria-label={t('input.clear')} />}
+          trailingAction={<IconButton variant="tertiary" size="small" iconSize="medium" icon="close" aria-label={t('input.clear')} />}
         />
         <Input label={t('input.error')} helper={t('input.required')} invalid size="large" placeholder={t('input.placeholder')} />
         <Input label={t('input.disabled')} helper={t('input.notEditable')} disabled placeholder={t('input.placeholder')} />

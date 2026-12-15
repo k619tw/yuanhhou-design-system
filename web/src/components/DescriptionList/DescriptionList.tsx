@@ -1,13 +1,14 @@
-import type { HTMLAttributes, ReactNode } from 'react'
+import type { ComponentPropsWithRef, ReactNode } from 'react'
 import './DescriptionList.css'
 
 export interface DescriptionItem {
+  /** Stable identity for the item. Set it when items can be added, removed or reordered. */
   key?: string
   term: ReactNode
   details: ReactNode
 }
 
-export interface DescriptionListProps extends HTMLAttributes<HTMLDListElement> {
+export interface DescriptionListProps extends ComponentPropsWithRef<'dl'> {
   items: DescriptionItem[]
   /** Figma `Layout`. Grid: pairs side by side in columns at least 200 wide. Rows: one pair per row with hairlines. */
   layout?: 'grid' | 'rows'

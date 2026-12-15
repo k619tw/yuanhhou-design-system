@@ -1,14 +1,16 @@
 import { useId } from 'react'
-import type { InputHTMLAttributes } from 'react'
+import type { ComponentPropsWithRef } from 'react'
 import './Toggle.css'
 
-export interface ToggleProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'role'> {
+export interface ToggleProps extends Omit<ComponentPropsWithRef<'input'>, 'type' | 'role'> {
+  /** Visible label. Without one, give the switch an `aria-label`. */
   label?: string
 }
 
 /**
  * Switch built on a native checkbox (`role="switch"`), so it works in forms and
  * `:checked` / `:disabled` drive Off/On and Default/Disabled. The label is part of the click target.
+ * `ref` reaches the `<input>`.
  */
 export function Toggle({ label, className, id, ...rest }: ToggleProps) {
   const autoId = useId()

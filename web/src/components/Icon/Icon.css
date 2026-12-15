@@ -1,4 +1,5 @@
 .icon {
+  --icon-size: var(--size-icon-md);
   flex: none;
   display: inline-flex;
   align-items: center;
@@ -19,4 +20,12 @@
   -webkit-font-feature-settings: 'liga';
   font-feature-settings: 'liga';
   user-select: none;
+}
+
+.icon--small {
+  --icon-size: var(--size-icon-sm);
+}
+
+.icon--large {
+  --icon-size: var(--size-icon-lg);
 }

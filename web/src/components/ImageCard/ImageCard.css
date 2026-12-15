@@ -33,7 +33,11 @@
   max-width: 100%;
 }
 
+/* Horizontal: the media beside the text. A card narrower than 440 (a phone, or a narrow column) puts the media on top,
+   as a vertical card does, so the text keeps room to read at any width and text size (WCAG 1.4.10). */
 .image-card--horizontal {
+  container-type: inline-size;
+  flex-wrap: wrap;
   width: 520px;
   max-width: 100%;
 }
@@ -88,6 +92,21 @@
 
 .image-card--horizontal.image-card--plain .image-card__body {
   padding: 0 0 0 var(--spacing-lg);
+}
+
+@container (max-width: 439px) {
+  .image-card--horizontal > .image-card__media,
+  .image-card--horizontal > .image-card__body {
+    flex: 1 0 100%;
+  }
+
+  .image-card--horizontal > .image-card__media {
+    aspect-ratio: var(--image-card-ratio, 16 / 9);
+  }
+
+  .image-card--horizontal.image-card--plain > .image-card__body {
+    padding: var(--spacing-lg) 0 0;
+  }
 }
 
 .image-card__text {

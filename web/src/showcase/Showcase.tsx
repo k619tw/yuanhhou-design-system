@@ -19,7 +19,7 @@ export function ShowcasePage({ title, children }: { title: string; children: Rea
   return (
     <article className="showcase-page">
       <a className="showcase-page__back text-body-2 text-emphasized" href={catalogHref}>
-        <Icon name="chevron_left" size="sm" />
+        <Icon name="chevron_left" size="small" />
         {t('nav.allPages')}
       </a>
       <h2 ref={heading} tabIndex={-1} className="showcase-page__title">

@@ -128,15 +128,15 @@ function shapeSwift() {
 // Theme fonts (web only: iOS always uses the system font). `font/family/text` and its weights apply to every text
 // style that is not a heading (Headline, Body, Button, Caption) and to body text; `font/family/display` and its
 // weights to the heading styles below, as in Figma (their text styles bind these variables). The `-ja` families and
-// weights apply under lang="ja". A family in the system stack (tokens.css) or in style.css's font import needs no
-// web font of its own.
+// weights apply under lang="ja". A family in the system stack (tokens.css) or in the text font link (textFontHref in
+// web/src/components/fonts.ts) needs no web font of its own.
 const displayStyles = ['large-title', 'title-1', 'title-2', 'title-3']
 const textStyles = ['headline', 'body-1', 'body-2', 'button-1', 'button-2', 'caption-1', 'caption-2']
 const weightNumber = { Thin: 100, ExtraLight: 200, Light: 300, Regular: 400, Medium: 500, SemiBold: 600, Bold: 700, ExtraBold: 800, Black: 900 }
 const systemStack = readFileSync(join(root, 'web/src/styles/tokens.css'), 'utf8').match(/--typography-font-family-system:\s*([^;]+);/)[1]
 const inSystem = (family) => systemStack.includes(`'${family}'`) || systemStack.split(',').map((f) => f.trim()).includes(family)
-const styleImport = readFileSync(join(root, 'web/src/styles/global.css'), 'utf8').match(/@import url\('([^']+)'\)/)[1]
-const inStyleImport = (family) => styleImport.includes(`family=${family.replaceAll(' ', '+')}:`)
+const textFontHref = readFileSync(join(root, 'web/src/components/fonts.ts'), 'utf8').match(/textFontHref = `[^?`]*\?([^`]+)`/)[1]
+const inTextFont = (family) => textFontHref.includes(`family=${family.replaceAll(' ', '+')}:`)
 const font = (name, mode) => {
   const value = fonts?.[`font/${name}`]?.[mode]
   if (value === undefined) throw new Error(`Missing font/${name} for ${mode} in tokens/colors.json`)
@@ -191,13 +191,13 @@ function displayCss() {
   return `/*\n${comment}\n *\n * Fonts per brand. --typography-font-family is the text font, for body text and the styles\n * ${textStyles.join(', ')}.\n * --typography-font-family-display is the heading font, for ${displayStyles.join(', ')} (typography.css).\n * Japanese text (lang="ja") takes the Japanese families and weights. Load the web fonts with loadDisplayFont()\n * (applyTheme() does it); iOS always uses the system font.\n */\n${blocks.join('\n\n')}\n`
 }
 
-// The Google Fonts stylesheet per brand: each family not in the system stack or style.css, with the weights its modes use.
+// The Google Fonts stylesheet per brand: each family not in the system stack or the text font link, with the weights its modes use.
 function displayFontsTs() {
   const brands = {}
   for (const mode of modes) {
     const brand = mode.includes(' ') ? mode.split(' ')[0].toLowerCase() : 'default'
     const add = (family, ...weights) => {
-      if (inSystem(family) || inStyleImport(family)) return
+      if (inSystem(family) || inTextFont(family)) return
       const families = (brands[brand] ??= {})
       families[family] = [...new Set([...(families[family] ?? []), ...weights])].sort((a, b) => a - b)
     }
@@ -217,7 +217,7 @@ function displayFontsTs() {
     '',
     '/**',
     ' * The Google Fonts stylesheet with each brand\'s text and heading fonts (`font/family/text`, `font/family/display`).',
-    ' * Default uses Figtree from style.css.',
+    ' * Default uses Figtree from textFontHref (fontHrefs() or fonts.css).',
     ' */',
     'export const displayFontHref: Partial<Record<ThemeBrand, string>> = {',
     ...hrefs,
