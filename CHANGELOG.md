@@ -4,6 +4,14 @@ Every release of the yuanhhou design system: the web package `@yuanhhou/ds`, the
 
 Versions follow [semantic versioning](https://semver.org): a breaking change (a removed or renamed component, property, token or API) is a major release, or a minor one while the version is 0.x; a new component, token or feature is a minor release; fixes and doc-only changes are a patch.
 
+## 2.0.1 · 2026-12-15
+
+Image Card's link chevron sits on the middle of the label's letters, on web and in Figma.
+
+### Fixed
+- Web: the chevron after an Image Card's link label is centred on the label's lowercase letters (a little higher for Japanese), in every brand font and text size. It was centred on the line, level with the capitals, and looked too high. Nothing to change in your code.
+- Figma: the `Image Card` chevron sits in a frame with 3 top padding, so it lines up the same way. Publish DS - Components and accept the update in your files.
+
 ## 2.0.0 · 2026-12-15
 
 Lighter and more accessible on both platforms: the web package no longer loads 1.4 MB of fonts by itself, prop names follow Figma, every web component takes a ref, and iOS switches themes in place.

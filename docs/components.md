@@ -503,7 +503,7 @@ A card led by media (an image or a video), with badges, a title, a description, 
 - Plain: the body has 16 top padding only (Vertical) or 16 leading padding only (Horizontal), in both sizes.
 - Horizontal stacks like Vertical when the text would get too narrow: on web when the card is under 440 px wide (a container query, so it follows the card, not the window), on iOS at the accessibility text sizes, as Apple's own rows do.
 - Badge row: 8 between badges and between rows of badges (`spacing/100`).
-- Link row: the label in `Body 2/Emphasized` with a Small `chevron_right` Utility Icon 4 after it (`spacing/50`), centred on the letters. On web that is the middle of the lowercase letters (or of the Japanese characters), because a chevron centred on the line looks too high; on iOS the SF Symbol already matches the capitals. The note in `Caption 1/Regular` with its Small `lock` icon 4 before the text (`spacing/50`), 16 after the link (`spacing/200`); the row wraps with 8 between lines.
+- Link row: the label in `Body 2/Emphasized` with a Small `chevron_right` Utility Icon 4 after it (`spacing/50`), centred on the letters. On web that is the middle of the lowercase letters (or of the Japanese characters), because a chevron centred on the line looks too high. In Figma the icon sits in a frame with 3 top padding to match. On iOS the SF Symbol already matches the capitals. The note in `Caption 1/Regular` with its Small `lock` icon 4 before the text (`spacing/50`), 16 after the link (`spacing/200`); the row wraps with 8 between lines.
 - Corner radius: `radius/card` (Default 16, EVA 0, Cedar 12), on the card, or on the media for Plain.
 - Elevated: `shadow/sm`. Elevated and Outlined: 1px `border/primary`.
 
