@@ -77,7 +77,7 @@ const checkStatements = (where, lines) => {
   lines.forEach((line, i) => {
     for (const m of line.matchAll(inputs)) {
       let statement = line.slice(m.index)
-      for (let j = i + 1; j < lines.length && /^\s*(\/\/\/\s*)?\./.test(lines[j]); j++) statement += lines[j]
+      for (let j = i + 1; j < lines.length && /^\s*((\/\/\/\s*)?\.|\/\/(?!\/))/.test(lines[j]); j++) statement += lines[j]
       if (!statement.includes('.accessibilityLabel(')) labelProblems.push(`${where(i)}: \`${m[1]}\` has no .accessibilityLabel(...)`)
     }
   })
