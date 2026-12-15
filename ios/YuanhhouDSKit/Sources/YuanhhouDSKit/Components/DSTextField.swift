@@ -5,17 +5,22 @@ public extension View {
     /// This is the default on iOS. Put helper and error text in the section footer.
     ///
     ///     Section {
-    ///         TextField("Email", text: $email, prompt: Text("name@company.com")).dsTextField()
+    ///         TextField("Email", text: $email, prompt: Text("name@company.com"))
+    ///             .accessibilityLabel(Text("Email"))
+    ///             .dsTextField()
     ///     } footer: {
     ///         Text("Enter an email like name@company.com").dsTextFieldFooter(isError: true)
     ///     }
+    ///
+    /// Give every field an `accessibilityLabel`: SwiftUI shows the title as the placeholder but does not make it the
+    /// label, so once a field has text VoiceOver no longer says what it is.
     ///
     /// The cursor uses the app tint (`action/primary`, set once with `.dsTheme(_:)`).
     /// Pass the message as `error` for the Figma Error state: the value in `foreground/error`, the row separator in
     /// `border/error`, and the message read by VoiceOver with the field (the footer is a separate element). Show the
     /// same message in the footer, so it is not shown by color alone. Disabled wins over error.
     ///
-    ///     TextField("Email", text: $email).dsTextField(error: emailError)
+    ///     TextField("Email", text: $email).accessibilityLabel(Text("Email")).dsTextField(error: emailError)
     ///
     /// An error that appears is not announced by itself. On submit, move VoiceOver to the first field with an error
     /// (`@AccessibilityFocusState`), or post `AccessibilityNotification.Announcement`.

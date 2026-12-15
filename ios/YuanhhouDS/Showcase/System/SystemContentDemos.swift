@@ -36,6 +36,7 @@ struct FormDemo: View {
             HIGNote("Forms group related settings into sections with headers and footers, like the Settings app.")
             Section("Profile") {
                 TextField("Name", text: $name)
+                    .accessibilityLabel(Text("Name"))
                 LabeledContent("Plan", value: "Pro")
             }
             Section {

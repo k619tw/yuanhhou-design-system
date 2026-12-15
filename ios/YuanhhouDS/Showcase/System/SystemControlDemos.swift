@@ -117,12 +117,17 @@ struct TextInputDemo: View {
     var body: some View {
         Form {
             HIGNote("Use the right keyboard and content type so autofill and suggestions work.")
+            // The title is only the placeholder: VoiceOver gets no name once a field has text, so each field has a
+            // label.
             TextField("Name", text: $name)
+                .accessibilityLabel(Text("Name"))
                 .textContentType(.name)
             SecureField("Password", text: $password)
+                .accessibilityLabel(Text("Password"))
                 .textContentType(.password)
             Section("Notes") {
                 TextEditor(text: $notes).frame(minHeight: 100)
+                    .accessibilityLabel(Text("Notes"))
             }
         }
         .navigationTitle("Text input")
