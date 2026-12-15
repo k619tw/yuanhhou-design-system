@@ -16,10 +16,18 @@
   color: var(--btn-fg);
   font-weight: var(--typography-button-1-weight-emphasized);
   letter-spacing: var(--typography-button-1-letter-spacing);
-  white-space: nowrap;
   cursor: pointer;
   /* With href the button is an <a>: no link underline. */
   text-decoration: none;
+}
+
+/* A long label (or a large text size) wraps onto more lines instead of overflowing, as on iOS. Balanced, so a two-line
+   label does not leave one word alone. */
+.btn__label {
+  min-width: 0;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: break-word;
 }
 
 .btn:focus-visible {

@@ -16,6 +16,7 @@
 
 .accordion__header {
   display: flex;
+  list-style: none;
   align-items: center;
   gap: var(--spacing-sm);
   width: 100%;
@@ -25,6 +26,11 @@
   color: var(--color-foreground-primary);
   text-align: left;
   cursor: pointer;
+}
+
+/* Safari draws its own disclosure triangle unless it is hidden here; the Utility Icon is the chevron. */
+.accordion__header::-webkit-details-marker {
+  display: none;
 }
 
 .accordion__title {
@@ -37,16 +43,16 @@
   color: var(--color-foreground-secondary);
 }
 
-.accordion__header:active:not(:disabled) {
+.accordion__header:active:not([aria-disabled='true']) {
   background: var(--color-background-overlay);
 }
 
-.accordion__header:disabled {
+.accordion__header[aria-disabled='true'] {
   cursor: not-allowed;
   color: var(--color-foreground-disabled);
 }
 
-.accordion__header:disabled .accordion__chevron {
+.accordion__header[aria-disabled='true'] .accordion__chevron {
   color: var(--color-foreground-disabled);
 }
 
@@ -56,6 +62,6 @@
   color: var(--color-foreground-secondary);
 }
 
-.accordion__header:disabled + .accordion__content {
+.accordion__header[aria-disabled='true'] + .accordion__content {
   color: var(--color-foreground-disabled);
 }

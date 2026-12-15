@@ -5,13 +5,8 @@ import SwiftUI
 ///
 ///     DSIconButton(.close, label: "Close", kind: .tertiary, size: .small) { dismiss() }
 public struct DSIconButton: View {
-    public enum Size: String, CaseIterable, Identifiable {
+    public nonisolated enum Size: String, DSOption {
         case large, small
-        public var id: String { rawValue }
-        /// English name, stable across languages. Show ``label`` to people.
-        public var title: String { rawValue.capitalized }
-        /// Localized name from the package catalog.
-        public var label: Text { Text(LocalizedStringKey(title), bundle: .module) }
     }
 
     public let icon: DSIcon
@@ -45,6 +40,10 @@ public struct DSIconButton: View {
         }
         .buttonStyle(DSIconButtonStyle(kind: kind, size: size, expandsHitArea: expandsHitArea))
         .accessibilityLabel(Text(label))
+        .accessibilityShowsLargeContentViewer {
+            icon.image
+            Text(label)
+        }
     }
 }
 
@@ -61,6 +60,10 @@ public struct DSIconButtonStyle: ButtonStyle {
 
     public func makeBody(configuration: Configuration) -> some View {
         DSIconButtonBody(configuration: configuration, kind: kind, size: size, expandsHitArea: expandsHitArea)
+            // Grows with Dynamic Type up to the largest standard size (about 1.35 times), like the system's bar
+            // buttons; at the accessibility sizes it stays there and a long press shows the Large Content Viewer.
+            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+            .accessibilityShowsLargeContentViewer()
     }
 }
 
@@ -72,7 +75,7 @@ private struct DSIconButtonBody: View {
 
     @Environment(\.isEnabled) private var isEnabled
     @Environment(\.dsShape) private var corners
-    /// Grows the box and glyph with Dynamic Type; 1 at the default size.
+    /// Grows the box and glyph with Dynamic Type; 1 at the default size, at most about 1.35 (capped by the style).
     @ScaledMetric private var scale: CGFloat = 1
 
     var body: some View {
@@ -81,12 +84,12 @@ private struct DSIconButtonBody: View {
         let shape = DSCornerShape(radius: corners.control)
         configuration.label
             .font(.system(size: (size == .large ? DSSize.iconLarge : DSSize.iconMedium) * 0.85 * scale, weight: .medium))
-            .foregroundStyle(foreground)
+            .foregroundStyle(colors.foreground)
             .frame(width: box, height: box)
-            .background(shape.fill(fill(pressed: pressed)))
+            .background(shape.fill(colors.fill(pressed: pressed)))
             .overlay {
                 if kind == .secondary {
-                    shape.strokeBorder(stroke(pressed: pressed), lineWidth: DSBorderWidth.regular)
+                    shape.strokeBorder(colors.stroke(pressed: pressed), lineWidth: DSBorderWidth.regular)
                 }
             }
             // The iPad pointer highlight takes the brand's corners; the tap area below stays a 44 pt rectangle.
@@ -99,34 +102,7 @@ private struct DSIconButtonBody: View {
             .contentShape(Rectangle())
     }
 
-    private var foreground: AnyShapeStyle {
-        if !isEnabled {
-            return AnyShapeStyle(kind == .primary || kind == .alert ? DSColor.foregroundOnDisabled : DSColor.foregroundDisabled)
-        }
-        switch kind {
-        case .primary: return AnyShapeStyle(DSColor.foregroundBrandOnPrimary)
-        case .secondary, .tertiary: return AnyShapeStyle(DSColor.foregroundBrand)
-        case .alert: return AnyShapeStyle(DSColor.foregroundErrorOnPrimary)
-        }
-    }
-
-    private func fill(pressed: Bool) -> AnyShapeStyle {
-        switch kind {
-        case .primary:
-            if !isEnabled { return AnyShapeStyle(DSColor.backgroundDisabled) }
-            return AnyShapeStyle(pressed ? DSColor.backgroundBrandPrimaryPressed : DSColor.backgroundBrandPrimary)
-        case .alert:
-            if !isEnabled { return AnyShapeStyle(DSColor.backgroundDisabled) }
-            return AnyShapeStyle(pressed ? DSColor.backgroundErrorPrimaryPressed : DSColor.backgroundErrorPrimary)
-        case .secondary, .tertiary:
-            return pressed ? AnyShapeStyle(DSColor.backgroundOverlay) : AnyShapeStyle(Color.clear)
-        }
-    }
-
-    private func stroke(pressed: Bool) -> DSColor {
-        if !isEnabled { return DSColor.foregroundDisabled }
-        return pressed ? DSColor.borderBrandPressed : DSColor.borderBrand
-    }
+    private var colors: DSButtonColors { DSButtonColors(kind: kind, isEnabled: isEnabled, alertFill: .solid) }
 }
 
 #Preview("Icon Button") {

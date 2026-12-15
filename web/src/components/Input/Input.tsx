@@ -1,10 +1,12 @@
 import { useId } from 'react'
-import type { InputHTMLAttributes, ReactNode } from 'react'
+import type { ComponentPropsWithRef, ReactNode } from 'react'
 import { Icon } from '../Icon/Icon'
 import './Input.css'
 
-export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> {
+export interface InputProps extends Omit<ComponentPropsWithRef<'input'>, 'size'> {
+  /** Visible label. Without one, give the field an `aria-label`. */
   label?: string
+  /** Helper text under the field, or the error message when `invalid`. Read with the field when it gets focus. */
   helper?: string
   /** Error state: red outline, `aria-invalid`. Keep `helper` as the error message. */
   invalid?: boolean
@@ -16,7 +18,10 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
   trailingAction?: ReactNode
 }
 
-/** Focus is `:focus-within`, Disabled is `disabled`. */
+/**
+ * Focus is `:focus-within`, Disabled is `disabled`. `ref` reaches the `<input>`, so a form can move focus to the first
+ * invalid field on submit: the screen reader then reads its label, its invalid state and the error in `helper`.
+ */
 export function Input({
   label,
   helper,
@@ -26,6 +31,7 @@ export function Input({
   trailingAction,
   className,
   id,
+  'aria-describedby': describedBy,
   ...rest
 }: InputProps) {
   const autoId = useId()
@@ -42,12 +48,13 @@ export function Input({
         </label>
       )}
       <div className="input__field">
-        {leadingIcon && <Icon name={leadingIcon} size="md" className="input__leading" />}
+        {leadingIcon && <Icon name={leadingIcon} className="input__leading" />}
         <input
           id={inputId}
           className="input__control"
           aria-invalid={invalid || undefined}
-          aria-describedby={helper ? helperId : undefined}
+          // The helper (or error) first, then anything the app describes the field with.
+          aria-describedby={[helper && helperId, describedBy].filter(Boolean).join(' ') || undefined}
           {...rest}
         />
         {trailingAction && <div className="input__trailing">{trailingAction}</div>}

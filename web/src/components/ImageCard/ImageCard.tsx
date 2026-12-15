@@ -1,19 +1,20 @@
-import { useId, type CSSProperties, type HTMLAttributes, type ReactNode } from 'react'
+import { useId, type ComponentPropsWithRef, type CSSProperties, type HTMLAttributes, type ReactNode } from 'react'
 import { Icon } from '../Icon/Icon'
 import './ImageCard.css'
 
-export type ImageCardVariant = 'elevated' | 'outlined' | 'filled' | 'plain'
+export type ImageCardAppearance = 'elevated' | 'outlined' | 'filled' | 'plain'
 export type ImageCardSize = 'medium' | 'large'
 
-export interface ImageCardProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
+export interface ImageCardProps extends Omit<ComponentPropsWithRef<'article'>, 'title'> {
+  /** Figma `Orientation`. Horizontal puts the media on top when the card is narrower than 440. */
   orientation?: 'vertical' | 'horizontal'
   /** Figma `Style`. Elevated (the default), Outlined and Filled are the Card styles; Plain has no container. */
-  variant?: ImageCardVariant
+  appearance?: ImageCardAppearance
   /** Figma `Size`. Medium: Headline title, Body 2 text. Large: Title 2 title, Body 1 text, roomier. */
   size?: ImageCardSize
   /** Media slot: any image or media. Fills the image area. */
   media?: ReactNode
-  /** CSS aspect ratio of the media in a vertical card. Default 16 / 9 (180 high at 320 wide). */
+  /** CSS aspect ratio of the media in a vertical (or stacked horizontal) card. Default 16 / 9 (180 high at 320 wide). */
   mediaRatio?: string
   /** `Badge` row: one or more <Badge size="small" badgeStyle="subtle" />. It wraps. */
   badge?: ReactNode
@@ -36,10 +37,11 @@ export interface ImageCardProps extends Omit<HTMLAttributes<HTMLElement>, 'title
 /**
  * Media, badges, a title, a description, then actions or one link. With `href` the link row's link is stretched over
  * the whole card, so the card is one tap target with a short name (link + title), not every word inside it.
+ * `ref` reaches the `<article>`.
  */
 export function ImageCard({
   orientation = 'vertical',
-  variant = 'elevated',
+  appearance = 'elevated',
   size = 'medium',
   media,
   mediaRatio,
@@ -62,7 +64,7 @@ export function ImageCard({
   const classes = [
     'image-card',
     `image-card--${orientation}`,
-    `image-card--${variant}`,
+    `image-card--${appearance}`,
     `image-card--${size}`,
     linked && 'image-card--linked',
     className,
@@ -92,7 +94,7 @@ export function ImageCard({
               aria-describedby={linkNote ? ids.note : undefined}
             >
               {linkLabel}
-              <Icon name="chevron_right" size="sm" />
+              <Icon name="chevron_right" size="small" />
             </a>
             {linkNote && (
               <span id={ids.note} className="image-card__note text-caption-1">

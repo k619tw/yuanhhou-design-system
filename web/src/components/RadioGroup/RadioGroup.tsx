@@ -20,6 +20,7 @@ export interface RadioGroupProps {
   helper?: string
   /** Error state: red radios, `helper` becomes the error message. */
   invalid?: boolean
+  /** One option must be picked: each radio is `required`, so screen readers say so and the form checks it. */
   required?: boolean
   disabled?: boolean
   /** Stack options (default) or lay them out in a row. */
@@ -53,13 +54,8 @@ export function RadioGroup({
     .filter(Boolean)
     .join(' ')
   return (
-    <fieldset
-      className={classes}
-      disabled={disabled}
-      aria-required={required || undefined}
-      aria-invalid={invalid || undefined}
-      aria-describedby={helper ? helperId : undefined}
-    >
+    // Required and Invalid go on the radios themselves: ARIA has no required or invalid state for a group.
+    <fieldset className={classes} disabled={disabled} aria-describedby={helper ? helperId : undefined}>
       <legend className="selection-group__legend text-body-2 text-emphasized">{legend}</legend>
       <div className="selection-group__options">
         {options.map((o) => (
@@ -70,6 +66,7 @@ export function RadioGroup({
             label={o.label}
             disabled={o.disabled}
             invalid={invalid}
+            required={required}
             checked={selected === o.value}
             onChange={() => {
               setInner(o.value)

@@ -33,7 +33,8 @@ export interface ModalProps {
  * A modal dialog built on the native `<dialog>` element and `showModal()`, so the browser provides the
  * focus trap, the inert page behind it, Escape and the top layer. Focus moves to the first focusable
  * element inside, or to the one marked `data-autofocus` (for example the field in a password modal),
- * and returns to the opener when it closes.
+ * and returns to the opener when it closes. The content is rendered only while the modal is open, so a closed modal
+ * runs no effects and loads no images, and each opening starts fresh.
  * iOS has no DS modal: use the native `.sheet` (see docs/ios.md).
  */
 export function Modal({
@@ -54,8 +55,18 @@ export function Modal({
     onCloseRef.current = onClose
   })
   const id = useId()
+  // Whether the current press started on the backdrop. A text selection dragged out of a field ends with a click on
+  // the dialog itself, which must not close it; so does a press on the backdrop released inside.
+  const pressedOnBackdrop = useRef(false)
+  const onBackdrop = (event: { clientX: number; clientY: number }) => {
+    const box = ref.current?.getBoundingClientRect()
+    if (!box) return false
+    const { clientX: x, clientY: y } = event
+    return x < box.left || x > box.right || y < box.top || y > box.bottom
+  }
 
-  useEffect(() => {
+  // Before paint, so the dialog never shows a frame with its content gone, or its content before it is open.
+  useLayoutEffect(() => {
     const dialog = ref.current
     if (!dialog) return
     if (open && !dialog.open) {
@@ -85,38 +96,47 @@ export function Modal({
       className={classes}
       aria-labelledby={`${id}-title`}
       aria-describedby={description ? `${id}-description` : undefined}
+      onPointerDown={(event) => {
+        pressedOnBackdrop.current = event.target === ref.current && onBackdrop(event)
+      }}
       onClick={(event) => {
-        // A click whose target is the dialog itself landed on the backdrop: the content fills the box.
-        if (dismissOnBackdrop && event.target === ref.current) onCloseRef.current()
+        // Close only when the press and the release were both outside the dialog's box, on the backdrop.
+        // A keyboard click (Enter or Space on a button inside) reports 0, 0 and never started on the backdrop.
+        if (dismissOnBackdrop && pressedOnBackdrop.current && event.target === ref.current && onBackdrop(event)) {
+          onCloseRef.current()
+        }
+        pressedOnBackdrop.current = false
       }}
     >
-      <div className="modal__surface">
-        <div className="modal__header">
-          <div className="modal__text">
-            <h2 id={`${id}-title`} className="modal__title text-title-3 text-emphasized">
-              {title}
-            </h2>
-            {description && (
-              <p id={`${id}-description`} className="modal__description text-body-1">
-                {description}
-              </p>
+      {open && (
+        <div className="modal__surface">
+          <div className="modal__header">
+            <div className="modal__text">
+              <h2 id={`${id}-title`} className="modal__title text-title-3 text-emphasized">
+                {title}
+              </h2>
+              {description && (
+                <p id={`${id}-description`} className="modal__description text-body-1">
+                  {description}
+                </p>
+              )}
+            </div>
+            {closeLabel && (
+              <IconButton
+                className="modal__close"
+                icon="close"
+                aria-label={closeLabel}
+                variant="tertiary"
+                size="small"
+                iconSize="medium"
+                onClick={() => onCloseRef.current()}
+              />
             )}
           </div>
-          {closeLabel && (
-            <IconButton
-              className="modal__close"
-              icon="close"
-              aria-label={closeLabel}
-              variant="tertiary"
-              size="small"
-              iconSize="md"
-              onClick={() => onCloseRef.current()}
-            />
-          )}
+          {children && <div className="modal__content">{children}</div>}
+          {actions && <div className="modal__actions">{actions}</div>}
         </div>
-        {children && <div className="modal__content">{children}</div>}
-        {actions && <div className="modal__actions">{actions}</div>}
-      </div>
+      )}
     </dialog>
   )
 }

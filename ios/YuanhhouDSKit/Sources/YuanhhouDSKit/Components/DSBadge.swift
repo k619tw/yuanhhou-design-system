@@ -4,31 +4,16 @@ import SwiftUI
 ///
 ///     DSBadge("Paid", kind: .success, style: .subtle, icon: .check)
 public struct DSBadge: View {
-    public enum Kind: String, CaseIterable, Identifiable {
+    public nonisolated enum Kind: String, DSOption {
         case brand, info, success, warning, error, promote
-        public var id: String { rawValue }
-        /// English name, stable across languages. Show ``label`` to people.
-        public var title: String { rawValue.capitalized }
-        /// Localized name from the package catalog.
-        public var label: Text { Text(LocalizedStringKey(title), bundle: .module) }
     }
 
-    public enum Style: String, CaseIterable, Identifiable {
+    public nonisolated enum Style: String, DSOption {
         case solid, subtle
-        public var id: String { rawValue }
-        /// English name, stable across languages. Show ``label`` to people.
-        public var title: String { rawValue.capitalized }
-        /// Localized name from the package catalog.
-        public var label: Text { Text(LocalizedStringKey(title), bundle: .module) }
     }
 
-    public enum Size: String, CaseIterable, Identifiable {
+    public nonisolated enum Size: String, DSOption {
         case medium, small
-        public var id: String { rawValue }
-        /// English name, stable across languages. Show ``label`` to people.
-        public var title: String { rawValue.capitalized }
-        /// Localized name from the package catalog.
-        public var label: Text { Text(LocalizedStringKey(title), bundle: .module) }
     }
 
     public let text: LocalizedStringKey

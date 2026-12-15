@@ -1,11 +1,13 @@
 import SwiftUI
+import UIKit
 
 /// A semantic color token from the Figma Tokens library (`02 Semantics`).
 ///
 /// `DSColor` is a `ShapeStyle`, so it resolves itself against the current ``DSTheme`` and color scheme:
 /// `.foregroundStyle(DSColor.foregroundPrimary)`, `.background(DSColor.backgroundPrimary)`,
 /// `.fill(DSColor.backgroundBrandPrimary)`. Native controls get their tint from ``SwiftUI/View/dsTheme(_:)``,
-/// not from `.tint(DSColor…)`. The token values live in `DSColor+Tokens.swift`.
+/// not from `.tint(DSColor…)`. For UIKit, ``uiColor`` is a dynamic color. The token values live in
+/// `DSColor+Tokens.swift`.
 public nonisolated struct DSColor: ShapeStyle, Hashable, Sendable, Identifiable {
     /// Figma variable name, for example `color/background/brand/primary`.
     public let name: String
@@ -15,6 +17,8 @@ public nonisolated struct DSColor: ShapeStyle, Hashable, Sendable, Identifiable 
     public let evaDark: String
     public let cedarLight: String
     public let cedarDark: String
+    /// The six values parsed once, when the token is first used, so resolving a color never parses hex.
+    private let values: [DSColorValue]
 
     public var id: String { name }
 
@@ -29,6 +33,7 @@ public nonisolated struct DSColor: ShapeStyle, Hashable, Sendable, Identifiable 
         self.evaDark = evaDark
         self.cedarLight = cedarLight
         self.cedarDark = cedarDark
+        values = [light, dark, evaLight, evaDark, cedarLight, cedarDark].map(DSColorValue.init(hex:))
     }
 
     public func resolve(in environment: EnvironmentValues) -> Color {
@@ -48,23 +53,66 @@ public nonisolated struct DSColor: ShapeStyle, Hashable, Sendable, Identifiable 
     }
 
     public func color(for mode: DSThemeMode) -> Color {
-        Color(dsHex: hex(for: mode))
+        values[mode.index].color
+    }
+
+    /// The token as a dynamic `UIColor` for UIKit: it resolves against the trait collection's brand
+    /// (``UIKit/UITraitCollection/dsTheme``, set by `.dsTheme(_:)`) and its Light or Dark style, so UIKit redraws it
+    /// on a theme switch as it does on a Light or Dark switch. Without a brand in the traits it uses the Default brand.
+    public var uiColor: UIColor { uiColor(fallback: .default) }
+
+    /// ``uiColor``, with the brand to use where the traits carry none.
+    func uiColor(fallback theme: DSTheme) -> UIColor {
+        let values = values
+        return UIColor { traits in
+            let mode = (traits.dsTheme ?? theme).mode(for: traits.userInterfaceStyle == .dark ? .dark : .light)
+            return values[mode.index].uiColor
+        }
+    }
+}
+
+/// One parsed token value: sRGB components from `RRGGBB` or `RRGGBBAA`.
+nonisolated struct DSColorValue: Hashable, Sendable {
+    let red: Double
+    let green: Double
+    let blue: Double
+    let opacity: Double
+
+    /// Internal: apps use tokens, never hex values.
+    init(hex: String) {
+        guard hex.count == 6 || hex.count == 8, let value = UInt64(hex, radix: 16) else {
+            assertionFailure("Invalid token hex: \(hex)")
+            (red, green, blue, opacity) = (0, 0, 0, 0)
+            return
+        }
+        let hasAlpha = hex.count == 8
+        red = Double((value >> (hasAlpha ? 24 : 16)) & 0xFF) / 255
+        green = Double((value >> (hasAlpha ? 16 : 8)) & 0xFF) / 255
+        blue = Double((value >> (hasAlpha ? 8 : 0)) & 0xFF) / 255
+        opacity = hasAlpha ? Double(value & 0xFF) / 255 : 1
+    }
+
+    var color: Color { Color(.sRGB, red: red, green: green, blue: blue, opacity: opacity) }
+    var uiColor: UIColor { UIColor(red: red, green: green, blue: blue, alpha: opacity) }
+}
+
+nonisolated extension DSThemeMode {
+    /// Position in `allCases`, the order of ``DSColor``'s values.
+    var index: Int {
+        switch self {
+        case .light: 0
+        case .dark: 1
+        case .evaLight: 2
+        case .evaDark: 3
+        case .cedarLight: 4
+        case .cedarDark: 5
+        }
     }
 }
 
 nonisolated extension Color {
     /// Creates a color from `RRGGBB` or `RRGGBBAA`. Internal: apps use tokens, never hex values.
     init(dsHex hex: String) {
-        guard hex.count == 6 || hex.count == 8, let value = UInt64(hex, radix: 16) else {
-            assertionFailure("Invalid token hex: \(hex)")
-            self = .clear
-            return
-        }
-        let hasAlpha = hex.count == 8
-        let r = Double((value >> (hasAlpha ? 24 : 16)) & 0xFF) / 255
-        let g = Double((value >> (hasAlpha ? 16 : 8)) & 0xFF) / 255
-        let b = Double((value >> (hasAlpha ? 8 : 0)) & 0xFF) / 255
-        let a = hasAlpha ? Double(value & 0xFF) / 255 : 1
-        self.init(.sRGB, red: r, green: g, blue: b, opacity: a)
+        self = DSColorValue(hex: hex).color
     }
 }

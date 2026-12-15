@@ -5,7 +5,7 @@ import type { ThemeBrand } from './theme'
 
 /**
  * The Google Fonts stylesheet with each brand's text and heading fonts (`font/family/text`, `font/family/display`).
- * Default uses Figtree from style.css.
+ * Default uses Figtree from textFontHref (fontHrefs() or fonts.css).
  */
 export const displayFontHref: Partial<Record<ThemeBrand, string>> = {
   eva: 'https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&display=swap',

@@ -31,6 +31,8 @@ Component documentation for the DS - Components Figma file (`GLymoPHNnAmM4irCifF
 - **States:** Pressed and Disabled are designed. Hover and Focus are not yet in Figma; implement focus as a 2px `--color-border-focus` outline.
 - **Forced colours** (Windows contrast themes): the browser replaces background colours there, so a state shown only by a background (a thumb, a knob, a dot) disappears. Such parts also get a `@media (forced-colors: active)` style in system colours (`Highlight` for the selection, `GrayText` for Disabled), as native controls are drawn there. Check it in Chromium with forced colours emulated.
 - **Sizes** use size tokens where they exist (icons: `size/icon/*`).
+- **Prop names (web, 2.0):** `variant` is always the Figma `Type` (Button, Icon Button, Badge) and `appearance` is always the Figma `Style` (Badge, Card, Image Card). Sizes are words everywhere: `small`, `medium`, `large`.
+- **Refs (web):** every component takes `ref` as a prop (React 19). It reaches the root element, or the native `<input>` for form controls, so a form library can register fields and an app can move focus.
 - **Platform suffix in the name** tells you where a component can be used:
   | Name | Use on | Today |
   |---|---|---|
@@ -111,7 +113,7 @@ Width hugs the label. Both sizes get their height from padding plus the line hei
 - Don't place two Primary Buttons side by side.
 - Don't make an action Button (`<button>` with a click handler) navigate; use a link, or a Button with `href` when it needs a button's look. A link opens in a new tab, shows its address and is read as a link.
 - Don't turn the icon into its own click target. Icons inside a Button are display only because the Button is already the control. If the icon needs its own action, use an Icon Button next to it.
-- Don't use long labels or sentence-length text; Buttons don't wrap in the design.
+- Don't use long labels or sentence-length text. At large text sizes or on a narrow screen a label wraps rather than being cut off, on web and iOS, but it should still fit on one line at the default size.
 - Don't disable a Button without explaining why (helper text, tooltip on the container).
 - Don't hardcode colors or sizes; bind to tokens.
 
@@ -210,9 +212,9 @@ Source: `web/src/components/IconButton`.
 ```tsx
 import { IconButton } from '../components'
 
-<IconButton icon="close" aria-label="Clear" variant="tertiary" size="small" iconSize="md" />
+<IconButton icon="close" aria-label="Clear" variant="tertiary" size="small" iconSize="medium" />
 ```
-`aria-label` is required by the type. `variant`: `primary` `secondary` `tertiary` `alert`; `size`: `large` (48) `small` (32); `iconSize`: `lg` (default, 24) or `md` (20, used when nested in Input and Accordion). Pressed is `:active`, Disabled is `disabled`.
+`aria-label` is required by the type. `variant`: `primary` `secondary` `tertiary` `alert`; `size`: `large` (48) `small` (32); `iconSize`: `large` (default, 24) or `medium` (20, used when nested in Input and the Modal header). Pressed is `:active`, Disabled is `disabled`.
 
 ### Related
 [Utility Icon](#utility-icon) · [Button](#button) · [Accordion](#accordion) · [Input](#input)
@@ -263,15 +265,18 @@ Button, Badge, Input and Icon Button expose an **instance swap** property. Selec
 ### Accessibility
 - Decorative icons: `aria-hidden="true"` (the label already says it).
 - Icons that carry meaning on their own need a text alternative (visually hidden text or `aria-label` on the parent).
+- The glyph is a ligature: the icon's name is text in the page. `translate="no"` stops page translation from rewriting it, and the font loads with `display=block`, so an icon is blank while the font loads instead of showing its name.
 
 ### Code mapping
 Source: `web/src/components/Icon`.
 ```tsx
 import { Icon } from '../components'
 
-<Icon name="search" size="md" />
+<Icon name="search" size="medium" />
 ```
-`name` is the exact Material Symbols name; `size`: `sm` (16) `md` (20) `lg` (24), mapped to `--size-icon-sm|md|lg`. The component renders `aria-hidden="true"`; it is never interactive. See `web/src/styles/tokens.css`.
+`name` is the exact Material Symbols name; `size`: `small` (16) `medium` (20, default) `large` (24), mapped to `--size-icon-sm|md|lg`. The component renders `aria-hidden="true"` and `translate="no"`; it is never interactive. See `web/src/styles/tokens.css`.
+
+The font is not in `style.css`. Put `fontHrefs()` in `<link rel="stylesheet">` tags (or import `@yuanhhou/ds/fonts.css`): it loads Material Symbols Rounded cut to the 31 Utility Icons and the icons the components draw, about 11 KB instead of 1.4 MB. An app that shows other icons passes its own list, `fontHrefs(['search', 'pets'])`: an icon missing from the list shows nothing. `dsIconNames` lists the 31.
 
 ### iOS
 Figma shows the Material glyph because Utility Icon is shared. On iOS the same icon renders as the mapped SF Symbol (`DSIcon.search.image`, see [ios.md](ios.md)), sized with the same `size/icon/*` tokens. `(iOS)` components in Figma draw SF Symbol glyphs directly (SF Pro, sized by a text style), never Material icons.
@@ -351,9 +356,9 @@ Source: `web/src/components/Badge`.
 ```tsx
 import { Badge } from '../components'
 
-<Badge type="success" badgeStyle="subtle" size="medium" icon="check">Paid</Badge>
+<Badge variant="success" appearance="subtle" size="medium" icon="check">Paid</Badge>
 ```
-`type`: `brand` `info` `success` `warning` `error` `promote`; `badgeStyle`: `solid` `subtle` (default `subtle`); `size`: `medium` `small`; `icon` is an optional Material Symbols name (display only, 16px). It renders a plain `<span>`.
+`variant` is the Figma `Type`: `brand` `info` `success` `warning` `error` `promote`; `appearance` is the Figma `Style`: `solid` `subtle` (default `subtle`); `size`: `medium` `small`; `icon` is an optional Material Symbols name (display only, 16px). It renders a plain `<span>`. A long label wraps, as on iOS.
 
 ### Related
 [Image Card](#image-card) · [Utility Icon](#utility-icon)
@@ -421,14 +426,14 @@ Source: `web/src/components/Card`.
 ```tsx
 import { Card } from '@yuanhhou/ds'
 
-<Card variant="outlined" padding="comfortable">
+<Card appearance="outlined" padding="comfortable">
   <h3 className="text-headline text-emphasized">Card content</h3>
   <p className="text-body-2">Any content goes in a card.</p>
 </Card>
 
-<Card href="/work/ds" variant="elevated">…</Card>
+<Card href="/work/ds" appearance="elevated">…</Card>
 ```
-`variant` is the Figma `Style` (`filled`, `outlined`, `elevated`), `padding` is `default`, `comfortable` or `none`, and `surface` is `primary` or `secondary`. With `href` the card renders an `<a>` and gets the pressed fill and focus outline; without it, `as` picks the element (`div` by default).
+`appearance` is the Figma `Style` (`filled`, `outlined`, `elevated`), `padding` is `default`, `comfortable` or `none`, and `surface` is `primary` or `secondary`. With `href` the card renders an `<a>` and gets the pressed fill and focus outline; without it, `as` picks the element (`div` by default).
 
 iOS: the `.dsCard(_:padding:on:)` modifier, and `.buttonStyle(.dsCard)` for a card that is one button or link:
 ```swift
@@ -496,6 +501,7 @@ A card led by media (an image or a video), with badges, a title, a description, 
 | Media | full width, 16:9 by default (180 high at 320 wide) | 200 wide on web, 120 on iOS; full height |
 
 - Plain: the body has 16 top padding only (Vertical) or 16 leading padding only (Horizontal), in both sizes.
+- Horizontal stacks like Vertical when the text would get too narrow: on web when the card is under 440 px wide (a container query, so it follows the card, not the window), on iOS at the accessibility text sizes, as Apple's own rows do.
 - Badge row: 8 between badges and between rows of badges (`spacing/100`).
 - Link row: the label in `Body 2/Emphasized` with a Small `chevron_right` Utility Icon 4 after it (`spacing/50`); the note in `Caption 1/Regular` with its Small `lock` icon 4 before the text (`spacing/50`), 16 after the link (`spacing/200`); the row wraps with 8 between lines.
 - Corner radius: `radius/card` (Default 16, EVA 0, Cedar 12), on the card, or on the media for Plain.
@@ -541,14 +547,14 @@ import { Badge, Button, ImageCard } from '@yuanhhou/ds'
 
 <ImageCard
   media={<img src="…" alt="…" />}
-  badge={<Badge type="brand" badgeStyle="subtle" size="small">New</Badge>}
+  badge={<Badge variant="brand" appearance="subtle" size="small">New</Badge>}
   title="Card title"
   description="Short supporting description."
   actions={<Button size="small">Read more</Button>}
 />
 
 <ImageCard
-  variant="plain"
+  appearance="plain"
   size="large"
   mediaRatio="4 / 3"
   media={<img src="…" alt="" />}
@@ -558,19 +564,19 @@ import { Badge, Button, ImageCard } from '@yuanhhou/ds'
   description="One line on the problem and the outcome."
   href="/work/pet"
   linkLabel="Read the case study"
-  linkNote={<><Icon name="lock" size="sm" />Password needed</>}
+  linkNote={<><Icon name="lock" size="small" />Password needed</>}
 />
 ```
-`variant` is the Figma `Style` (`elevated`, `outlined`, `filled`, `plain`) and `size` is `medium` or `large`. `media` is the Media slot; `mediaRatio` is a CSS aspect ratio (default `16 / 9`). `badge` takes one or more Badges. With `href`, `linkLabel` (required) and `linkNote` (text, with the Small `lock` Icon when the note is about access) draw the link row and make the whole card one link (`linkProps` go on the `<a>`, such as `target`); `actions` are then not shown.
+`appearance` is the Figma `Style` (`elevated`, `outlined`, `filled`, `plain`) and `size` is `medium` or `large`. `media` is the Media slot; `mediaRatio` is a CSS aspect ratio (default `16 / 9`). `badge` takes one or more Badges. With `href`, `linkLabel` (required) and `linkNote` (text, with the Small `lock` Icon when the note is about access) draw the link row and make the whole card one link (`linkProps` go on the `<a>`, such as `target`); `actions` are then not shown.
 
-iOS: `DSImageCard` takes the same parts (`style:`, `size:`, `mediaAspectRatio:`, `badges:`, `link:`, `note:`):
+iOS: `DSImageCard` takes the same parts (`style:`, `size:`, `mediaAspectRatio:`, `badges:`, `link:`, `note:`, and `noteIcon:` for the display-only icon, which VoiceOver does not read):
 ```swift
 NavigationLink { CaseStudy() } label: {
     DSImageCard(
         style: .plain, size: .large, mediaAspectRatio: 4 / 3,
         title: "Pet insurance", description: "One line on the problem and the outcome.",
         badges: [DSBadge("Design system", size: .small)],
-        link: "Read the case study", note: Text("\(Image(systemName: DSIcon.lock.systemName)) Password needed")
+        link: "Read the case study", note: Text("Password needed"), noteIcon: .lock
     ) {
         Image("pet-cover").resizable().scaledToFill()
     }
@@ -711,6 +717,7 @@ The Default outline uses `border/tertiary` (not `secondary`) so the field bounda
 ### Accessibility
 - `<label for>` linked to the input; helper and error via `aria-describedby`.
 - Error: `aria-invalid="true"` and the message in the described-by element.
+- An error that appears is not announced by itself. On submit, move focus to the first invalid field (`ref` reaches the `<input>`): the screen reader then reads its label, that it is invalid, and the message.
 - The clear Icon Button needs `aria-label="Clear"` and should return focus to the input.
 - Focus ring is 2px `border/focus`; do not remove it.
 
@@ -724,10 +731,10 @@ import { IconButton, Input } from '../components'
   helper="Use your work email"
   leadingIcon="mail"
   size="medium"
-  trailingAction={<IconButton icon="close" aria-label="Clear" variant="tertiary" size="small" iconSize="md" />}
+  trailingAction={<IconButton icon="close" aria-label="Clear" variant="tertiary" size="small" iconSize="medium" />}
 />
 ```
-`invalid` sets the Error state (`aria-invalid`, red outline); keep `helper` as the error message. `size`: `medium` (40) or `large` (48). Focus is `:focus-within`; Disabled is the native `disabled` attribute. The label is linked with `htmlFor` and the helper with `aria-describedby` automatically.
+`invalid` sets the Error state (`aria-invalid`, red outline); keep `helper` as the error message. `size`: `medium` (40) or `large` (48). Focus is `:focus-within`; Disabled is the native `disabled` attribute. The label is linked with `htmlFor` and the helper with `aria-describedby` automatically; an `aria-describedby` you pass is added after the helper, not instead of it. `ref` reaches the `<input>`.
 
 ### iOS: Input (iOS)
 Apple has a native text field, so there is no DS input on iOS (hard rule: native first). Figma shows the native field instead: component set `Input (iOS)` (node `116:51`) on the `Input` page, copied from Apple's iOS kit and bound to the Tokens library so it follows all six modes, 6 variants, `Platform` mode iOS. It is a bare row: place it in [List Section (iOS)](#list-section-ios), which draws the background, corners, header and footer.
@@ -745,7 +752,7 @@ Apple has a native text field, so there is no DS input on iOS (hard rule: native
 | Cursor | 2 × 22, `action/primary` (the app tint) |
 | Separator | 1 (`border/width/thin`), inset 16, `border/primary`; `border/error` in Error |
 
-Helper and error text belong to the section footer, not the row. SwiftUI: `TextField("Email", text: $email, prompt: Text("name@company.com")).dsTextField()` (or `SecureField`) in a `Form` section, with `Text("…").dsTextFieldFooter(isError: true)` in the footer. Pass `isError: true` to `.dsTextField()` as well for the Error state: the value in `foreground/error` and the row separator in `border/error` (disabled wins over error). SwiftUI's `TextField` has no clear button, so the Typing state's clear button is a design reference only. See [ios.md](ios.md).
+Helper and error text belong to the section footer, not the row. SwiftUI: `TextField("Email", text: $email, prompt: Text("name@company.com")).dsTextField()` (or `SecureField`) in a `Form` section, with `Text("…").dsTextFieldFooter(isError: true)` in the footer. Pass the same message to `.dsTextField(error: "…")` for the Error state: the value in `foreground/error`, the row separator in `border/error` (disabled wins over error), and the message read by VoiceOver with the field, since the footer is a separate element. SwiftUI's `TextField` has no clear button, so the Typing state's clear button is a design reference only. See [ios.md](ios.md).
 
 ### Related
 [Icon Button](#icon-button) · [Utility Icon](#utility-icon) · [Toggle](#toggle)
@@ -935,7 +942,7 @@ Group helper: `foreground/secondary`; in Error `foreground/error`.
 
 ### Accessibility
 - Native `<input type="checkbox">` inside a `<label>`; Space toggles it. Mixed sets `indeterminate`, which exposes `aria-checked="mixed"`.
-- Group: `<fieldset>` with a `<legend>`; the helper is linked with `aria-describedby`; Error sets `aria-invalid`.
+- Group: `<fieldset>` with a `<legend>`; the helper is linked with `aria-describedby`; Error sets `aria-invalid` on each checkbox (ARIA has no invalid state for a group).
 - Unchecked outline `border/tertiary` and Error outline `border/error` pass 3:1 against the surface in all six modes; checked fill `action/primary` also passes 3:1.
 - Visible focus ring: `outline: 2px solid var(--color-border-focus)` around the box (not yet in Figma).
 - Forced colours: the box and the mark show in the system text colour; Disabled uses `GrayText`.
@@ -1046,7 +1053,7 @@ Group helper: `foreground/secondary`; in Error `foreground/error`.
 
 ### Accessibility
 - Native `<input type="radio">` elements sharing one `name` inside a `<fieldset>` with a `<legend>`. Tab enters the group at the selected radio; arrow keys move and select; Space selects.
-- Error sets `aria-invalid` on the fieldset; the helper is linked with `aria-describedby`.
+- Error sets `aria-invalid` on each radio, and `required` sets the native `required` on each radio, so screen readers say it and the browser checks it. ARIA has no required or invalid state for a group, so neither goes on the fieldset. The helper is linked with `aria-describedby`.
 - Unselected ring `border/tertiary` and Error ring `border/error` pass 3:1 against the surface in all six modes; the selected ring and dot use `action/primary`, which also passes 3:1.
 - Visible focus ring: `outline: 2px solid var(--color-border-focus)` around the circle (not yet in Figma).
 - Forced colours: the ring and the dot are drawn in system colours, `Highlight` for the selected ring and dot and `GrayText` for Disabled.
@@ -1068,7 +1075,7 @@ import { RadioGroup } from '../components'
   ]}
 />
 ```
-Controlled with `value`, uncontrolled with `defaultValue`. `orientation="horizontal"` lays the options out in a row, `invalid` is Error and `disabled` disables the whole group. `Radio` is exported too but should only be used inside a group (it needs a shared `name`).
+Controlled with `value`, uncontrolled with `defaultValue`. `orientation="horizontal"` lays the options out in a row, `invalid` is Error, `required` means one option must be picked and `disabled` disables the whole group. `Radio` is exported too but should only be used inside a group (it needs a shared `name`).
 
 ### iOS
 No radio on iOS, and no DS radio either (native first). Use `Picker(selection:)`: `.pickerStyle(.inline)` shows every option with a checkmark on the selected one, `.menu` is compact, `.segmented` fits 2 to 5 short options.
@@ -1242,10 +1249,10 @@ The chevron is a display-only [Utility Icon](design-system-rules.md#icons-and-th
 - Don't put long forms in an item; link to a page.
 
 ### Accessibility
-- Header is a `<button>` inside a heading: `<h3><button aria-expanded aria-controls="panel-1">…</button></h3>`.
-- Content is `role="region"` with `aria-labelledby` pointing at the header button.
-- Enter and Space toggle; Tab moves between headers. Optional Up/Down/Home/End navigation for groups.
-- The whole header is the button and the chevron is `aria-hidden`, so there is one tab stop.
+- Web: the native `<details>` and `<summary>`. The browser gives the disclosure role and its expanded state, Enter and Space toggle, Tab moves between headers, and find-in-page can open a closed item to show a match (in Chromium).
+- The title is a heading inside the summary, so the Headings list still finds it.
+- The content is not a `region` landmark, so a long FAQ doesn't fill the landmarks list.
+- The whole header is the summary and the chevron is `aria-hidden`, so there is one tab stop. A disabled item has `aria-disabled` and is skipped by Tab.
 
 ### Code mapping
 Source: `web/src/components/Accordion`.
@@ -1256,7 +1263,7 @@ import { Accordion } from '../components'
   Content goes here.
 </Accordion>
 ```
-Use `defaultExpanded` (uncontrolled) or `expanded` + `onExpandedChange` (controlled); `disabled` blocks toggling. The whole header is one `<button>` with `aria-expanded` and `aria-controls`, and the content is a `role="region"`. The chevron is a display-only Utility Icon (`chevron_right` closed, `expand_more` open) in Figma and in code, so there is no nested button. Single- vs multi-open for a group is up to the caller.
+Use `defaultExpanded` (uncontrolled) or `expanded` + `onExpandedChange` (controlled); `disabled` blocks toggling. It renders `<details>` with the header as its `<summary>`; `ref` reaches the `<details>`. The chevron is a display-only Utility Icon (`chevron_right` closed, `expand_more` open) in Figma and in code, so there is no nested button. Give items the same `name` for a group where only one is open at a time (the browser closes the others); leave it out to let several stay open.
 
 ### iOS: Accordion (iOS)
 Apple has a native disclosure group, so there is no custom accordion on iOS (native first). Figma shows it instead: component set `Accordion (iOS)` (node `137:129`) on the `Accordion` page, 4 variants, `Platform` mode iOS, copied from SwiftUI's `DisclosureGroup` and bound to the Tokens library. The iOS accordion is **text based**: a label with a chevron that opens indented text. It is a bare row: place it in [List Section (iOS)](#list-section-ios).
@@ -1347,6 +1354,7 @@ Title and description pass 4.5:1 on `background/primary` in all six modes (the p
 - The title names the dialog (`aria-labelledby`); the description is read with it (`aria-describedby`).
 - The close button is an Icon Button with an accessible name ("Close"), passed in as `closeLabel` so it is translated.
 - The page behind does not scroll while the modal is open. With reduced motion, it appears without animation.
+- A backdrop click closes it only when the press and the release are both on the backdrop, so dragging a text selection out of a field never closes it.
 
 ### Code mapping
 Source: `web/src/components/Modal`.
@@ -1367,7 +1375,7 @@ import { Button, Modal } from '@yuanhhou/ds'
   }
 />
 ```
-`open` is controlled: the close button, Escape and a click on the backdrop call `onClose`, and the modal closes when `open` becomes false. Leave out `closeLabel` to hide the close button. Children go in the content slot.
+`open` is controlled: the close button, Escape and a click on the backdrop call `onClose`, and the modal closes when `open` becomes false. Leave out `closeLabel` to hide the close button. Children go in the content slot. The content is rendered only while the modal is open, so a closed modal runs no effects and loads no images, and each opening starts fresh.
 
 iOS: `.sheet`, `.alert` or `.confirmationDialog`; see [ios.md](ios.md).
 

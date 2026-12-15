@@ -10,16 +10,14 @@ extension View {
     }
 }
 
-/// `action/primary` for the current theme as a dynamic color that holds both its Light and Dark values.
-/// UIKit-backed controls (the value of a menu `Picker` in a list row) keep the tint they were created with and
-/// ignore a new SwiftUI tint when the device switches between Light and Dark; a dynamic color is re-resolved
-/// by UIKit itself on that switch, like the system colors. A theme switch rebuilds the screens (see `RootView`).
+/// `action/primary` as a dynamic color. UIKit-backed controls (the value of a menu `Picker` in a list row) keep the
+/// tint they were created with and ignore a new SwiftUI tint; a dynamic color is re-resolved by UIKit itself when
+/// the traits change: Light or Dark, and the brand (``DSThemeTrait``, which affects colour appearance). The current
+/// brand is the fallback for SwiftUI's own controls, whose traits may not carry it.
 private struct DSControlTintModifier: ViewModifier {
     @Environment(\.dsTheme) private var theme
 
     func body(content: Content) -> some View {
-        let light = UIColor(DSColor.actionPrimary.color(for: theme.mode(for: .light)))
-        let dark = UIColor(DSColor.actionPrimary.color(for: theme.mode(for: .dark)))
-        content.tint(Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? dark : light }))
+        content.tint(Color(uiColor: DSColor.actionPrimary.uiColor(fallback: theme)))
     }
 }

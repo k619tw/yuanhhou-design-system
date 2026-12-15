@@ -8,22 +8,12 @@ import SwiftUI
 /// Pressed and Disabled are not parameters: they come from `configuration.isPressed` and `.disabled()`.
 /// Use `Label` for a leading icon and ``DSButtonLabel`` when a trailing icon is needed.
 public struct DSButtonStyle: ButtonStyle {
-    public enum Kind: String, CaseIterable, Identifiable {
+    public nonisolated enum Kind: String, DSOption {
         case primary, secondary, tertiary, alert
-        public var id: String { rawValue }
-        /// English name, stable across languages. Show ``label`` to people.
-        public var title: String { rawValue.capitalized }
-        /// Localized name from the package catalog.
-        public var label: Text { Text(LocalizedStringKey(title), bundle: .module) }
     }
 
-    public enum Size: String, CaseIterable, Identifiable {
+    public nonisolated enum Size: String, DSOption {
         case large, small
-        public var id: String { rawValue }
-        /// English name, stable across languages. Show ``label`` to people.
-        public var title: String { rawValue.capitalized }
-        /// Localized name from the package catalog.
-        public var label: Text { Text(LocalizedStringKey(title), bundle: .module) }
     }
 
     public var kind: Kind = .primary
@@ -66,15 +56,15 @@ private struct DSButtonBody: View {
             // No line limit: long labels and accessibility text sizes wrap instead of truncating.
             .multilineTextAlignment(.center)
             .frame(maxWidth: fullWidth ? .infinity : nil)
-            .foregroundStyle(foreground)
+            .foregroundStyle(colors.foreground)
             // Height comes from padding, like Figma: Large 12 + line height + 12, Small 8 + line height + 8.
             // Both grow with Dynamic Type.
             .padding(.horizontal, size == .large ? DSSpacing.xl : DSSpacing.lg)
             .padding(.vertical, size == .large ? DSSpacing.md : DSSpacing.sm)
-            .background(corners.fill(fill(pressed: pressed)))
+            .background(corners.fill(colors.fill(pressed: pressed)))
             .overlay {
                 if kind == .secondary {
-                    corners.strokeBorder(stroke(pressed: pressed), lineWidth: DSBorderWidth.regular)
+                    corners.strokeBorder(colors.stroke(pressed: pressed), lineWidth: DSBorderWidth.regular)
                 }
             }
             // The iPad pointer highlight takes the brand's corners; the tap area below stays a 44 pt rectangle.
@@ -88,33 +78,46 @@ private struct DSButtonBody: View {
             .contentShape(Rectangle())
     }
 
-    private var foreground: AnyShapeStyle {
-        if !isEnabled {
-            return AnyShapeStyle(kind == .primary || kind == .alert ? DSColor.foregroundOnDisabled : DSColor.foregroundDisabled)
-        }
+    private var colors: DSButtonColors { DSButtonColors(kind: kind, isEnabled: isEnabled, alertFill: .tinted) }
+}
+
+/// The colours of Button and Icon Button per `Kind` and state, from Figma, in one place. They differ only for Alert:
+/// Button has the tinted `background/error/secondary` fill, Icon Button the solid `background/error/primary`.
+struct DSButtonColors {
+    enum AlertFill { case tinted, solid }
+
+    let kind: DSButtonStyle.Kind
+    let isEnabled: Bool
+    let alertFill: AlertFill
+
+    var foreground: DSColor {
+        if !isEnabled { return kind == .primary || kind == .alert ? .foregroundOnDisabled : .foregroundDisabled }
         switch kind {
-        case .primary: return AnyShapeStyle(DSColor.foregroundBrandOnPrimary)
-        case .secondary, .tertiary: return AnyShapeStyle(DSColor.foregroundBrand)
-        case .alert: return AnyShapeStyle(DSColor.foregroundErrorOnSecondary)
+        case .primary: return .foregroundBrandOnPrimary
+        case .secondary, .tertiary: return .foregroundBrand
+        case .alert: return alertFill == .solid ? .foregroundErrorOnPrimary : .foregroundErrorOnSecondary
         }
     }
 
-    private func fill(pressed: Bool) -> AnyShapeStyle {
+    func fill(pressed: Bool) -> AnyShapeStyle {
         switch kind {
         case .primary:
             if !isEnabled { return AnyShapeStyle(DSColor.backgroundDisabled) }
             return AnyShapeStyle(pressed ? DSColor.backgroundBrandPrimaryPressed : DSColor.backgroundBrandPrimary)
         case .alert:
             if !isEnabled { return AnyShapeStyle(DSColor.backgroundDisabled) }
-            return AnyShapeStyle(pressed ? DSColor.backgroundErrorSecondaryPressed : DSColor.backgroundErrorSecondary)
+            switch alertFill {
+            case .solid: return AnyShapeStyle(pressed ? DSColor.backgroundErrorPrimaryPressed : DSColor.backgroundErrorPrimary)
+            case .tinted: return AnyShapeStyle(pressed ? DSColor.backgroundErrorSecondaryPressed : DSColor.backgroundErrorSecondary)
+            }
         case .secondary, .tertiary:
-            return AnyShapeStyle(pressed ? AnyShapeStyle(DSColor.backgroundOverlay) : AnyShapeStyle(Color.clear))
+            return pressed ? AnyShapeStyle(DSColor.backgroundOverlay) : AnyShapeStyle(Color.clear)
         }
     }
 
-    private func stroke(pressed: Bool) -> DSColor {
-        if !isEnabled { return DSColor.foregroundDisabled }
-        return pressed ? DSColor.borderBrandPressed : DSColor.borderBrand
+    func stroke(pressed: Bool) -> DSColor {
+        if !isEnabled { return .foregroundDisabled }
+        return pressed ? .borderBrandPressed : .borderBrand
     }
 }
 

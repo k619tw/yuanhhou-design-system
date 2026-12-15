@@ -16,7 +16,7 @@ function CatalogGroup({ id, title, pages }: { id: string; title: string; pages: 
           <li className="catalog__item" key={page.id}>
             <a className="catalog__link" href={pageHref(page.id)}>
               <span className="catalog__title text-body-1">{t(page.title)}</span>
-              <Icon name="chevron_right" size="md" />
+              <Icon name="chevron_right" size="medium" />
             </a>
           </li>
         ))}

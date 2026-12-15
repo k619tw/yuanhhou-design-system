@@ -108,13 +108,10 @@ public nonisolated enum DSDensity: String, CaseIterable, Identifiable, Sendable 
     }
 }
 
-public nonisolated extension EnvironmentValues {
-    @Entry var dsTheme: DSTheme = .default
-}
-
 public extension View {
     /// Applies a design-system brand palette to this view tree and tints its native controls with
-    /// `action/primary`. Light or Dark comes from the color scheme. Call it once, at the root of the app.
+    /// `action/primary`. Light or Dark comes from the color scheme. Call it once, at the root of the app. Switching it
+    /// redraws everything in place, UIKit-backed rows and bars included (see `DSThemeTrait`): no `.id` rebuild needed.
     func dsTheme(_ theme: DSTheme) -> some View {
         dsControlTint().environment(\.dsTheme, theme)
     }

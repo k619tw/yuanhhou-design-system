@@ -50,12 +50,8 @@ export function CheckboxGroup({
     .filter(Boolean)
     .join(' ')
   return (
-    <fieldset
-      className={classes}
-      disabled={disabled}
-      aria-invalid={invalid || undefined}
-      aria-describedby={helper ? helperId : undefined}
-    >
+    // Invalid goes on the checkboxes themselves: ARIA has no invalid state for a group.
+    <fieldset className={classes} disabled={disabled} aria-describedby={helper ? helperId : undefined}>
       <legend className="selection-group__legend text-body-2 text-emphasized">{legend}</legend>
       <div className="selection-group__options">
         {options.map((o) => (

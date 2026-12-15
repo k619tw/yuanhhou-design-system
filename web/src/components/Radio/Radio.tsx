@@ -1,8 +1,8 @@
 import { useId } from 'react'
-import type { InputHTMLAttributes } from 'react'
+import type { ComponentPropsWithRef } from 'react'
 import './Radio.css'
 
-export interface RadioProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'role'> {
+export interface RadioProps extends Omit<ComponentPropsWithRef<'input'>, 'type' | 'role'> {
   label?: string
   /** Error state: red ring, `aria-invalid`. */
   invalid?: boolean
@@ -11,6 +11,7 @@ export interface RadioProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
 /**
  * Native radio with the Figma look. Use inside a `RadioGroup` (shared `name`, arrow-key navigation);
  * a lone Radio is a mistake. Unselected/Selected is `:checked`, Default/Disabled is `:disabled`.
+ * `ref` reaches the `<input>`.
  */
 export function Radio({ label, invalid, className, id, ...rest }: RadioProps) {
   const autoId = useId()
