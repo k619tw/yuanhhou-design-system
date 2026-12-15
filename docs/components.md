@@ -569,14 +569,14 @@ import { Badge, Button, ImageCard } from '@yuanhhou/ds'
 ```
 `appearance` is the Figma `Style` (`elevated`, `outlined`, `filled`, `plain`) and `size` is `medium` or `large`. `media` is the Media slot; `mediaRatio` is a CSS aspect ratio (default `16 / 9`). `badge` takes one or more Badges. With `href`, `linkLabel` (required) and `linkNote` (text, with the Small `lock` Icon when the note is about access) draw the link row and make the whole card one link (`linkProps` go on the `<a>`, such as `target`); `actions` are then not shown.
 
-iOS: `DSImageCard` takes the same parts (`style:`, `size:`, `mediaAspectRatio:`, `badges:`, `link:`, `note:`):
+iOS: `DSImageCard` takes the same parts (`style:`, `size:`, `mediaAspectRatio:`, `badges:`, `link:`, `note:`, and `noteIcon:` for the display-only icon, which VoiceOver does not read):
 ```swift
 NavigationLink { CaseStudy() } label: {
     DSImageCard(
         style: .plain, size: .large, mediaAspectRatio: 4 / 3,
         title: "Pet insurance", description: "One line on the problem and the outcome.",
         badges: [DSBadge("Design system", size: .small)],
-        link: "Read the case study", note: Text("\(Image(systemName: DSIcon.lock.systemName)) Password needed")
+        link: "Read the case study", note: Text("Password needed"), noteIcon: .lock
     ) {
         Image("pet-cover").resizable().scaledToFill()
     }

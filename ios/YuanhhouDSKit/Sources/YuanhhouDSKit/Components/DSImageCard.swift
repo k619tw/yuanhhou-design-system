@@ -21,9 +21,10 @@ public nonisolated enum DSImageCardSize: String, DSOption {
 ///
 /// - Actions: put real buttons in `actions`; the card itself is not a button.
 /// - Link card: when the whole card opens something, give it a `link` (and an optional `note`, such as
-///   `Text("\(Image(systemName: DSIcon.lock.systemName)) Password needed")`) and wrap it in one `Button` or
-///   `NavigationLink` with `.buttonStyle(.dsCard)`. The link row is display only, and VoiceOver reads the card as one
-///   element that starts with the title, then the description, badges, link and note.
+///   `Text("Password needed")` with `noteIcon: .lock`) and wrap it in one `Button` or `NavigationLink` with
+///   `.buttonStyle(.dsCard)`. The link row is display only, and VoiceOver reads the card as one element that starts
+///   with the title, then the description, badges, link and note. The note icon is display only, so it is not read.
+///   Don't put an `Image` inside the note `Text`: VoiceOver reads its symbol name.
 /// - Horizontal cards stack like vertical ones at the accessibility text sizes, so the text keeps its width.
 public struct DSImageCard<Media: View, Actions: View>: View {
     public typealias Orientation = DSImageCardOrientation
@@ -41,6 +42,8 @@ public struct DSImageCard<Media: View, Actions: View>: View {
     public var badges: [DSBadge] = []
     public var link: LocalizedStringKey?
     public var note: Text?
+    /// A display-only icon before the note, such as `.lock`. VoiceOver reads the note text only.
+    public var noteIcon: DSIcon?
     @ViewBuilder public var media: Media
     @ViewBuilder public var actions: Actions
 
@@ -57,6 +60,7 @@ public struct DSImageCard<Media: View, Actions: View>: View {
         badges: [DSBadge] = [],
         link: LocalizedStringKey? = nil,
         note: Text? = nil,
+        noteIcon: DSIcon? = nil,
         @ViewBuilder media: () -> Media,
         @ViewBuilder actions: () -> Actions
     ) {
@@ -69,6 +73,7 @@ public struct DSImageCard<Media: View, Actions: View>: View {
         self.badges = badges
         self.link = link
         self.note = note
+        self.noteIcon = noteIcon
         self.media = media()
         self.actions = actions()
     }
@@ -176,9 +181,11 @@ public struct DSImageCard<Media: View, Actions: View>: View {
             }
             .foregroundStyle(DSColor.actionPrimary)
             if let note {
-                note
-                    .font(.ds(.caption1))
-                    .foregroundStyle(DSColor.foregroundSecondary)
+                HStack(spacing: DSSpacing.xs) {
+                    if let noteIcon { DSUtilityIcon(noteIcon, size: .small) }
+                    note.font(.ds(.caption1))
+                }
+                .foregroundStyle(DSColor.foregroundSecondary)
             }
         }
     }
@@ -205,11 +212,12 @@ public extension DSImageCard where Actions == EmptyView {
         badges: [DSBadge] = [],
         link: LocalizedStringKey? = nil,
         note: Text? = nil,
+        noteIcon: DSIcon? = nil,
         @ViewBuilder media: () -> Media
     ) {
         self.init(
             orientation: orientation, style: style, size: size, mediaAspectRatio: mediaAspectRatio, title: title,
-            description: description, badges: badges, link: link, note: note, media: media
+            description: description, badges: badges, link: link, note: note, noteIcon: noteIcon, media: media
         ) { EmptyView() }
     }
 }
@@ -341,7 +349,7 @@ struct DSFlowLayout: Layout {
                         style: style, size: .large, mediaAspectRatio: 4 / 3, title: "Case study title",
                         description: "One line on the problem and the outcome.",
                         badges: [DSBadge("Design system", size: .small), DSBadge("iOS", size: .small), DSBadge("Web", size: .small)],
-                        link: "Read the case study", note: Text(verbatim: "Password needed")
+                        link: "Read the case study", note: Text(verbatim: "Password needed"), noteIcon: .lock
                     ) {
                         Image(systemName: "photo").font(.largeTitle)
                     }
