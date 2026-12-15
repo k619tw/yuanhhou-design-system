@@ -201,8 +201,12 @@ struct InputPage: View {
     var body: some View {
         Form {
             Section {
-                TextField("Name", text: $name, prompt: Text("Your full name")).dsTextField()
-                SecureField("Password", text: $password, prompt: Text("Password")).dsTextField()
+                TextField("Name", text: $name, prompt: Text("Your full name"))
+                    .accessibilityLabel(Text("Name"))
+                    .dsTextField()
+                SecureField("Password", text: $password, prompt: Text("Password"))
+                    .accessibilityLabel(Text("Password"))
+                    .dsTextField()
             } header: {
                 Text("Input (iOS)")
             } footer: {
@@ -212,6 +216,7 @@ struct InputPage: View {
 
             Section {
                 TextField("Email", text: $email, prompt: Text("name@company.com"))
+                    .accessibilityLabel(Text("Email"))
                     .keyboardType(.emailAddress)
                     .textInputAutocapitalization(.never)
                     .dsTextField(error: "Enter an email like name@company.com")
@@ -221,7 +226,10 @@ struct InputPage: View {
             .dsListRowBackground()
 
             Section {
-                TextField("Disabled", text: .constant("Not editable")).dsTextField().disabled(true)
+                TextField("Disabled", text: .constant("Not editable"))
+                    .accessibilityLabel(Text("Disabled"))
+                    .dsTextField()
+                    .disabled(true)
             } footer: {
                 Text("Locked by your admin").dsTextFieldFooter()
             }

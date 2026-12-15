@@ -752,7 +752,7 @@ Apple has a native text field, so there is no DS input on iOS (hard rule: native
 | Cursor | 2 × 22, `action/primary` (the app tint) |
 | Separator | 1 (`border/width/thin`), inset 16, `border/primary`; `border/error` in Error |
 
-Helper and error text belong to the section footer, not the row. SwiftUI: `TextField("Email", text: $email, prompt: Text("name@company.com")).dsTextField()` (or `SecureField`) in a `Form` section, with `Text("…").dsTextFieldFooter(isError: true)` in the footer. Pass the same message to `.dsTextField(error: "…")` for the Error state: the value in `foreground/error`, the row separator in `border/error` (disabled wins over error), and the message read by VoiceOver with the field, since the footer is a separate element. SwiftUI's `TextField` has no clear button, so the Typing state's clear button is a design reference only. See [ios.md](ios.md).
+Helper and error text belong to the section footer, not the row. SwiftUI: `TextField("Email", text: $email, prompt: Text("name@company.com")).accessibilityLabel(Text("Email")).dsTextField()` (or `SecureField`) in a `Form` section. The label is needed: SwiftUI shows the title as the placeholder but does not make it the accessibility label, so a field with text has no spoken name without it. The footer text is `Text("…").dsTextFieldFooter(isError: true)`. Pass the same message to `.dsTextField(error: "…")` for the Error state: the value in `foreground/error`, the row separator in `border/error` (disabled wins over error), and the message read by VoiceOver with the field, since the footer is a separate element. SwiftUI's `TextField` has no clear button, so the Typing state's clear button is a design reference only. See [ios.md](ios.md).
 
 ### Related
 [Icon Button](#icon-button) · [Utility Icon](#utility-icon) · [Toggle](#toggle)
@@ -869,8 +869,8 @@ iOS only. The native grouping of rows in a Form or List (SwiftUI `Section` insid
 ```swift
 Form {
     Section {
-        TextField("Name", text: $name).dsTextField()
-        SecureField("Password", text: $password).dsTextField()
+        TextField("Name", text: $name).accessibilityLabel(Text("Name")).dsTextField()
+        SecureField("Password", text: $password).accessibilityLabel(Text("Password")).dsTextField()
     } header: {
         Text("Account")
     } footer: {

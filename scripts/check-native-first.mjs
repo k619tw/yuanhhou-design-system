@@ -67,10 +67,41 @@ for (const file of files) {
   }
 }
 
+/* Native text inputs need a label. SwiftUI shows a TextField's title as the placeholder but does not make it the
+ * accessibility label, so once a field has text VoiceOver no longer says what it is (found 2026-12-15 on the portfolio
+ * password gate and every demo field). Every TextField, SecureField and TextEditor, in Swift files and in the Swift
+ * examples in the docs (fenced blocks and inline code), needs .accessibilityLabel in the same statement. */
+const labelProblems = []
+const inputs = /(?<![\w.])(TextField|SecureField|TextEditor)\(/g
+const checkStatements = (where, lines) => {
+  lines.forEach((line, i) => {
+    for (const m of line.matchAll(inputs)) {
+      let statement = line.slice(m.index)
+      for (let j = i + 1; j < lines.length && /^\s*((\/\/\/\s*)?\.|\/\/(?!\/))/.test(lines[j]); j++) statement += lines[j]
+      if (!statement.includes('.accessibilityLabel(')) labelProblems.push(`${where(i)}: \`${m[1]}\` has no .accessibilityLabel(...)`)
+    }
+  })
+}
+for (const file of files) {
+  const lines = readFileSync(file, 'utf8').split('\n')
+  checkStatements((i) => `${relative(root, file)}:${i + 1}`, lines)
+}
+for (const doc of ['docs/components.md', 'docs/ios.md']) {
+  const lines = readFileSync(join(root, doc), 'utf8').split('\n')
+  let inSwift = false
+  const swiftLines = lines.map((line) => {
+    if (/^```/.test(line)) { inSwift = line.startsWith('```swift') && !inSwift; return '' }
+    if (inSwift) return line
+    return [...line.matchAll(/`([^`]*(?:TextField|SecureField|TextEditor)\([^`]*)`/g)].map((m) => m[1]).join(' ')
+  })
+  checkStatements((i) => `${doc}:${i + 1}`, swiftLines)
+}
+for (const p of labelProblems) problems.push(`${p}. SwiftUI does not make the title the label, so a field with text has no spoken name.`)
+
 if (problems.length) {
-  console.error(`check-native-first: ${problems.length} custom iOS view${problems.length === 1 ? '' : 's'} to justify or replace:\n`)
+  console.error(`check-native-first: ${problems.length} problem${problems.length === 1 ? '' : 's'} with iOS views:\n`)
   for (const p of problems) console.error(`- ${p}`)
   console.error('\nCLAUDE.md: if SwiftUI has the control, use it styled with tokens; build custom only when it has none, and say why in docs/ios.md.')
   process.exit(1)
 }
-console.log(`check-native-first: every public DS view in ${files.length} Swift files has its reason in docs/ios.md, and none redraws a native control.`)
+console.log(`check-native-first: every public DS view in ${files.length} Swift files has its reason in docs/ios.md, none redraws a native control, and every text field has an accessibility label.`)
