@@ -158,6 +158,19 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+/* The chevron sits on the middle of the letters, not of the line: the span is a line of the label's own font, and
+   `middle` is half an x-height above its baseline, so it holds for every brand font and text size. The negative margins
+   keep the icon from making that line taller. Japanese characters have their middle higher up. */
+.image-card__chevron .icon {
+  margin-block: calc(-1 * var(--spacing-xs));
+  vertical-align: middle;
+}
+
+.image-card__chevron:lang(ja) {
+  position: relative;
+  top: -0.12em;
+}
+
 .image-card__link::after {
   content: '';
   position: absolute;
