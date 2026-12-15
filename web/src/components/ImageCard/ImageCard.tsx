@@ -94,7 +94,9 @@ export function ImageCard({
               aria-describedby={linkNote ? ids.note : undefined}
             >
               {linkLabel}
-              <Icon name="chevron_right" size="small" />
+              <span className="image-card__chevron">
+                <Icon name="chevron_right" size="small" />
+              </span>
             </a>
             {linkNote && (
               <span id={ids.note} className="image-card__note text-caption-1">
