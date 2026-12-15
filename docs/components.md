@@ -113,7 +113,7 @@ Width hugs the label. Both sizes get their height from padding plus the line hei
 - Don't place two Primary Buttons side by side.
 - Don't make an action Button (`<button>` with a click handler) navigate; use a link, or a Button with `href` when it needs a button's look. A link opens in a new tab, shows its address and is read as a link.
 - Don't turn the icon into its own click target. Icons inside a Button are display only because the Button is already the control. If the icon needs its own action, use an Icon Button next to it.
-- Don't use long labels or sentence-length text; Buttons don't wrap in the design.
+- Don't use long labels or sentence-length text. At large text sizes or on a narrow screen a label wraps rather than being cut off, on web and iOS, but it should still fit on one line at the default size.
 - Don't disable a Button without explaining why (helper text, tooltip on the container).
 - Don't hardcode colors or sizes; bind to tokens.
 
