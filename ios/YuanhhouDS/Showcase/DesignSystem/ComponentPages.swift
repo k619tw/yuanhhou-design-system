@@ -131,7 +131,7 @@ struct ImageCardPage: View {
                         orientation: orientation,
                         title: "Card title",
                         description: "Short supporting description that explains the card content in a line or two.",
-                        badge: DSBadge("New", kind: .brand, style: .subtle, size: .small)
+                        badges: [DSBadge("New", kind: .brand, style: .subtle, size: .small)]
                     ) {
                         placeholder
                     } actions: {
@@ -213,7 +213,7 @@ struct InputPage: View {
                 TextField("Email", text: $email, prompt: Text("name@company.com"))
                     .keyboardType(.emailAddress)
                     .textInputAutocapitalization(.never)
-                    .dsTextField(isError: true)
+                    .dsTextField(error: "Enter an email like name@company.com")
             } footer: {
                 Text("Enter an email like name@company.com").dsTextFieldFooter(isError: true)
             }

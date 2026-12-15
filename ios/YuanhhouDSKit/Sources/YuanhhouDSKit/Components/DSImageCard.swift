@@ -1,39 +1,30 @@
 import SwiftUI
 
 /// Image Card `Orientation`: Vertical = image on top, Horizontal = image leading.
-public enum DSImageCardOrientation: String, CaseIterable, Identifiable {
+public nonisolated enum DSImageCardOrientation: String, DSOption {
     case vertical, horizontal
-    public var id: String { rawValue }
-    /// English name, stable across languages. Show ``label`` to people.
-    public var title: String { rawValue.capitalized }
-    /// Localized name from the package catalog.
-    public var label: Text { Text(LocalizedStringKey(title), bundle: .module) }
 }
 
 /// Image Card `Style`: Elevated, Outlined and Filled are the Card styles (``DSCardStyle``); Plain has no container,
 /// so the media takes the card corners and the text sits under it on the page.
-public enum DSImageCardStyle: String, CaseIterable, Identifiable {
+public nonisolated enum DSImageCardStyle: String, DSOption {
     case elevated, outlined, filled, plain
-    public var id: String { rawValue }
-    public var title: String { rawValue.capitalized }
-    public var label: Text { Text(LocalizedStringKey(title), bundle: .module) }
 }
 
 /// Image Card `Size`: Medium (Headline title, Body 2 description, 16 padding) or Large (Title 2 title, Body 1
 /// description, 24 padding), for a feature card such as a case study.
-public enum DSImageCardSize: String, CaseIterable, Identifiable {
+public nonisolated enum DSImageCardSize: String, DSOption {
     case medium, large
-    public var id: String { rawValue }
-    public var title: String { rawValue.capitalized }
-    public var label: Text { Text(LocalizedStringKey(title), bundle: .module) }
 }
 
 /// Figma `Image Card`: media, badges, title, description, then either actions or a link row.
 ///
 /// - Actions: put real buttons in `actions`; the card itself is not a button.
 /// - Link card: when the whole card opens something, give it a `link` (and an optional `note`, such as
-///   `Text("\(Image(systemName: DSIcon.lock.systemName)) Password needed")`) and wrap it in one `Button` or `NavigationLink` with `.buttonStyle(.dsCard)`. The link row is display
-///   only, and VoiceOver reads the card as one element.
+///   `Text("\(Image(systemName: DSIcon.lock.systemName)) Password needed")`) and wrap it in one `Button` or
+///   `NavigationLink` with `.buttonStyle(.dsCard)`. The link row is display only, and VoiceOver reads the card as one
+///   element that starts with the title, then the description, badges, link and note.
+/// - Horizontal cards stack like vertical ones at the accessibility text sizes, so the text keeps its width.
 public struct DSImageCard<Media: View, Actions: View>: View {
     public typealias Orientation = DSImageCardOrientation
     public typealias Style = DSImageCardStyle
@@ -46,6 +37,7 @@ public struct DSImageCard<Media: View, Actions: View>: View {
     public var mediaAspectRatio: CGFloat = 16 / 9
     public let title: LocalizedStringKey
     public var description: LocalizedStringKey?
+    /// The badge row (Figma `Badges` slot): any number of badges, wrapping.
     public var badges: [DSBadge] = []
     public var link: LocalizedStringKey?
     public var note: Text?
@@ -53,6 +45,7 @@ public struct DSImageCard<Media: View, Actions: View>: View {
     @ViewBuilder public var actions: Actions
 
     @Environment(\.dsShape) private var corners
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     public init(
         orientation: Orientation = .vertical,
@@ -61,7 +54,6 @@ public struct DSImageCard<Media: View, Actions: View>: View {
         mediaAspectRatio: CGFloat = 16 / 9,
         title: LocalizedStringKey,
         description: LocalizedStringKey? = nil,
-        badge: DSBadge? = nil,
         badges: [DSBadge] = [],
         link: LocalizedStringKey? = nil,
         note: Text? = nil,
@@ -74,7 +66,7 @@ public struct DSImageCard<Media: View, Actions: View>: View {
         self.mediaAspectRatio = mediaAspectRatio
         self.title = title
         self.description = description
-        self.badges = (badge.map { [$0] } ?? []) + badges
+        self.badges = badges
         self.link = link
         self.note = note
         self.media = media()
@@ -84,7 +76,7 @@ public struct DSImageCard<Media: View, Actions: View>: View {
     public var body: some View {
         let shape = DSCornerShape(radius: corners.card)
         Group {
-            if orientation == .vertical {
+            if isStacked {
                 VStack(alignment: .leading, spacing: 0) {
                     mediaArea
                         .aspectRatio(mediaAspectRatio, contentMode: .fit)
@@ -103,21 +95,53 @@ public struct DSImageCard<Media: View, Actions: View>: View {
         .modifier(ImageCardContainer(style: style, shape: shape))
         // A wrapping Button or NavigationLink highlights in the brand's corners.
         .contentShape(shape)
-        .accessibilityElement(children: link == nil ? .contain : .combine)
+        .modifier(ImageCardAccessibility(label: link == nil ? nil : linkCardLabel))
+    }
+
+    /// Vertical, or Horizontal at an accessibility text size, where a 120 pt image would leave the text too narrow.
+    private var isStacked: Bool {
+        orientation == .vertical || typeSize.isAccessibilitySize
+    }
+
+    /// A link card reads as one element, title first (combining the children would read the badges first).
+    private var linkCardLabel: Text {
+        var parts = [Text(title)]
+        if let description { parts.append(Text(description)) }
+        parts += badges.map { Text($0.text) }
+        if let link { parts.append(Text(link)) }
+        if let note { parts.append(note) }
+        return parts.dropFirst().reduce(parts[0]) { label, part in
+            Text("\(label), \(part)", bundle: .module, comment: "Joins two parts of a VoiceOver label, such as an Image Card's title and description.")
+        }
     }
 
     private var mediaArea: some View {
         Rectangle()
             .fill(DSColor.backgroundSecondary)
-            .frame(maxWidth: orientation == .vertical ? .infinity : nil, maxHeight: .infinity)
+            .frame(maxWidth: isStacked ? .infinity : nil, maxHeight: .infinity)
             .overlay { media }
-            .clipShape(style == .plain ? AnyShape(DSCornerShape(radius: corners.card)) : AnyShape(Rectangle()))
+            // The media is the only part clipped: to the card corners it touches (all four for Plain). The rest of
+            // the card is a filled shape, with no mask.
+            .clipShape(mediaShape)
+    }
+
+    private var mediaShape: AnyShape {
+        if style == .plain { return AnyShape(DSCornerShape(radius: corners.card)) }
+        let r = corners.card
+        return AnyShape(UnevenRoundedRectangle(
+            topLeadingRadius: r,
+            bottomLeadingRadius: isStacked ? 0 : r,
+            bottomTrailingRadius: 0,
+            topTrailingRadius: isStacked ? r : 0,
+            style: .continuous
+        ))
     }
 
     private var content: some View {
         VStack(alignment: .leading, spacing: size == .large ? DSSpacing.lg : DSSpacing.sm) {
             if !badges.isEmpty {
                 DSFlowLayout(spacing: DSSpacing.sm) {
+                    // Badges are display only and hold no state, so their position is their identity.
                     ForEach(badges.indices, id: \.self) { badges[$0] }
                 }
             }
@@ -125,6 +149,8 @@ public struct DSImageCard<Media: View, Actions: View>: View {
                 Text(title)
                     .dsTextStyle(size == .large ? .title2 : .headline, .emphasized)
                     .foregroundStyle(DSColor.foregroundPrimary)
+                    // A heading at both sizes, as on web (h3), so the Headings rotor finds every card.
+                    .accessibilityAddTraits(.isHeader)
                 if let description {
                     Text(description)
                         .font(.ds(size == .large ? .body1 : .body2))
@@ -161,7 +187,7 @@ public struct DSImageCard<Media: View, Actions: View>: View {
         let inset = size == .large ? DSSpacing.xl : DSSpacing.lg
         guard style == .plain else { return EdgeInsets(top: inset, leading: inset, bottom: inset, trailing: inset) }
         // Plain: the text sits under (or beside) the media, with no other padding.
-        return orientation == .vertical
+        return isStacked
             ? EdgeInsets(top: DSSpacing.lg, leading: 0, bottom: 0, trailing: 0)
             : EdgeInsets(top: 0, leading: DSSpacing.lg, bottom: 0, trailing: 0)
     }
@@ -176,7 +202,6 @@ public extension DSImageCard where Actions == EmptyView {
         mediaAspectRatio: CGFloat = 16 / 9,
         title: LocalizedStringKey,
         description: LocalizedStringKey? = nil,
-        badge: DSBadge? = nil,
         badges: [DSBadge] = [],
         link: LocalizedStringKey? = nil,
         note: Text? = nil,
@@ -184,7 +209,7 @@ public extension DSImageCard where Actions == EmptyView {
     ) {
         self.init(
             orientation: orientation, style: style, size: size, mediaAspectRatio: mediaAspectRatio, title: title,
-            description: description, badge: badge, badges: badges, link: link, note: note, media: media
+            description: description, badges: badges, link: link, note: note, media: media
         ) { EmptyView() }
     }
 }
@@ -199,20 +224,34 @@ private struct ImageCardContainer: ViewModifier {
             content
         } else {
             content
-                .background(style == .filled ? DSColor.backgroundSecondary : DSColor.backgroundPrimary)
-                .clipShape(shape)
+                .background {
+                    // The surface is a filled shape, so the card needs no mask; the shadow is on the surface only.
+                    shape.fill(style == .filled ? DSColor.backgroundSecondary : DSColor.backgroundPrimary)
+                        .shadow(
+                            color: style == .elevated ? DSShadow.small.color : .clear,
+                            radius: DSShadow.small.radius, y: DSShadow.small.y
+                        )
+                }
                 .overlay {
                     if style != .filled {
                         shape.strokeBorder(DSColor.borderPrimary, lineWidth: DSBorderWidth.thin)
                     }
                 }
-                .background {
-                    // Drawn behind the clipped card, so only the card casts the shadow.
-                    if style == .elevated {
-                        shape.fill(DSColor.backgroundPrimary)
-                            .shadow(color: DSShadow.small.color, radius: DSShadow.small.radius, y: DSShadow.small.y)
-                    }
-                }
+        }
+    }
+}
+
+/// Without a link the card's parts are separate elements. With one, the card is one element with `label`.
+private struct ImageCardAccessibility: ViewModifier {
+    let label: Text?
+
+    func body(content: Content) -> some View {
+        if let label {
+            content
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(label)
+        } else {
+            content.accessibilityElement(children: .contain)
         }
     }
 }
@@ -222,14 +261,32 @@ struct DSFlowLayout: Layout {
     var spacing: CGFloat = DSSpacing.sm
     var lineSpacing: CGFloat?
 
-    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+    /// Each child's size for the last width asked about. Sizing and placing ask for the same width, so each child is
+    /// measured once per layout instead of twice.
+    struct Cache {
+        var width: CGFloat?
+        var sizes: [CGSize] = []
+    }
+
+    func makeCache(subviews: Subviews) -> Cache { Cache() }
+
+    func updateCache(_ cache: inout Cache, subviews: Subviews) { cache = Cache() }
+
+    private func sizes(_ subviews: Subviews, width: CGFloat, cache: inout Cache) -> [CGSize] {
+        if cache.width != width || cache.sizes.count != subviews.count {
+            cache.sizes = subviews.map { $0.sizeThatFits(ProposedViewSize(width: width, height: nil)) }
+            cache.width = width
+        }
+        return cache.sizes
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout Cache) -> CGSize {
         let width = proposal.width ?? .infinity
         var x: CGFloat = 0
         var y: CGFloat = 0
         var rowHeight: CGFloat = 0
         var widest: CGFloat = 0
-        for view in subviews {
-            let size = view.sizeThatFits(ProposedViewSize(width: width, height: nil))
+        for size in sizes(subviews, width: width, cache: &cache) {
             if x > 0, x + size.width > width {
                 y += rowHeight + (lineSpacing ?? spacing)
                 x = 0
@@ -242,12 +299,11 @@ struct DSFlowLayout: Layout {
         return CGSize(width: proposal.width ?? widest, height: y + rowHeight)
     }
 
-    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout Cache) {
         var x = bounds.minX
         var y = bounds.minY
         var rowHeight: CGFloat = 0
-        for view in subviews {
-            let size = view.sizeThatFits(ProposedViewSize(width: bounds.width, height: nil))
+        for (view, size) in zip(subviews, sizes(subviews, width: bounds.width, cache: &cache)) {
             if x > bounds.minX, x + size.width > bounds.maxX {
                 y += rowHeight + (lineSpacing ?? spacing)
                 x = bounds.minX
@@ -264,7 +320,7 @@ struct DSFlowLayout: Layout {
     ScrollView {
         VStack(spacing: DSSpacing.lg) {
             ForEach(DSTheme.allCases) { theme in
-                DSImageCard(title: "Card title", description: "Short supporting description.", badge: DSBadge("New")) {
+                DSImageCard(title: "Card title", description: "Short supporting description.", badges: [DSBadge("New")]) {
                     Image(systemName: "photo").font(.largeTitle)
                 } actions: {
                     Button("Read more") { }.buttonStyle(.ds(size: .small))

@@ -1,15 +1,12 @@
 import SwiftUI
 
 /// Timeline `Size`: Medium (Body 1 titles, 24 between items) or Large (Title 3 titles, 32 between items).
-public enum DSTimelineSize: String, CaseIterable, Identifiable {
+public nonisolated enum DSTimelineSize: String, DSOption {
     case medium, large
-    public var id: String { rawValue }
-    public var title: String { rawValue.capitalized }
-    public var label: Text { Text(LocalizedStringKey(title), bundle: .module) }
 }
 
 /// How much of the line is filled in `action/primary`. Each marker fills too (Figma `Show filled marker`) once the fill reaches it.
-public enum DSTimelineFill: String, CaseIterable, Identifiable {
+public nonisolated enum DSTimelineFill: String, CaseIterable, Identifiable, Sendable {
     /// No fill: the line in `border/primary` only.
     case none
     /// The whole line is filled.
@@ -21,21 +18,38 @@ public enum DSTimelineFill: String, CaseIterable, Identifiable {
 }
 
 /// One moment on a ``DSTimeline``: an optional label (such as a date), a title and an optional description.
+///
+/// Give items an `id` when the list changes while it is shown (items added, removed or reordered): each row then
+/// keeps its own state, such as whether the scroll fill has reached its marker. Without one, an item is known by its
+/// position, which is right for a list that does not change.
 public struct DSTimelineItem {
+    public var id: AnyHashable?
     public var label: Text?
     public var title: Text
     public var description: Text?
 
-    public init(title: Text, label: Text? = nil, description: Text? = nil) {
+    public init(title: Text, label: Text? = nil, description: Text? = nil, id: AnyHashable? = nil) {
         self.title = title
         self.label = label
         self.description = description
+        self.id = id
     }
 
     /// Localized strings from the app's catalog.
-    public init(_ title: LocalizedStringKey, label: LocalizedStringKey? = nil, description: LocalizedStringKey? = nil) {
-        self.init(title: Text(title), label: label.map { Text($0) }, description: description.map { Text($0) })
+    public init(_ title: LocalizedStringKey, label: LocalizedStringKey? = nil, description: LocalizedStringKey? = nil, id: AnyHashable? = nil) {
+        self.init(title: Text(title), label: label.map { Text($0) }, description: description.map { Text($0) }, id: id)
     }
+}
+
+/// A row's identity: the item's own id, or its position.
+private enum DSTimelineKey: Hashable {
+    case id(AnyHashable)
+    case position(Int)
+}
+
+private struct DSTimelineEntry {
+    let key: DSTimelineKey
+    let index: Int
 }
 
 /// Figma `Timeline`: an ordered list of moments on a vertical line (experience, milestones, release history).
@@ -55,14 +69,18 @@ public struct DSTimeline: View {
         self.fill = fill
     }
 
+    private var rows: [DSTimelineEntry] {
+        items.indices.map { DSTimelineEntry(key: items[$0].id.map(DSTimelineKey.id) ?? .position($0), index: $0) }
+    }
+
     /// The height of the first item's first line. The line starts at its middle, the first marker's centre, at
     /// every Dynamic Type size. 16 (a Caption 1 line at the default size) until it is measured.
     @State private var firstLineHeight: CGFloat = DSSpacing.sm * 2
 
     public var body: some View {
         VStack(alignment: .leading, spacing: size == .large ? DSSpace.gapSection : DSSpacing.xl) {
-            ForEach(items.indices, id: \.self) { index in
-                DSTimelineRow(item: items[index], size: size, fill: fill, firstLineHeight: index == 0 ? $firstLineHeight : nil)
+            ForEach(rows, id: \.key) { row in
+                DSTimelineRow(item: items[row.index], size: size, fill: fill, firstLineHeight: row.index == 0 ? $firstLineHeight : nil)
             }
         }
         .background(alignment: .topLeading) {
@@ -145,12 +163,27 @@ private struct DSTimelineMarker: View {
             }
             .frame(width: DSSize.iconExtraSmall, height: DSSize.iconExtraSmall)
             .animation(reduceMotion ? nil : .snappy(duration: 0.2), value: passed)
-            .onGeometryChange(for: Bool.self) { proxy in
+            // Only the scroll fill needs to know where the marker is: the others skip the check on every frame.
+            .modifier(DSScrollReach(isOn: fill == .scroll && !reduceMotion, reached: $reached))
+            .accessibilityHidden(true)
+    }
+}
+
+/// Sets `reached` once the view's centre is two thirds of the way up its scroll view.
+private struct DSScrollReach: ViewModifier {
+    let isOn: Bool
+    @Binding var reached: Bool
+
+    func body(content: Content) -> some View {
+        if isOn {
+            content.onGeometryChange(for: Bool.self) { proxy in
                 let frame = proxy.frame(in: .scrollView(axis: .vertical))
                 let visible = proxy.bounds(of: .scrollView(axis: .vertical))?.height ?? frame.height
                 return frame.midY < visible * 0.66
             } action: { reached = $0 }
-            .accessibilityHidden(true)
+        } else {
+            content
+        }
     }
 }
 

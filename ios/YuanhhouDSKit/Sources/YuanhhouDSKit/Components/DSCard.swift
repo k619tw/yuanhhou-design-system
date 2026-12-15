@@ -2,22 +2,14 @@ import SwiftUI
 
 /// Card `Style` (Material 3's card types): Filled is one step off the surface it sits on, Outlined has a hairline,
 /// Elevated has a hairline and a shadow (the hairline keeps the edge in Dark, where shadows don't show).
-public enum DSCardStyle: String, CaseIterable, Identifiable {
+public nonisolated enum DSCardStyle: String, DSOption {
     case filled, outlined, elevated
-    public var id: String { rawValue }
-    /// English name, stable across languages. Show ``label`` to people.
-    public var title: String { rawValue.capitalized }
-    /// Localized name from the package catalog.
-    public var label: Text { Text(LocalizedStringKey(title), bundle: .module) }
 }
 
 /// Card `Padding`: Default 16 (`space/inset/default`), Comfortable 24 (`space/inset/comfortable`), None 0 (for
 /// full-bleed media inside).
-public enum DSCardPadding: String, CaseIterable, Identifiable {
+public nonisolated enum DSCardPadding: String, DSOption {
     case `default`, comfortable, none
-    public var id: String { rawValue }
-    public var title: String { rawValue.capitalized }
-    public var label: Text { Text(LocalizedStringKey(title), bundle: .module) }
 
     public var points: CGFloat {
         switch self {
@@ -29,11 +21,8 @@ public enum DSCardPadding: String, CaseIterable, Identifiable {
 }
 
 /// Card `Surface`: the background the card sits on. Filled and Outlined take their fill from it.
-public enum DSCardSurface: String, CaseIterable, Identifiable {
+public nonisolated enum DSCardSurface: String, DSOption {
     case primary, secondary
-    public var id: String { rawValue }
-    public var title: String { rawValue.capitalized }
-    public var label: Text { Text(LocalizedStringKey(title), bundle: .module) }
 }
 
 public extension View {
@@ -56,19 +45,20 @@ private struct DSCardModifier: ViewModifier {
         content
             .padding(padding.points)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(fill)
-            // Clips full-bleed content (Padding None) to the card corners.
-            .clipShape(shape)
+            // Only full-bleed content (Padding None) is clipped to the corners. A clip is a mask, drawn offscreen, so
+            // padded cards (most of them, in long lists) skip it: their surface is a filled shape instead.
+            .modifier(DSClip(shape: shape, isOn: padding == .none))
+            .background {
+                // The shadow is on the surface only, not on the text over it.
+                shape.fill(fill)
+                    .shadow(
+                        color: style == .elevated ? DSShadow.small.color : .clear,
+                        radius: DSShadow.small.radius, y: DSShadow.small.y
+                    )
+            }
             .overlay {
                 if style != .filled {
                     shape.strokeBorder(DSColor.borderPrimary, lineWidth: DSBorderWidth.thin)
-                }
-            }
-            .background {
-                // Drawn behind the clipped card, so only the card casts the shadow, not the text on it.
-                if style == .elevated {
-                    shape.fill(fill)
-                        .shadow(color: DSShadow.small.color, radius: DSShadow.small.radius, y: DSShadow.small.y)
                 }
             }
             // A wrapping button or link highlights in the brand's corners.
@@ -82,6 +72,21 @@ private struct DSCardModifier: ViewModifier {
         case (.outlined, .primary): .backgroundPrimary
         case (.outlined, .secondary): .backgroundSecondary
         case (.elevated, _): .backgroundPrimary
+        }
+    }
+}
+
+/// Clips to the shape only when on, so content that needs no clip draws without a mask. `isOn` comes from a
+/// card's padding or style, which a screen rarely changes, so the switch in identity costs nothing in practice.
+struct DSClip<S: Shape>: ViewModifier {
+    let shape: S
+    let isOn: Bool
+
+    func body(content: Content) -> some View {
+        if isOn {
+            content.clipShape(shape)
+        } else {
+            content
         }
     }
 }

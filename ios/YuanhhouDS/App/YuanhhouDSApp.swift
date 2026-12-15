@@ -100,10 +100,10 @@ struct RootView: View {
                 }
             }
         }
-        // Navigation bar titles and list rows are drawn by UIKit and do not re-resolve when only the locale
-        // or the `dsTheme` environment value changes, so rebuild the stack on a language, theme or appearance switch
-        // (it returns to Home, where the pickers are).
-        .id("\(language.rawValue)-\(theme.rawValue)-\(appearance.rawValue)")
+        // Navigation bar titles are drawn by UIKit and do not re-resolve when only the locale changes, so rebuild the
+        // stack on a language switch (it returns to Home, where the pickers are). A theme or appearance switch redraws
+        // in place: the theme reaches UIKit as a trait (DSThemeTrait in the package), like Light and Dark.
+        .id(language.rawValue)
         .appLanguage(language)
         // Inside the theme environment, so the tint resolves for the chosen theme.
         .dsTheme(theme)
@@ -118,10 +118,18 @@ struct RootView: View {
 
     #if DEBUG
     /// Debug builds only: launch with `-startRoute ds` or `-startRoute system` to open that screen
-    /// directly (used to check screens from the command line).
+    /// directly, and `-switchThemeTo eva` to switch the theme after launch (used to check screens from the command line).
     private func openDebugStartRoute() {
         if let raw = UserDefaults.standard.string(forKey: "startRoute"), let route = HomeRoute(rawValue: raw) {
             path = [route]
+        }
+        // `-switchThemeTo eva` (or `system`, `heritageLuxury`): switches the theme two seconds after launch, to check
+        // from the command line that a switch redraws the open screen in place.
+        if let raw = UserDefaults.standard.string(forKey: "switchThemeTo"), let target = DSTheme(rawValue: raw) {
+            Task {
+                try? await Task.sleep(for: .seconds(2))
+                theme = target
+            }
         }
     }
     #endif

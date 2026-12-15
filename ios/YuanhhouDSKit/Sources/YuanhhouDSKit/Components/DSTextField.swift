@@ -11,27 +11,35 @@ public extension View {
     ///     }
     ///
     /// The cursor uses the app tint (`action/primary`, set once with `.dsTheme(_:)`).
-    /// Pass `isError: true` for the Figma Error state: the value in `foreground/error` and the row separator
-    /// in `border/error`. Disabled wins over error. Show the message in the footer too, not by color alone.
-    func dsTextField(isError: Bool = false) -> some View {
-        modifier(DSTextFieldRowStyle(isError: isError))
+    /// Pass the message as `error` for the Figma Error state: the value in `foreground/error`, the row separator in
+    /// `border/error`, and the message read by VoiceOver with the field (the footer is a separate element). Show the
+    /// same message in the footer, so it is not shown by color alone. Disabled wins over error.
+    ///
+    ///     TextField("Email", text: $email).dsTextField(error: emailError)
+    ///
+    /// An error that appears is not announced by itself. On submit, move VoiceOver to the first field with an error
+    /// (`@AccessibilityFocusState`), or post `AccessibilityNotification.Announcement`.
+    func dsTextField(error: LocalizedStringKey? = nil) -> some View {
+        modifier(DSTextFieldRowStyle(error: error))
     }
 }
 
 private struct DSTextFieldRowStyle: ViewModifier {
-    let isError: Bool
+    let error: LocalizedStringKey?
     @Environment(\.isEnabled) private var isEnabled
     @Environment(\.dsTheme) private var theme
-    @Environment(\.colorScheme) private var colorScheme
 
     func body(content: Content) -> some View {
+        let isError = error != nil
         content
             .font(.ds(.body1))
-            .foregroundStyle(valueColor)
-            .listRowSeparatorTint(isError ? DSColor.borderError.color(for: theme.mode(for: colorScheme)) : nil)
+            .foregroundStyle(valueColor(isError: isError))
+            // The separator is drawn by UIKit: a dynamic color follows a theme or Light and Dark switch.
+            .listRowSeparatorTint(isError ? Color(uiColor: DSColor.borderError.uiColor(fallback: theme)) : nil)
+            .accessibilityHint(error.map { Text($0) } ?? Text(verbatim: ""))
     }
 
-    private var valueColor: DSColor {
+    private func valueColor(isError: Bool) -> DSColor {
         if !isEnabled { return .foregroundDisabled }
         return isError ? .foregroundError : .foregroundPrimary
     }
