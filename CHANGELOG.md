@@ -4,6 +4,37 @@ Every release of the yuanhhou design system: the web package `@yuanhhou/ds`, the
 
 Versions follow [semantic versioning](https://semver.org): a breaking change (a removed or renamed component, property, token or API) is a major release, or a minor one while the version is 0.x; a new component, token or feature is a minor release; fixes and doc-only changes are a patch.
 
+## 2.0.0 · 2026-12-15
+
+Lighter and more accessible on both platforms: the web package no longer loads 1.4 MB of fonts by itself, prop names follow Figma, every web component takes a ref, and iOS switches themes in place.
+
+### Breaking
+- Web: `style.css` no longer loads any fonts. Add them yourself: link the URLs from `fontHrefs()` in `@yuanhhou/ds/fonts`, or `import '@yuanhhou/ds/fonts.css'`. For a smaller icon font, pass the icons you use to `iconFontHref(names)` (about 11 KB instead of 1.4 MB). Without fonts, text falls back to the system font and icons show their names.
+- Web: props follow the Figma names. Badge `type` is now `variant` and `badgeStyle` is `appearance`. Card and Image Card `variant` is now `appearance`. Icon `size` and Icon Button `iconSize` take `small`, `medium` or `large` instead of `sm`, `md` or `lg`. Types renamed to match: `ButtonVariant`, `IconButtonVariant`, `BadgeVariant`, `CardAppearance`, `ImageCardAppearance` (new: `BadgeAppearance`, `BadgeSize`, `IconButtonSize`).
+- Web: `Accordion` is a native `<details>` and `<summary>`, so the browser's find in page can open it, and it no longer adds a region landmark. Give items the same `name` to make a group where only one is open. If your CSS targeted the old button or region, target `summary` instead.
+- iOS: `.dsTextField(isError:)` is now `.dsTextField(error:)` and takes the message, which VoiceOver reads as the field's hint. Keep the same message in the section footer.
+- iOS: `DSImageCard` has one badge slot, `badges: [DSBadge]`; `badge:` is gone.
+
+### Added
+- Web: `@yuanhhou/ds/fonts` (no React): `fontHrefs()`, `textFontHref`, `iconFontHref(names)`, `displayFontHref`, `dsIconNames` and `dsComponentIconNames`, plus an opt-in `fonts.css`.
+- Web: every component takes `ref` (React 19).
+- iOS: `DSImageCard(noteIcon:)`, a display-only icon before the note, such as `.lock`. Put the icon here, not inside the note `Text`, which VoiceOver reads as "Lock".
+- iOS: `DSColor.uiColor`, a dynamic `UIColor` that follows the theme and Light or Dark, for UIKit-backed controls. `DSTimelineItem` takes an optional `id`. Option enums share the `DSOption` protocol (`title`, `label`, `Sendable`).
+
+### Changed
+- Web: Button and Badge labels wrap instead of being cut off at narrow widths and large text.
+- Web: a horizontal Image Card narrower than 440 px puts the media on top. If you forced a column with `flex-direction`, give the media and body `flex: 1 0 100%` instead.
+- Web: Icon sets its size with a class, not an inline style, so your own `--icon-size` in CSS now applies. Icons are marked `translate="no"`, so page translation leaves their names alone.
+- Web: Modal closes on the backdrop only when the press and the release are both on it, and renders its content only while open.
+- iOS: the theme is a UIKit trait, so a theme switch redraws in place like Light and Dark. Remove any `.id(theme)` you used to force a rebuild; the screen then keeps its scroll position.
+- iOS: Icon Button grows with the text size up to xxxLarge, then shows the Large Content Viewer on a long press.
+- iOS: a horizontal Image Card stacks at the accessibility text sizes, its title is a heading at both sizes, and a link card reads title first. Cards draw a filled shape instead of clipping, which costs less in long lists.
+
+### Fixed
+- Web: Radio Group's `required` is set on each radio, so screen readers announce it. It was an invalid attribute on the group.
+- Web: Input keeps its helper or error text linked when you pass your own `aria-describedby`.
+- Web: Link no longer pulls `forwardRef` into every bundle, so an app that uses only Button stays under 1 KB of DS code.
+
 ## 1.6.1 · 2026-12-14
 
 Segmented Control reads an option in another language with that language's voice, on web.
