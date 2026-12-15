@@ -7,6 +7,7 @@
 # change that ripples into a component nobody touched. Editing the description runs this again.
 # Before, after and the difference of every changed page: the "visual-report" artifact (open index.html).
 # The script and the rules: web/scripts/visual.mjs and docs/checks.md. Locally: cd web && npm run visual.
+# The same pages and modes also go through axe (WCAG 2.2 AA and best practices): web/scripts/a11y.mjs, npm run a11y.
 name: Visual
 
 on:
@@ -57,6 +58,10 @@ jobs:
       - name: Chromium
         working-directory: web
         run: npx playwright install --with-deps chromium
+
+      - name: Accessibility (axe on every page, six modes)
+        working-directory: web
+        run: node scripts/a11y.mjs dist
 
       - name: Shoot both builds in the six modes
         working-directory: web

@@ -5,6 +5,7 @@
 #   check-docs.mjs          docs name only Swift API, CSS variables and colour tokens that exist
 #   check-native-first.mjs  no public iOS view redraws a native control, and each custom one says why in docs/ios.md
 #   check-strings.mjs       every iOS string has Japanese, and the catalogs are in the layout Xcode writes
+#   web/scripts/check-package.mjs  size budgets, no remote @import in style.css, icon lists match, tree-shaking
 # iOS builds and tests (xcodebuild) still run on a Mac before release; this job is Linux only.
 name: Checks
 
@@ -52,3 +53,7 @@ jobs:
           npm run build
           npm run build:lib
           npm run lint
+
+      - name: Package stays small and loads no fonts by itself
+        working-directory: web
+        run: node scripts/check-package.mjs
