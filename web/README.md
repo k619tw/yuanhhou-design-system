@@ -6,7 +6,7 @@ React + TypeScript + Vite implementation of the design system, published on npm 
 npm install
 npm run dev        # demo catalog at http://localhost:5173 (one page per foundation and component)
 npm run build      # type-check and build the demo
-npm run build:lib  # build the package into lib/ (index.js, style.css, types)
+npm run build:lib  # build the package into lib/ (index.js, style.css, fonts.js, fonts.css, types)
 npm run lint       # oxlint
 ```
 
@@ -15,6 +15,17 @@ Components are in `src/components/`, tokens in `src/styles/` (`primitives.css`, 
 ## Using the package in an app
 ```bash
 npm install @yuanhhou/ds
+```
+```ts
+// vite.config.ts: the text font and the icon font as <link> tags in index.html (see Fonts below)
+import { fontHrefs } from '@yuanhhou/ds/fonts'
+
+const dsFonts = {
+  name: 'ds-fonts',
+  transformIndexHtml: () =>
+    fontHrefs().map((href) => ({ tag: 'link', attrs: { rel: 'stylesheet', href }, injectTo: 'head-prepend' as const })),
+}
+export default defineConfig({ plugins: [dsFonts, react()] })
 ```
 ```tsx
 import { applyTheme, Button } from '@yuanhhou/ds'
@@ -26,7 +37,15 @@ applyTheme() // once when the app starts; or applyTheme('eva'), applyTheme('ceda
 ```
 `applyTheme` sets the brand and follows the device's Light or Dark setting, like `.dsTheme(_:)` on iOS. To force one mode, set `data-theme` on `<html>` instead: `light`, `dark`, `eva-light`, `eva-dark`, `cedar-light`, `cedar-dark`.
 
-React 19 is a peer dependency. `style.css` loads Figtree and Material Symbols Rounded from Google Fonts, so there is nothing to add to the page. EVA and Cedar use their own fonts for all text, headings included (Noto Serif JP; Cormorant Garamond with BIZ UDPMincho for Japanese): `applyTheme('eva')` loads them, and if you set `data-theme` yourself, call `loadDisplayFont('eva')` too. Only that brand's fonts load. The heading styles (bare `h1` to `h3` and `.text-large-title`, `.text-title-1` to `-3`) set `--typography-font-family-display`; body text and the other classes set `--typography-font-family`, and the weights per style follow the brand too. Any element with `data-theme` re-applies its theme's text font. An area drawn in another font (a mock of another product) sets both variables on its container.
+React 19 is a peer dependency.
+
+### Fonts
+`style.css` loads no web fonts: an `@import` in a style sheet holds back the first paint, and the whole icon font is 1.4 MB. Load them yourself, in one of three ways:
+- **Best:** put the links in your HTML, as in the Vite example above. `@yuanhhou/ds/fonts` (no React, safe in a build script) gives the addresses: `fontHrefs()` returns the text font and the icon font, and `iconFontHref(names)` cuts Material Symbols Rounded to the icons you name (always with the ones the components draw). Leave `names` out for the 31 Utility Icons (`dsIconNames`), about 11 KB. Name every icon your app shows: an icon missing from the cut font shows nothing.
+- **At runtime:** add a `<link rel="stylesheet">` for each of `fontHrefs()` when the app starts, as the demo does.
+- **Simplest:** `import '@yuanhhou/ds/fonts.css'` after `style.css`. It is the same two fonts through `@import`, so it is slower to first paint.
+
+ EVA and Cedar use their own fonts for all text, headings included (Noto Serif JP; Cormorant Garamond with BIZ UDPMincho for Japanese): `applyTheme('eva')` loads them, and if you set `data-theme` yourself, call `loadDisplayFont('eva')` too. Only that brand's fonts load. The heading styles (bare `h1` to `h3` and `.text-large-title`, `.text-title-1` to `-3`) set `--typography-font-family-display`; body text and the other classes set `--typography-font-family`, and the weights per style follow the brand too. Any element with `data-theme` re-applies its theme's text font. An area drawn in another font (a mock of another product) sets both variables on its container.
 
 ### Trying kit changes before they are published
 Install a packed file: `npm pack` in `web/` builds `lib/` and writes `yuanhhou-ds-<version>.tgz`, then run `npm install path/to/that.tgz` in the app. Or run `npm run build:lib` and then `npm install --install-links ../path/to/web`, which copies the package. Repeat either after each kit change.

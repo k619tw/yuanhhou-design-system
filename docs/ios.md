@@ -55,17 +55,18 @@ Tokens are Swift types named like the Figma variables, using the iOS code syntax
 Button, Badge, Icon Button, Card and Image Card (and `.buttonStyle(.dsCard)`) read `@Environment(\.dsShape)` and draw with `DSCornerShape`, so EVA draws them square and Cedar soft. The HIG's capsule buttons describe the system styles; a custom `ButtonStyle` is where a brand shows, so a square EVA button is allowed. The system styles we do not restyle (`.glass`, `.glassProminent`, `.borderedProminent`) stay capsules in every brand, and native controls (TextField rows, Toggle, segmented `Picker`, List sections, sheets) keep Apple's corners. The iPad pointer highlight uses the brand's corners (`.contentShape(.hoverEffect, …)`), while the tap area stays a 44 pt rectangle. Button, Badge, Icon Button, Card and Image Card each have a `… , brands` or `… , styles and brands` preview. The Timeline marker keeps its own geometry: a circle in every brand.
 
 ## Same component, different names
-React and SwiftUI each follow their platform's habits, so the code names are not all the Figma names. `type` means something else on an HTML button, so web Button uses `variant`.
+React and SwiftUI each follow their platform's habits, so the code names are not all the Figma names. On web, `variant` is always the Figma `Type` (`type` means something else on an HTML button) and `appearance` is always the Figma `Style`.
 
 | Figma | Web | iOS |
 |---|---|---|
 | Button `Type` | `variant` | `.ds(.primary)` |
 | Button as a link | `href` (renders `<a>`) | `Link` or `NavigationLink` with `.buttonStyle(.ds(…))` |
 | Icon Button `Type` | `variant` | `kind:` |
-| Badge `Type` | `type` | `kind:` |
-| Badge `Style` | `badgeStyle` | `style:` |
-| Card `Style` | `variant` | `.dsCard(.outlined)` (`DSCardStyle`) |
-| Image Card `Style` | `variant` | `style:` |
+| Badge `Type` | `variant` | `kind:` |
+| Badge `Style` | `appearance` | `style:` |
+| Card `Style` | `appearance` | `.dsCard(.outlined)` (`DSCardStyle`) |
+| Image Card `Style` | `appearance` | `style:` |
+| Utility Icon `Size` | `size`: `small`, `medium`, `large` | `DSSize.iconSmall`, `iconMedium`, `iconLarge` |
 | Image Card link | `href`, `linkLabel`, `linkNote` | `link:`, `note:`, in a `Button` or `NavigationLink` |
 | Timeline fill | `progress` (or `--timeline-progress`) | `fill:` |
 | Brand and mode | `applyTheme('eva')`, `data-theme` | `.dsTheme(.eva)` |

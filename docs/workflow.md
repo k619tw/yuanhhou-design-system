@@ -24,7 +24,7 @@ flowchart LR
   subgraph Web["web/ · @yuanhhou/ds"]
     WC["colors.css, shape.css<br/>(generated)"]
     WR["React components<br/>tokens.css, primitives.css, typography"]
-    WL["npm run build:lib<br/>lib/index.js, style.css, types"]
+    WL["npm run build:lib<br/>lib/index.js, style.css, fonts, types"]
   end
 
   subgraph IOS["ios/YuanhhouDSKit · Swift package"]
