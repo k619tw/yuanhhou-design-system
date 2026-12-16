@@ -54,7 +54,7 @@ Rerun `npm run build:lib` and the iOS build (the version changed). Then test as 
 Pushing the release to `main` publishes it: the GitHub Actions workflow `.github/workflows/release.yml` runs when `web/package.json` changes on `main`. It checks that the version matches `DSVersion.swift` and `CHANGELOG.md`, runs the token check, `build:lib` and lint, creates the tag `vX.Y.Z` and the GitHub release (notes = that version's `CHANGELOG.md` section), and publishes `@yuanhhou/ds` to npm with trusted publishing (no token). Each step skips what already exists, so a rerun (Actions > Release > Run workflow) only finishes what is missing.
 
 - When the user says "publish" or "release", that is the go-ahead for this step, including pushing to `main`. Otherwise show the version, the notes and the files changed, and ask once: "Push vX.Y.Z to main and publish?"
-- `git commit -m "Release vX.Y.Z"` (body: the summary; end with the attribution lines from the session), then push the commit to `main` (from a session branch: `git push origin HEAD:main`, and push the session branch too).
+- `git commit -m "Release vX.Y.Z"` (body: the summary; end with the attribution lines from the session), then push the commit to `main` only (from a session branch: `git push origin HEAD:main`). Do not push the session branch afterwards: if its pull request has merged, auto-delete already removed it, and pushing brings it back as a stray branch (this happened with v1.5.1), and a cloud session cannot delete branches.
 - Do not tag or publish by hand. Cloud sessions cannot push tags, and the workflow does both.
 - A published npm version can generally be removed only within about 72 hours, so never push a version bump to `main` unless the user wants it released.
 
