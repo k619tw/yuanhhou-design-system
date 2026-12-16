@@ -4,6 +4,16 @@ Every release of the yuanhhou design system: the web package `@yuanhhou/ds`, the
 
 Versions follow [semantic versioning](https://semver.org): a breaking change (a removed or renamed component, property, token or API) is a major release, or a minor one while the version is 0.x; a new component, token or feature is a minor release; fixes and doc-only changes are a patch.
 
+## 2.0.2 · 2026-12-16
+
+Codex can now follow the same design system workflow as Claude Code.
+
+### Added
+- Use $yuanhhou-ds in Codex to compare or sync a component across Figma, React and SwiftUI. Publishing remains a separate request.
+
+### Fixed
+- iOS: Text fields in the showcase now keep their VoiceOver labels after you enter text. Follow the updated examples and set an explicit accessibility label on each field.
+
 ## 2.0.1 · 2026-12-15
 
 Image Card's link chevron sits on the middle of the label's letters, on web and in Figma.

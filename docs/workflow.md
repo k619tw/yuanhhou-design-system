@@ -2,9 +2,15 @@
 
 How a change moves between Figma, the two packages and the apps, who can start one, and the steps every change follows. The same flow is on the board in the Figma file [Ai Design Systems Workflow](https://www.figma.com/design/IJKMYKXRddNKjFwY9yWYAv/Ai-Design-Systems-Workflow?node-id=4-2).
 
+## Start in Codex
+
+Open the repository root and ask Codex to use [$yuanhhou-ds](../.agents/skills/yuanhhou-ds/SKILL.md). For example, “Use $yuanhhou-ds to compare Button in Figma, React and SwiftUI. Report differences only.” To apply a change, say which side changed, such as “Sync the Button change I made in Figma to both platforms.”
+
+Codex reads the same component and release instructions as Claude Code. A sync stops before publication. Request a release separately when the change is ready.
+
 ## How the pieces fit
 
-No single file is the source of truth: the person making the change is, and design and code follow (see [Who starts a change](#who-starts-a-change)). Colors and the brand corners are exported once from the Tokens library and generated for both platforms; components are synced through Claude with the `/sync-component` skill, from Figma to code or from code to Figma. Real apps, starting with the portfolio, adopt each release and send back what they find.
+No single file is the source of truth: the person making the change is, and design and code follow (see [Who starts a change](#who-starts-a-change)). Colors and the brand corners are exported once from the Tokens library and generated for both platforms; components are synced through Codex or Claude Code using the same component instructions, from Figma to code or from code to Figma. Real apps, starting with the portfolio, adopt each release and send back what they find.
 
 ```mermaid
 flowchart LR
