@@ -45,7 +45,8 @@ Same text in all places. Sections in this order, only those that apply: **Breaki
 2. `web/package.json` and `web/package-lock.json`: in `web/`, `npm version X.Y.Z --no-git-tag-version`.
 3. `DSVersion.swift`: `current = "X.Y.Z"`.
 4. Figma `Release Note` page: create an instance of `Release entry` (`161:2`), insert it at the top of the `Releases` list (`insertChild(0, …)`), name it `vX.Y.Z`, and set its properties: `Version` (`vX.Y.Z`), `Date`, `Summary`, each section's text (bullets joined with `\n`, each starting with `• `) and `Show Breaking/Added/Changed/Fixed` (off for empty sections). Read the property keys from the component; do not hardcode their ids. Take one screenshot of the `Release notes` frame to check it.
-5. If the workflow or packages changed, also update `docs/workflow.md` and the Figma workflow diagram (see `CLAUDE.md`).
+5. Figma library guidelines: run `node scripts/figma-guidelines.mjs`, read the latest guidelines of DS - Components with the Figma MCP (`get_library_guidelines`, `version: 'latest'`), and upload every file that differs with `update_library_guidelines` (patches for small changes). They go live with the library publish in step 8, so Figma's agent reads the docs of this release.
+6. If the workflow or packages changed, also update `docs/workflow.md` and the Figma workflow diagram (see `CLAUDE.md`).
 
 ## 6. Validate
 Rerun `npm run build:lib` and the iOS build (the version changed). Then test as an outside app: `npm pack`, install the file in a new test app outside this repo, and open a production build in the browser with Button, Input, Toggle, Checkbox, Radio and Accordion, checking for no console errors. Dev mode and the demo catalog do not catch install problems. Confirm `CHANGELOG.md`, `package.json`, `DSVersion.swift` and the Figma entry all show `X.Y.Z`.
@@ -61,7 +62,7 @@ Pushing the release to `main` publishes it: the GitHub Actions workflow `.github
 ## 8. Check the publish
 - Wait a few minutes for the workflow, then confirm: `git ls-remote --tags origin vX.Y.Z` shows the tag and `npm view @yuanhhou/ds version` shows `X.Y.Z`. If either is missing, tell the user to open the failed run under Actions > Release and paste its error.
 - iOS: apps that use the package by Git URL pick up the tag through the root `Package.swift`. Local-package users get it on their next pull.
-- Figma: ask the user to publish the DS - Components library (it has the new Release Note entry, and any component changes), so the version in Figma matches. The Tokens library was checked in the preflight.
+- Figma: ask the user to publish the DS - Components library (it has the new Release Note entry, any component changes and the guidelines from step 5), so the version in Figma matches. The Tokens library was checked in the preflight.
 
 ## 9. Report
 Version, the notes, what was tagged and pushed, what was published, and anything not done (for example DS - Components not yet published).

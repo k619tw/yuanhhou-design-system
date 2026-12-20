@@ -1,0 +1,85 @@
+#!/usr/bin/env node
+/* Builds the Figma library guidelines of DS - Components from the repository docs.
+ *
+ * Figma's agent reads a library's guideline files whenever the library is on in a file, so stale guidelines teach it
+ * removed components and old rules (in December 2026 they still described the library before 0.5). The guidelines
+ * are the repository docs, with links rewritten so they still work outside the repository:
+ *   README.md                 written here: the file map, the rules that always hold, the component table
+ *   design-system-rules.md    from design-system-rules.md
+ *   components.md             from docs/components.md
+ *   ios.md                    from docs/ios.md
+ *   known-gaps.md             from docs/known-gaps.md
+ * A link to another guideline file keeps pointing at that file; any other relative link becomes a GitHub URL.
+ *
+ * Usage: node scripts/figma-guidelines.mjs   writes them to .figma-guidelines/ and lists each file's size and hash.
+ * Upload with the Figma MCP (read the latest guidelines for the version token, then update_library_guidelines on
+ * GLymoPHNnAmM4irCifF2Ei; patches for small changes). The change goes live when the library is published. */
+import { createHash } from 'node:crypto'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { dirname, join, normalize, relative } from 'node:path'
+
+const root = join(import.meta.dirname, '..')
+const out = join(root, '.figma-guidelines')
+const REPO = 'https://github.com/k619tw/yuanhhou-design-system/blob/main/'
+
+const SOURCES = {
+  'design-system-rules.md': 'design-system-rules.md',
+  'components.md': 'docs/components.md',
+  'ios.md': 'docs/ios.md',
+  'known-gaps.md': 'docs/known-gaps.md',
+}
+const byPath = Object.fromEntries(Object.entries(SOURCES).map(([name, path]) => [path, name]))
+
+/** Rewrites relative Markdown links in a file that lives at `from` (repository path). */
+function relink(text, from) {
+  return text.replace(/\]\(([^)\s]+)\)/g, (match, target) => {
+    if (/^[a-z]+:/i.test(target) || target.startsWith('#')) return match
+    const [path, anchor] = target.split('#')
+    const repoPath = relative(root, normalize(join(root, dirname(from), path)))
+    const hash = anchor ? `#${anchor}` : ''
+    return byPath[repoPath] ? `](${byPath[repoPath]}${hash})` : `](${REPO}${repoPath}${hash})`
+  })
+}
+
+function componentTable(components) {
+  const start = components.indexOf('| Component | Purpose |')
+  const end = components.indexOf('\n\n', start)
+  if (start < 0 || end < 0) throw new Error('docs/components.md: the component table at the top is missing')
+  return components.slice(start, end).replace(/\]\(#/g, '](components.md#')
+}
+
+const files = {}
+for (const [name, path] of Object.entries(SOURCES)) files[name] = relink(readFileSync(join(root, path), 'utf8'), path)
+
+files['README.md'] = `# yuanhhou design system: guidelines for DS - Components
+
+These files are generated from the docs in the design system repository (${REPO.replace('/blob/main/', '')}) by \`scripts/figma-guidelines.mjs\`. Do not edit them in Figma: change the repository docs and upload them again.
+
+One design system, drawn in Figma and built twice: React (\`@yuanhhou/ds\`) and SwiftUI (\`YuanhhouDSKit\`, iOS 17 or later). Colors come from the Tokens library, collection \`02 Semantics\`, in six modes: Light, Dark, EVA Light, EVA Dark, Cedar Light and Cedar Dark.
+
+## Files
+- \`design-system-rules.md\`: token layers, color pairing, icons, building in Figma and the native-first rule. Read it first.
+- \`components.md\`: one section per component: when to use, properties, layout, color tokens, do, don't, accessibility and code.
+- \`ios.md\`: the native iOS control or pattern for every component.
+- \`known-gaps.md\`: what is missing or accepted on purpose. Read it before calling something a bug.
+
+Each component in DS - Components also carries a short description (use, not for, rules, accessibility, code) and a link to its section in \`components.md\`.
+
+## Rules that always hold
+- Platform suffix: no suffix = shared by web and iOS; \`(Web)\` = web only; \`(iOS)\` = the native iOS control shown with tokens. An iOS screen uses no-suffix and \`(iOS)\` components, never \`(Web)\`; a web screen the reverse. Set the frame's \`Platform\` mode to match (iOS draws SF Pro).
+- Native first: when the platform has the control, use it styled with tokens; never redraw it. iOS has no checkbox or radio: use \`Toggle (iOS)\`, \`Picker (iOS)\` and \`Checkmark Row (iOS)\` rows inside \`List Section (iOS)\`.
+- A Utility Icon is display only. An icon that triggers an action is an Icon Button with an accessible name.
+- Bind every color to \`02 Semantics\` and follow the color pairing table in \`design-system-rules.md\`: never put a foreground on a surface it was not designed for, and never hardcode a color.
+- Every UI string exists in English and Japanese.
+
+## Components
+${componentTable(files['components.md'])}
+`
+
+mkdirSync(out, { recursive: true })
+for (const [name, text] of Object.entries(files)) {
+  writeFileSync(join(out, name), text)
+  const hash = createHash('sha256').update(text).digest('hex').slice(0, 12)
+  console.log(`${name.padEnd(24)} ${String(Buffer.byteLength(text)).padStart(7)} B  ${hash}`)
+}
+console.log(`\nWrote ${Object.keys(files).length} files to ${relative(root, out)}/`)

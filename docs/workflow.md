@@ -90,8 +90,8 @@ flowchart TD
   K -- no --> AP
   P --> AP["3. Apply to both platforms<br/>React + SwiftUI, native first,<br/>tokens only, English + Japanese strings"]
   AP --> DOC["4. Update docs<br/>components.md, ios.md, rules"]
-  DOC --> FR["Update the Figma<br/>Component documentation frame"]
-  FR --> SW["Sweep every .md and every<br/>page's doc frame for old wording"]
+  DOC --> FR["Update the Figma<br/>Component documentation frame,<br/>description and library guidelines"]
+  FR --> SW["Sweep every .md, every page's<br/>doc frame and description for old wording"]
   SW --> V["5. Validate<br/>generate.mjs --check · palette.mjs --check · rule checks<br/>build · build:lib · lint · browser<br/>xcodebuild · xcodebuild test · simulator (on a Mac)"]
   V --> OK{"All clean?"}
   OK -- no --> AP
