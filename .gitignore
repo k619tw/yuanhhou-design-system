@@ -7,3 +7,6 @@
 
 # What the published Figma Tokens library holds (tokens/export-published.js): local, compared by check-published.mjs
 tokens/.published.json
+
+# Figma library guidelines built from the docs (scripts/figma-guidelines.mjs): uploaded, never committed
+.figma-guidelines/

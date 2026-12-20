@@ -34,4 +34,5 @@ These run the built demo in a browser instead of reading code. None stores a scr
 These came up more than once but need judgement, so they are not automated.
 - **Native first, before building.** Ask the GM assistant for the native-first verdict before any new component. The script only sees a component once it exists.
 - **Figma doc frames.** After a change, sweep every component page's `Component documentation` frame for the old wording. The docs check reads Markdown only.
+- **Figma descriptions and guidelines.** Figma's agent reads each component's description and the library guidelines, not this repository. In December 2026 both still taught the library from before 0.5 (removed components, an old accordion rule, Swift names that no longer exist). After a change, update the description (`descriptionMarkdown`, not `description`, which stores quotes as HTML entities) and run `node scripts/figma-guidelines.mjs`, then upload what changed; `/sync-component` and `/release` have the steps.
 - **Status colours mean status.** Error, success, warning, info and promote are for state. Decoration (gradients, tags, illustrations) uses the accent colours.

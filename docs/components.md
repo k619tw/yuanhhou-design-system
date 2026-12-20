@@ -860,10 +860,26 @@ iOS only. The native grouping of rows in a Form or List (SwiftUI `Section` insid
 ### Layout and tokens
 | Part | Value / token |
 |---|---|
-| Section | width 402, padding 16 (`spacing/200`), gap 8 (`spacing/100`), page `background/secondary` |
-| Rows | `background/primary`, radius 24 (`radius/xl`; Apple's inset grouped corner is about 26), clips content |
+| Section | width 402, padding 16 (`spacing/200`), gap 8 (`spacing/100`), page `background/grouped-primary` (like `systemGroupedBackground`) |
+| Rows | `background/grouped-secondary` (like `secondarySystemGroupedBackground`), radius 24 (`radius/xl`; Apple's inset grouped corner is about 26), clips content |
 | Header | `Body 2/Regular`, `foreground/secondary`, inset 16 |
 | Footer | `Caption 1/Regular`, `foreground/secondary` (`foreground/error` in Error), inset 16 |
+
+### Do
+- Group rows that belong together, and give each section a short header when a screen has more than one.
+- Put helper and error text in the section footer; in Error, also set the failing row to `State=Error`.
+- Turn `Show separator` off on the last row.
+- Use the grouped pair: the page on `background/grouped-primary`, the rows on `background/grouped-secondary`.
+
+### Don't
+- Don't draw section cards by hand on iOS; use `Form` or `List` with `Section`, so SwiftUI draws the corners, separators and spacing.
+- Don't use the grouped pair for pages and cards; they stay on `background/primary` and `background/secondary`.
+- Don't put long text in a footer; keep it to a line or two and link to a page for more.
+
+### Accessibility
+- Give every field row its own accessibility label: the section header does not name the field, and SwiftUI does not make a `TextField`'s title its label.
+- The footer is plain text, so VoiceOver reads an error with the section and color is never the only signal.
+- Rows grow with Dynamic Type; never fix their height.
 
 ### Code mapping
 ```swift
@@ -1435,6 +1451,7 @@ Both pass 4.5:1 on `background/primary` and `background/secondary` in all six mo
 ### Accessibility
 - Web: a real `<dl>` with each pair in a `<div>` (valid HTML), so screen readers announce terms and their values.
 - iOS: each `LabeledContent` reads as one element ("Role, Lead designer"), and the text scales with Dynamic Type.
+- Term and details pass 4.5:1 on `background/primary` and `background/secondary` in all six modes.
 
 ### Code mapping
 Source: `web/src/components/DescriptionList`.
