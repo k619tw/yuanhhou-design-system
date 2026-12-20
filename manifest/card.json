@@ -1,0 +1,209 @@
+{
+  "$schema": "./schema.json",
+  "name": "Card",
+  "anchor": "card",
+  "platforms": "shared",
+  "summary": "A surface that groups related content, or one link; SwiftUI has no card, so iOS uses a small modifier. The three styles are the Material 3 card types.",
+  "figma": {
+    "node": "309:76",
+    "page": "Card",
+    "variants": 18,
+    "properties": [
+      {
+        "name": "Style",
+        "type": "VARIANT",
+        "options": [
+          "Filled",
+          "Outlined",
+          "Elevated"
+        ],
+        "default": "Filled",
+        "notes": "Material 3's card types. Filled is one step off the surface it sits on; Outlined adds a hairline; Elevated adds a hairline and a small shadow"
+      },
+      {
+        "name": "Padding",
+        "type": "VARIANT",
+        "options": [
+          "Default",
+          "Comfortable",
+          "None"
+        ],
+        "default": "Default",
+        "notes": "Default 16, Comfortable 24, None 0. None is for full-bleed media inside: the card clips it to its corners"
+      },
+      {
+        "name": "Surface",
+        "type": "VARIANT",
+        "options": [
+          "Primary",
+          "Secondary"
+        ],
+        "default": "Primary",
+        "notes": "The background the card sits on. Filled and Outlined take their fill from it, so the card always stands out"
+      },
+      {
+        "name": "Content",
+        "type": "SLOT",
+        "notes": "Any content"
+      }
+    ],
+    "description": {
+      "use": "a summary, a demo, a list of facts; a whole card that opens one thing (href on web, a NavigationLink or Button with .buttonStyle(.dsCard) on iOS).",
+      "notFor": "a card led by media (use Image Card), a box around one line of text, or a whole page section.",
+      "rules": "one Style per group. Filled for most cards, Outlined when cards sit close together or on a busy surface, Elevated for one card that should lift. Set Surface to Secondary when the card sits on background/secondary. Never nest cards. A card that is one link holds no other buttons or links. Corners come from the brand (radius/card).",
+      "accessibility": "a plain container (div, or article, section or li through as). A link card is one a element whose whole text is its name, so keep it short."
+    }
+  },
+  "web": {
+    "component": "Card",
+    "element": [
+      "div",
+      "a"
+    ],
+    "props": [
+      {
+        "name": "appearance",
+        "type": "enum",
+        "values": [
+          "filled",
+          "outlined",
+          "elevated"
+        ],
+        "default": "filled",
+        "figma": "Style"
+      },
+      {
+        "name": "padding",
+        "type": "enum",
+        "values": [
+          "default",
+          "comfortable",
+          "none"
+        ],
+        "default": "default",
+        "figma": "Padding"
+      },
+      {
+        "name": "surface",
+        "type": "enum",
+        "values": [
+          "primary",
+          "secondary"
+        ],
+        "default": "primary",
+        "figma": "Surface"
+      },
+      {
+        "name": "as",
+        "type": "enum",
+        "values": [
+          "div",
+          "article",
+          "section",
+          "li"
+        ],
+        "notes": "The element when the card is not a link; div by default"
+      },
+      {
+        "name": "href",
+        "type": "string",
+        "html": true,
+        "notes": "The whole card becomes one link (an a element)"
+      },
+      {
+        "name": "children",
+        "type": "node",
+        "html": true,
+        "figma": "Content"
+      }
+    ]
+  },
+  "ios": {
+    "code": "VStack { ... }.dsCard(.outlined, padding: .comfortable)"
+  },
+  "examples": [
+    {
+      "name": "Outlined",
+      "tree": {
+        "type": "Card",
+        "props": {
+          "appearance": "outlined",
+          "padding": "comfortable"
+        },
+        "children": [
+          {
+            "type": "h3",
+            "props": {
+              "className": "text-headline text-emphasized"
+            },
+            "children": [
+              "Card content"
+            ]
+          },
+          {
+            "type": "p",
+            "props": {
+              "className": "text-body-2"
+            },
+            "children": [
+              "Any content goes in a card."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "One link",
+      "tree": {
+        "type": "Card",
+        "props": {
+          "href": "/work/ds",
+          "appearance": "elevated"
+        },
+        "children": [
+          {
+            "type": "h3",
+            "props": {
+              "className": "text-headline text-emphasized"
+            },
+            "children": [
+              "Design system"
+            ]
+          },
+          {
+            "type": "p",
+            "props": {
+              "className": "text-body-2"
+            },
+            "children": [
+              "One system for web and iOS."
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "whenToUse": [
+    "To group content that belongs together and set it apart from the page: a summary, a demo, a list of facts.",
+    "As one link or button when the whole card opens something (Card with `href` on web, a `Button` with the card style on iOS).",
+    "For a card led by an image or video, use [Image Card](#image-card) instead.",
+    "Not as page decoration around a single line of text, and not for a whole page section."
+  ],
+  "do": [
+    "Use one style per group of cards.",
+    "Use Filled for most cards; Outlined when cards sit close together or on a busy surface; Elevated for one card that should lift, such as a featured item.",
+    "Set Surface to Secondary when the card sits on `background/secondary`.",
+    "Keep a card that is one link short: its whole text is the link's name."
+  ],
+  "dont": [
+    "Don't nest cards inside cards.",
+    "Don't make a card one link and also put buttons or links inside it.",
+    "Don't use a card only to draw a box around one line of text.",
+    "Don't change the corners per card: they come from the brand (`radius/card`)."
+  ],
+  "accessibility": [
+    "A card is a plain container (`<div>`, or `article`, `section` or `li` through `as`); its content carries the meaning.",
+    "A card that is one link renders an `<a>`: its whole text is the accessible name, so keep it short. Focus shows a 2px `border/focus` outline around the card. On iOS, wrap the card in a `Button` or `NavigationLink`: VoiceOver reads it as one button or link.",
+    "Pressed is a fill, not a color change of the text, so contrast holds."
+  ]
+}

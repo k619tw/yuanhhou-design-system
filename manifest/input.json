@@ -1,0 +1,253 @@
+{
+  "$schema": "./schema.json",
+  "name": "Input",
+  "anchor": "input",
+  "platforms": "web",
+  "summary": "A single-line text field with a label and helper text. On iOS use the native TextField, shown as Input (iOS).",
+  "figma": {
+    "name": "Input (Web)",
+    "node": "18:109",
+    "page": "Input",
+    "variants": 8,
+    "properties": [
+      {
+        "name": "State",
+        "type": "VARIANT",
+        "options": [
+          "Default",
+          "Focus",
+          "Error",
+          "Disabled"
+        ],
+        "default": "Default",
+        "notes": "Focus = `:focus-visible`, Error = `aria-invalid=\"true\"`, Disabled = `disabled`"
+      },
+      {
+        "name": "Size",
+        "type": "VARIANT",
+        "options": [
+          "Medium",
+          "Large"
+        ],
+        "default": "Medium",
+        "notes": "Medium: a 40 field. Large: a 48 field"
+      },
+      {
+        "name": "Label",
+        "type": "TEXT",
+        "notes": "Required for accessibility"
+      },
+      {
+        "name": "Value",
+        "type": "TEXT",
+        "notes": "Placeholder or entered value"
+      },
+      {
+        "name": "Helper",
+        "type": "TEXT",
+        "notes": "Help or error message"
+      },
+      {
+        "name": "Show label",
+        "type": "BOOLEAN",
+        "default": true
+      },
+      {
+        "name": "Show helper",
+        "type": "BOOLEAN",
+        "default": true
+      },
+      {
+        "name": "Show leading icon",
+        "type": "BOOLEAN",
+        "default": false
+      },
+      {
+        "name": "Leading icon",
+        "type": "INSTANCE_SWAP",
+        "notes": "Display-only `Utility Icon/*` (Medium, 20), default `search`"
+      },
+      {
+        "name": "Show trailing action",
+        "type": "BOOLEAN",
+        "default": false
+      },
+      {
+        "name": "Trailing action",
+        "type": "SLOT",
+        "notes": "Holds an Icon Button, default `close` (clear). Change the icon via the Icon Button's `Icon` property"
+      }
+    ],
+    "description": {
+      "use": "short free text: name, email, search, URL.",
+      "notFor": "long text (use a textarea) or a choice from a fixed list (use a select).",
+      "rules": "always a visible label; never the placeholder as the label. Helper text gives format hints before an error. An error says how to fix it and never relies on the red outline alone. Validate on blur or submit, not on every keystroke. The leading icon is display only; the trailing action is an Icon Button. Never disable a field to hide a problem.",
+      "accessibility": "the label is linked to the input; helper and error through aria-describedby; Error sets aria-invalid. On submit, move focus to the first invalid field. The clear button needs the name \"Clear\"."
+    }
+  },
+  "web": {
+    "component": "Input",
+    "element": [
+      "input"
+    ],
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "figma": "Label",
+        "notes": "Without one, give the field an aria-label"
+      },
+      {
+        "name": "helper",
+        "type": "string",
+        "figma": "Helper",
+        "notes": "The error message when invalid"
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "figma": "State",
+        "notes": "State=Error"
+      },
+      {
+        "name": "size",
+        "type": "enum",
+        "values": [
+          "medium",
+          "large"
+        ],
+        "default": "medium",
+        "figma": "Size"
+      },
+      {
+        "name": "leadingIcon",
+        "type": "icon",
+        "figma": "Leading icon"
+      },
+      {
+        "name": "trailingAction",
+        "type": "node",
+        "figma": "Trailing action",
+        "notes": "An Icon Button with an aria-label, such as clear"
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "html": true,
+        "figma": "Value"
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "html": true,
+        "figma": "State"
+      }
+    ]
+  },
+  "examples": [
+    {
+      "name": "Email",
+      "tree": {
+        "type": "Input",
+        "props": {
+          "label": "Email",
+          "helper": "Use your work email",
+          "leadingIcon": "mail",
+          "size": "medium"
+        }
+      }
+    },
+    {
+      "name": "Search with a clear button",
+      "tree": {
+        "type": "Input",
+        "props": {
+          "label": "Search",
+          "leadingIcon": "search",
+          "trailingAction": {
+            "type": "IconButton",
+            "props": {
+              "icon": "close",
+              "aria-label": "Clear",
+              "variant": "tertiary",
+              "size": "small",
+              "iconSize": "medium"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "parts": [
+    {
+      "name": "Input (iOS)",
+      "platforms": "ios",
+      "summary": "SwiftUI's native TextField (or SecureField) with DS tokens, not a custom control. On web use Input (Web).",
+      "figma": {
+        "node": "116:51",
+        "page": "Input",
+        "variants": 6,
+        "properties": [
+          {
+            "name": "State",
+            "type": "VARIANT",
+            "options": [
+              "Placeholder",
+              "Focused",
+              "Typing",
+              "Value Entered",
+              "Error",
+              "Disabled"
+            ],
+            "default": "Placeholder"
+          },
+          {
+            "name": "Value",
+            "type": "TEXT"
+          },
+          {
+            "name": "Show separator",
+            "type": "BOOLEAN",
+            "default": true
+          }
+        ],
+        "description": {
+          "use": "a row in a List Section (iOS); the section draws the background, corners, header and footer.",
+          "states": "Placeholder, Focused, Typing (clear button: SF Symbol xmark.circle.fill, foreground/secondary), Value Entered, Error (value foreground/error, separator border/error), Disabled.",
+          "rules": "helper and error text go in the section footer, not the row. Always give the field an accessibility label: SwiftUI shows the title as the placeholder but does not make it the label, so a filled field has no spoken name. Turn Show separator off on the last row.",
+          "tokens": "value Body 1/Regular foreground/primary, placeholder foreground/secondary, cursor action/primary, separator border/primary."
+        }
+      },
+      "ios": {
+        "code": "TextField(\"Email\", text: $email).accessibilityLabel(Text(\"Email\")).dsTextField()",
+        "codeNote": "in a Form section; footer Text(\"...\").dsTextFieldFooter(isError:)"
+      }
+    }
+  ],
+  "whenToUse": [
+    "For short free-text values: name, email, search, URL.",
+    "Not for long text (use a textarea) or for picking from a fixed list (use a select)."
+  ],
+  "do": [
+    "Always show a visible label. Hide it only when another visible label already names the field.",
+    "Use helper text for format hints (\"Use your work email\") before the user makes an error.",
+    "Write errors that say how to fix it: \"Enter an email like name@company.com\".",
+    "Validate on blur or submit, not on every keystroke.",
+    "Use the right `type`, `autocomplete` and `inputmode` for the data.",
+    "Keep the clear button only when it saves effort (search, long values)."
+  ],
+  "dont": [
+    "Don't use the placeholder as the label; it disappears while typing and has low contrast.",
+    "Don't communicate an error with the red outline alone; always include the message text.",
+    "Don't put a mandatory action in the leading icon; it is display only.",
+    "Don't disable fields to hide validation problems.",
+    "Don't shrink the field below 40 pt on touch devices or make the clear button the only touch target."
+  ],
+  "accessibility": [
+    "`<label for>` linked to the input; helper and error via `aria-describedby`.",
+    "Error: `aria-invalid=\"true\"` and the message in the described-by element.",
+    "An error that appears is not announced by itself. On submit, move focus to the first invalid field (`ref` reaches the `<input>`): the screen reader then reads its label, that it is invalid, and the message.",
+    "The clear Icon Button needs `aria-label=\"Clear\"` and should return focus to the input.",
+    "Focus ring is 2px `border/focus`; do not remove it."
+  ]
+}

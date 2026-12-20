@@ -1,0 +1,185 @@
+{
+  "$schema": "./schema.json",
+  "name": "Description List",
+  "anchor": "description-list",
+  "platforms": "web",
+  "summary": "Term and value pairs: project facts, order details, specifications. On iOS use Labeled Content (iOS).",
+  "figma": {
+    "name": "Description List (Web)",
+    "node": "309:1011",
+    "page": "Description List",
+    "variants": 2,
+    "properties": [
+      {
+        "name": "Layout",
+        "type": "VARIANT",
+        "options": [
+          "Grid",
+          "Rows"
+        ],
+        "default": "Grid",
+        "notes": "Grid: pairs side by side, wrapping into as many columns as fit. Rows: one pair per row with a hairline between"
+      },
+      {
+        "name": "Items",
+        "type": "SLOT",
+        "notes": "Any number of pairs. Grid: `_Description Item` instances. Rows: `Row` frames (a `_Description Item` with 12 above and below) with a `Divider` between them"
+      }
+    ],
+    "description": {
+      "properties": "Layout=Grid: pairs side by side, wrapping into as many columns as fit (each at least 200 wide). Layout=Rows: one pair per row with a hairline between. Put `_Description Item` instances in the Items slot.",
+      "use": "three to six short facts (Grid), or long values in a narrow column (Rows). Put it on a Card when it summarises something.",
+      "notFor": "data people compare across rows (use a table), settings people change (use a form), or actions and links.",
+      "rules": "short, consistent terms (Role, Company, Dates). No headings or paragraphs in the details.",
+      "tokens": "term Caption 1/Regular foreground/secondary; details Body 1/Regular foreground/primary; hairline border/primary.",
+      "accessibility": "a real dl with each pair in a div."
+    }
+  },
+  "web": {
+    "component": "DescriptionList",
+    "element": [
+      "dl"
+    ],
+    "props": [
+      {
+        "name": "items",
+        "type": "array",
+        "required": true,
+        "figma": "Items",
+        "notes": "Each { term, details, key? }"
+      },
+      {
+        "name": "layout",
+        "type": "enum",
+        "values": [
+          "grid",
+          "rows"
+        ],
+        "default": "grid",
+        "figma": "Layout"
+      }
+    ]
+  },
+  "examples": [
+    {
+      "name": "Project facts",
+      "tree": {
+        "type": "DescriptionList",
+        "props": {
+          "layout": "grid",
+          "items": [
+            {
+              "term": "Role",
+              "details": "Lead designer"
+            },
+            {
+              "term": "Dates",
+              "details": "2025 to 2026"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Rows in a narrow column",
+      "tree": {
+        "type": "DescriptionList",
+        "props": {
+          "layout": "rows",
+          "items": [
+            {
+              "term": "Platforms",
+              "details": "Web and iOS"
+            },
+            {
+              "term": "Package",
+              "details": "@yuanhhou/ds on npm"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "parts": [
+    {
+      "name": "_Description Item",
+      "platforms": "web",
+      "docs": "table",
+      "summary": "One term and value pair inside Description List (Web); use it only in the list's Items slot.",
+      "figma": {
+        "node": "309:975",
+        "page": "Description List",
+        "properties": [
+          {
+            "name": "Term",
+            "type": "TEXT",
+            "notes": "Caption 1/Regular, `foreground/secondary`"
+          },
+          {
+            "name": "Details",
+            "type": "TEXT",
+            "notes": "Body 1/Regular, `foreground/primary`, 4 below the term"
+          }
+        ],
+        "description": {
+          "tokens": "Term Caption 1/Regular foreground/secondary and Details Body 1/Regular foreground/primary, 4 apart (spacing/50)."
+        }
+      }
+    },
+    {
+      "name": "Labeled Content (iOS)",
+      "platforms": "ios",
+      "docs": "table",
+      "summary": "SwiftUI's native LabeledContent with the DS stacked style, not a custom control. On web use Description List (Web).",
+      "figma": {
+        "node": "309:1012",
+        "page": "Description List",
+        "properties": [
+          {
+            "name": "Label",
+            "type": "TEXT"
+          },
+          {
+            "name": "Value",
+            "type": "TEXT"
+          },
+          {
+            "name": "Show separator",
+            "type": "BOOLEAN",
+            "default": true,
+            "notes": "Off on the last row"
+          }
+        ],
+        "propertiesNote": "A bare row (label above value, SF Pro through the `Platform` mode iOS) for the Rows slot of [List Section (iOS)](#list-section-ios), like `Checkmark Row (iOS)`.",
+        "description": {
+          "use": "a bare row, label above value, in the Rows slot of List Section (iOS), or in a stack on a Card. Turn Show separator off on the last row.",
+          "rules": "never build a custom fact row; use LabeledContent with .dsStacked.",
+          "tokens": "label Caption 1/Regular foreground/secondary; value Body 1/Regular foreground/primary; 16 each side, 12 above and below; hairline border/primary.",
+          "accessibility": "each pair reads as one element (Role, Lead designer) and scales with Dynamic Type."
+        }
+      },
+      "ios": {
+        "code": "LabeledContent(\"Role\") { Text(\"Lead designer\") }.labeledContentStyle(.dsStacked)"
+      }
+    }
+  ],
+  "whenToUse": [
+    "To show a few facts as pairs: role, company, dates, platforms; size, price, delivery date.",
+    "Not for data people compare across rows (use a table), or for settings people change (use a form)."
+  ],
+  "do": [
+    "Keep terms short and consistent (\"Role\", \"Company\", \"Dates\").",
+    "Use Grid for three to six short facts; use Rows when values are long or in a narrow column.",
+    "Put a list on a Card when it summarises something, such as the facts at the top of a case study."
+  ],
+  "dont": [
+    "Don't use it for actions or links that need a tap target; use buttons or links.",
+    "Don't put headings or paragraphs in the details.",
+    "Don't build a custom fact row on iOS; use `LabeledContent` with `.dsStacked`."
+  ],
+  "accessibility": [
+    "Web: a real `<dl>` with each pair in a `<div>` (valid HTML), so screen readers announce terms and their values.",
+    "iOS: each `LabeledContent` reads as one element (\"Role, Lead designer\"), and the text scales with Dynamic Type.",
+    "Term and details pass 4.5:1 on `background/primary` and `background/secondary` in all six modes."
+  ]
+}

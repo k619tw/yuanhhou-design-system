@@ -2,12 +2,39 @@
 // run `node scripts/manifest.mjs`. `npm run build` type-checks this file, so a manifest that no longer matches a
 // component's props fails the build: an added prop, an enum value, optional or required, or an example.
 import type { ComponentPropsWithRef, ReactNode } from 'react'
-import { Badge, Button, ImageCard } from './components'
-import type { BadgeProps, ButtonProps, ImageCardProps } from './components'
+import { Accordion, Badge, Button, Card, Checkbox, CheckboxGroup, DescriptionList, Icon, IconButton, ImageCard, Input, Link, Modal, RadioGroup, SegmentedControl, Timeline, Toggle } from './components'
+import type { AccordionProps, BadgeProps, ButtonProps, CardProps, CheckboxProps, CheckboxGroupProps, DescriptionListProps, IconProps, IconButtonProps, ImageCardProps, InputProps, LinkProps, ModalProps, RadioProps, RadioGroupProps, SegmentedControlProps, TimelineProps, ToggleProps } from './components'
 
 type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends <T>() => T extends B ? 1 : 2 ? true : false
 type Expect<T extends true> = T
 type Optional<P, K extends keyof P> = Pick<P, K> extends Required<Pick<P, K>> ? false : true
+
+// Accordion (Web) (manifest/accordion.json)
+export type AccordionManifest = [
+  Expect<Equal<Exclude<keyof AccordionProps, never | 'title' | 'children' | 'defaultExpanded' | 'expanded' | 'onExpandedChange' | 'name' | 'disabled' | 'className' | 'ref'>, never>>,
+  Expect<Equal<NonNullable<AccordionProps['title']>, NonNullable<ReactNode>>>,
+  Expect<Equal<Optional<AccordionProps, 'title'>, false>>,
+  Expect<Equal<NonNullable<AccordionProps['children']>, NonNullable<ReactNode>>>,
+  Expect<Equal<Optional<AccordionProps, 'children'>, false>>,
+  Expect<Equal<NonNullable<AccordionProps['defaultExpanded']>, boolean>>,
+  Expect<Equal<Optional<AccordionProps, 'defaultExpanded'>, true>>,
+  Expect<Equal<NonNullable<AccordionProps['expanded']>, boolean>>,
+  Expect<Equal<Optional<AccordionProps, 'expanded'>, true>>,
+  Expect<'onExpandedChange' extends keyof AccordionProps ? true : false>,
+  Expect<Equal<Optional<AccordionProps, 'onExpandedChange'>, true>>,
+  Expect<Equal<NonNullable<AccordionProps['name']>, string>>,
+  Expect<Equal<Optional<AccordionProps, 'name'>, true>>,
+  Expect<Equal<NonNullable<AccordionProps['disabled']>, boolean>>,
+  Expect<Equal<Optional<AccordionProps, 'disabled'>, true>>,
+  Expect<Equal<NonNullable<AccordionProps['className']>, string>>,
+  Expect<Equal<Optional<AccordionProps, 'className'>, true>>,
+  Expect<'ref' extends keyof AccordionProps ? true : false>,
+  Expect<Equal<Optional<AccordionProps, 'ref'>, true>>,
+]
+export const accordionExamples = {
+  "Open": <Accordion title="Shipping and returns" defaultExpanded>Orders ship in 2 working days. Returns are free for 30 days.</Accordion>,
+  "One open at a time": <div><Accordion title="Shipping" name="faq">Orders ship in 2 working days.</Accordion><Accordion title="Returns" name="faq">Returns are free for 30 days.</Accordion></div>,
+}
 
 // Badge (manifest/badge.json)
 export type BadgeManifest = [
@@ -49,6 +76,119 @@ export const buttonExamples = {
   "Call to action that navigates": <Button variant="secondary" href="/work">View work</Button>,
 }
 
+// Card (manifest/card.json)
+export type CardManifest = [
+  Expect<Equal<Exclude<keyof CardProps, keyof ComponentPropsWithRef<'div'> | keyof ComponentPropsWithRef<'a'> | 'appearance' | 'padding' | 'surface' | 'as'>, never>>,
+  Expect<Equal<NonNullable<CardProps['appearance']>, 'filled' | 'outlined' | 'elevated'>>,
+  Expect<Equal<Optional<CardProps, 'appearance'>, true>>,
+  Expect<Equal<NonNullable<CardProps['padding']>, 'default' | 'comfortable' | 'none'>>,
+  Expect<Equal<Optional<CardProps, 'padding'>, true>>,
+  Expect<Equal<NonNullable<CardProps['surface']>, 'primary' | 'secondary'>>,
+  Expect<Equal<Optional<CardProps, 'surface'>, true>>,
+  Expect<Equal<NonNullable<CardProps['as']>, 'div' | 'article' | 'section' | 'li'>>,
+  Expect<Equal<Optional<CardProps, 'as'>, true>>,
+  Expect<'href' extends keyof ComponentPropsWithRef<'div'> | keyof ComponentPropsWithRef<'a'> ? true : false>,
+  Expect<'children' extends keyof ComponentPropsWithRef<'div'> | keyof ComponentPropsWithRef<'a'> ? true : false>,
+]
+export const cardExamples = {
+  "Outlined": <Card appearance="outlined" padding="comfortable"><h3 className="text-headline text-emphasized">Card content</h3><p className="text-body-2">Any content goes in a card.</p></Card>,
+  "One link": <Card href="/work/ds" appearance="elevated"><h3 className="text-headline text-emphasized">Design system</h3><p className="text-body-2">One system for web and iOS.</p></Card>,
+}
+
+// Checkbox (Web) (manifest/checkbox.json)
+export type CheckboxManifest = [
+  Expect<Equal<Exclude<keyof CheckboxProps, keyof ComponentPropsWithRef<'input'> | 'label' | 'indeterminate' | 'invalid'>, never>>,
+  Expect<Equal<NonNullable<CheckboxProps['label']>, string>>,
+  Expect<Equal<Optional<CheckboxProps, 'label'>, true>>,
+  Expect<Equal<NonNullable<CheckboxProps['indeterminate']>, boolean>>,
+  Expect<Equal<Optional<CheckboxProps, 'indeterminate'>, true>>,
+  Expect<Equal<NonNullable<CheckboxProps['invalid']>, boolean>>,
+  Expect<Equal<Optional<CheckboxProps, 'invalid'>, true>>,
+  Expect<'checked' extends keyof ComponentPropsWithRef<'input'> ? true : false>,
+  Expect<'disabled' extends keyof ComponentPropsWithRef<'input'> ? true : false>,
+]
+export const checkboxExamples = {
+  "Agree": <Checkbox label="I agree" />,
+  "Select all, partly selected": <Checkbox label="Select all" checked={false} indeterminate onChange={() => {}} />,
+}
+
+// Checkbox Group (Web) (manifest/checkbox.json)
+export type CheckboxGroupManifest = [
+  Expect<Equal<Exclude<keyof CheckboxGroupProps, never | 'legend' | 'options' | 'value' | 'defaultValue' | 'onValueChange' | 'name' | 'helper' | 'invalid' | 'disabled' | 'orientation' | 'className'>, never>>,
+  Expect<Equal<NonNullable<CheckboxGroupProps['legend']>, string>>,
+  Expect<Equal<Optional<CheckboxGroupProps, 'legend'>, false>>,
+  Expect<'options' extends keyof CheckboxGroupProps ? true : false>,
+  Expect<Equal<Optional<CheckboxGroupProps, 'options'>, false>>,
+  Expect<'value' extends keyof CheckboxGroupProps ? true : false>,
+  Expect<Equal<Optional<CheckboxGroupProps, 'value'>, true>>,
+  Expect<'defaultValue' extends keyof CheckboxGroupProps ? true : false>,
+  Expect<Equal<Optional<CheckboxGroupProps, 'defaultValue'>, true>>,
+  Expect<'onValueChange' extends keyof CheckboxGroupProps ? true : false>,
+  Expect<Equal<Optional<CheckboxGroupProps, 'onValueChange'>, true>>,
+  Expect<Equal<NonNullable<CheckboxGroupProps['name']>, string>>,
+  Expect<Equal<Optional<CheckboxGroupProps, 'name'>, true>>,
+  Expect<Equal<NonNullable<CheckboxGroupProps['helper']>, string>>,
+  Expect<Equal<Optional<CheckboxGroupProps, 'helper'>, true>>,
+  Expect<Equal<NonNullable<CheckboxGroupProps['invalid']>, boolean>>,
+  Expect<Equal<Optional<CheckboxGroupProps, 'invalid'>, true>>,
+  Expect<Equal<NonNullable<CheckboxGroupProps['disabled']>, boolean>>,
+  Expect<Equal<Optional<CheckboxGroupProps, 'disabled'>, true>>,
+  Expect<Equal<NonNullable<CheckboxGroupProps['orientation']>, 'vertical' | 'horizontal'>>,
+  Expect<Equal<Optional<CheckboxGroupProps, 'orientation'>, true>>,
+  Expect<Equal<NonNullable<CheckboxGroupProps['className']>, string>>,
+  Expect<Equal<Optional<CheckboxGroupProps, 'className'>, true>>,
+]
+export const checkboxGroupExamples = {
+  "Notifications": <CheckboxGroup legend="Notifications" helper="Choose any that apply" options={[{ value: 'email', label: 'Email' }, { value: 'sms', label: 'Text message' }]} defaultValue={['email']} onValueChange={() => {}} />,
+}
+
+// Description List (Web) (manifest/description-list.json)
+export type DescriptionListManifest = [
+  Expect<Equal<Exclude<keyof DescriptionListProps, keyof ComponentPropsWithRef<'dl'> | 'items' | 'layout'>, never>>,
+  Expect<'items' extends keyof DescriptionListProps ? true : false>,
+  Expect<Equal<Optional<DescriptionListProps, 'items'>, false>>,
+  Expect<Equal<NonNullable<DescriptionListProps['layout']>, 'grid' | 'rows'>>,
+  Expect<Equal<Optional<DescriptionListProps, 'layout'>, true>>,
+]
+export const descriptionListExamples = {
+  "Project facts": <DescriptionList layout="grid" items={[{ term: 'Role', details: 'Lead designer' }, { term: 'Dates', details: '2025 to 2026' }]} />,
+  "Rows in a narrow column": <DescriptionList layout="rows" items={[{ term: 'Platforms', details: 'Web and iOS' }, { term: 'Package', details: '@yuanhhou/ds on npm' }]} />,
+}
+
+// Utility Icon (manifest/utility-icon.json)
+export type IconManifest = [
+  Expect<Equal<Exclude<keyof IconProps, keyof ComponentPropsWithRef<'span'> | 'name' | 'size'>, never>>,
+  Expect<Equal<NonNullable<IconProps['name']>, string>>,
+  Expect<Equal<Optional<IconProps, 'name'>, false>>,
+  Expect<Equal<NonNullable<IconProps['size']>, 'small' | 'medium' | 'large'>>,
+  Expect<Equal<Optional<IconProps, 'size'>, true>>,
+]
+export const iconExamples = {
+  "Search": <Icon name="search" size="medium" />,
+  "Lock, beside a small note": <Icon name="lock" size="small" />,
+}
+
+// Icon Button (manifest/icon-button.json)
+export type IconButtonManifest = [
+  Expect<Equal<Exclude<keyof IconButtonProps, keyof ComponentPropsWithRef<'button'> | 'icon' | 'variant' | 'size' | 'iconSize'>, never>>,
+  Expect<Equal<NonNullable<IconButtonProps['icon']>, string>>,
+  Expect<Equal<Optional<IconButtonProps, 'icon'>, false>>,
+  Expect<Equal<NonNullable<IconButtonProps['variant']>, 'primary' | 'secondary' | 'tertiary' | 'alert'>>,
+  Expect<Equal<Optional<IconButtonProps, 'variant'>, true>>,
+  Expect<Equal<NonNullable<IconButtonProps['size']>, 'large' | 'small'>>,
+  Expect<Equal<Optional<IconButtonProps, 'size'>, true>>,
+  Expect<Equal<NonNullable<IconButtonProps['iconSize']>, 'small' | 'medium' | 'large'>>,
+  Expect<Equal<Optional<IconButtonProps, 'iconSize'>, true>>,
+  Expect<'aria-label' extends keyof ComponentPropsWithRef<'button'> ? true : false>,
+  Expect<Equal<Optional<IconButtonProps, 'aria-label'>, false>>,
+  Expect<'type' extends keyof ComponentPropsWithRef<'button'> ? true : false>,
+  Expect<'disabled' extends keyof ComponentPropsWithRef<'button'> ? true : false>,
+]
+export const iconButtonExamples = {
+  "Close": <IconButton icon="close" aria-label="Close" variant="tertiary" size="small" />,
+  "Clear, inside an Input": <IconButton icon="close" aria-label="Clear" variant="tertiary" size="small" iconSize="medium" />,
+}
+
 // Image Card (manifest/image-card.json)
 export type ImageCardManifest = [
   Expect<Equal<Exclude<keyof ImageCardProps, keyof ComponentPropsWithRef<'article'> | 'orientation' | 'appearance' | 'size' | 'media' | 'mediaRatio' | 'badge' | 'title' | 'titleAs' | 'description' | 'actions' | 'href' | 'linkLabel' | 'linkNote' | 'linkProps'>, never>>,
@@ -84,4 +224,168 @@ export type ImageCardManifest = [
 export const imageCardExamples = {
   "Link card": <ImageCard appearance="plain" size="large" media={<img src="cover.jpg" alt="" />} title="Pet insurance" description="One line on the problem and the outcome." href="/work/pet" linkLabel="Read the case study" />,
   "Card with an action": <ImageCard media={<img src="event.jpg" alt="A stage with the speaker" />} badge={<Badge size="small">New</Badge>} title="Card title" description="Short supporting description." actions={<Button size="small">Read more</Button>} />,
+}
+
+// Input (Web) (manifest/input.json)
+export type InputManifest = [
+  Expect<Equal<Exclude<keyof InputProps, keyof ComponentPropsWithRef<'input'> | 'label' | 'helper' | 'invalid' | 'size' | 'leadingIcon' | 'trailingAction'>, never>>,
+  Expect<Equal<NonNullable<InputProps['label']>, string>>,
+  Expect<Equal<Optional<InputProps, 'label'>, true>>,
+  Expect<Equal<NonNullable<InputProps['helper']>, string>>,
+  Expect<Equal<Optional<InputProps, 'helper'>, true>>,
+  Expect<Equal<NonNullable<InputProps['invalid']>, boolean>>,
+  Expect<Equal<Optional<InputProps, 'invalid'>, true>>,
+  Expect<Equal<NonNullable<InputProps['size']>, 'medium' | 'large'>>,
+  Expect<Equal<Optional<InputProps, 'size'>, true>>,
+  Expect<Equal<NonNullable<InputProps['leadingIcon']>, string>>,
+  Expect<Equal<Optional<InputProps, 'leadingIcon'>, true>>,
+  Expect<Equal<NonNullable<InputProps['trailingAction']>, NonNullable<ReactNode>>>,
+  Expect<Equal<Optional<InputProps, 'trailingAction'>, true>>,
+  Expect<'placeholder' extends keyof ComponentPropsWithRef<'input'> ? true : false>,
+  Expect<'disabled' extends keyof ComponentPropsWithRef<'input'> ? true : false>,
+]
+export const inputExamples = {
+  "Email": <Input label="Email" helper="Use your work email" leadingIcon="mail" size="medium" />,
+  "Search with a clear button": <Input label="Search" leadingIcon="search" trailingAction={<IconButton icon="close" aria-label="Clear" variant="tertiary" size="small" iconSize="medium" />} />,
+}
+
+// Link (Web) (manifest/link.json)
+export type LinkManifest = [
+  Expect<Equal<Exclude<keyof LinkProps, keyof ComponentPropsWithRef<'a'> | 'size'>, never>>,
+  Expect<Equal<NonNullable<LinkProps['size']>, 'body-1' | 'body-2' | 'caption-1'>>,
+  Expect<Equal<Optional<LinkProps, 'size'>, true>>,
+  Expect<'href' extends keyof ComponentPropsWithRef<'a'> ? true : false>,
+  Expect<'children' extends keyof ComponentPropsWithRef<'a'> ? true : false>,
+]
+export const linkExamples = {
+  "Standalone": <Link href="/work" size="body-2">Read the rebrand story</Link>,
+  "In a sentence": <p className="text-body-1">See the <Link href="/about">About page</Link> for more.</p>,
+}
+
+// Modal (Web) (manifest/modal.json)
+export type ModalManifest = [
+  Expect<Equal<Exclude<keyof ModalProps, never | 'open' | 'onClose' | 'title' | 'description' | 'children' | 'actions' | 'closeLabel' | 'dismissOnBackdrop' | 'className'>, never>>,
+  Expect<Equal<NonNullable<ModalProps['open']>, boolean>>,
+  Expect<Equal<Optional<ModalProps, 'open'>, false>>,
+  Expect<'onClose' extends keyof ModalProps ? true : false>,
+  Expect<Equal<Optional<ModalProps, 'onClose'>, false>>,
+  Expect<Equal<NonNullable<ModalProps['title']>, NonNullable<ReactNode>>>,
+  Expect<Equal<Optional<ModalProps, 'title'>, false>>,
+  Expect<Equal<NonNullable<ModalProps['description']>, NonNullable<ReactNode>>>,
+  Expect<Equal<Optional<ModalProps, 'description'>, true>>,
+  Expect<Equal<NonNullable<ModalProps['children']>, NonNullable<ReactNode>>>,
+  Expect<Equal<Optional<ModalProps, 'children'>, true>>,
+  Expect<Equal<NonNullable<ModalProps['actions']>, NonNullable<ReactNode>>>,
+  Expect<Equal<Optional<ModalProps, 'actions'>, true>>,
+  Expect<Equal<NonNullable<ModalProps['closeLabel']>, string>>,
+  Expect<Equal<Optional<ModalProps, 'closeLabel'>, true>>,
+  Expect<Equal<NonNullable<ModalProps['dismissOnBackdrop']>, boolean>>,
+  Expect<Equal<Optional<ModalProps, 'dismissOnBackdrop'>, true>>,
+  Expect<Equal<NonNullable<ModalProps['className']>, string>>,
+  Expect<Equal<Optional<ModalProps, 'className'>, true>>,
+]
+export const modalExamples = {
+  "Discard": <Modal open onClose={() => {}} title="Discard this draft?" description="Your changes will be lost. You can’t undo this." closeLabel="Close" actions={<><Button variant="secondary">Keep editing</Button><Button variant="alert">Discard</Button></>} />,
+  "Rename": <Modal open onClose={() => {}} title="Rename file" closeLabel="Close" dismissOnBackdrop={false} actions={<><Button variant="secondary">Cancel</Button><Button>Rename</Button></>}><Input label="Name" defaultValue="Roadmap" /></Modal>,
+}
+
+// Radio (Web) (manifest/radio.json)
+export type RadioManifest = [
+  Expect<Equal<Exclude<keyof RadioProps, keyof ComponentPropsWithRef<'input'> | 'label' | 'invalid'>, never>>,
+  Expect<Equal<NonNullable<RadioProps['label']>, string>>,
+  Expect<Equal<Optional<RadioProps, 'label'>, true>>,
+  Expect<Equal<NonNullable<RadioProps['invalid']>, boolean>>,
+  Expect<Equal<Optional<RadioProps, 'invalid'>, true>>,
+  Expect<'checked' extends keyof ComponentPropsWithRef<'input'> ? true : false>,
+  Expect<'name' extends keyof ComponentPropsWithRef<'input'> ? true : false>,
+]
+
+// Radio Group (Web) (manifest/radio.json)
+export type RadioGroupManifest = [
+  Expect<Equal<Exclude<keyof RadioGroupProps, never | 'legend' | 'options' | 'value' | 'defaultValue' | 'onValueChange' | 'name' | 'helper' | 'invalid' | 'required' | 'disabled' | 'orientation' | 'className'>, never>>,
+  Expect<Equal<NonNullable<RadioGroupProps['legend']>, string>>,
+  Expect<Equal<Optional<RadioGroupProps, 'legend'>, false>>,
+  Expect<'options' extends keyof RadioGroupProps ? true : false>,
+  Expect<Equal<Optional<RadioGroupProps, 'options'>, false>>,
+  Expect<Equal<NonNullable<RadioGroupProps['value']>, string>>,
+  Expect<Equal<Optional<RadioGroupProps, 'value'>, true>>,
+  Expect<Equal<NonNullable<RadioGroupProps['defaultValue']>, string>>,
+  Expect<Equal<Optional<RadioGroupProps, 'defaultValue'>, true>>,
+  Expect<'onValueChange' extends keyof RadioGroupProps ? true : false>,
+  Expect<Equal<Optional<RadioGroupProps, 'onValueChange'>, true>>,
+  Expect<Equal<NonNullable<RadioGroupProps['name']>, string>>,
+  Expect<Equal<Optional<RadioGroupProps, 'name'>, true>>,
+  Expect<Equal<NonNullable<RadioGroupProps['helper']>, string>>,
+  Expect<Equal<Optional<RadioGroupProps, 'helper'>, true>>,
+  Expect<Equal<NonNullable<RadioGroupProps['invalid']>, boolean>>,
+  Expect<Equal<Optional<RadioGroupProps, 'invalid'>, true>>,
+  Expect<Equal<NonNullable<RadioGroupProps['required']>, boolean>>,
+  Expect<Equal<Optional<RadioGroupProps, 'required'>, true>>,
+  Expect<Equal<NonNullable<RadioGroupProps['disabled']>, boolean>>,
+  Expect<Equal<Optional<RadioGroupProps, 'disabled'>, true>>,
+  Expect<Equal<NonNullable<RadioGroupProps['orientation']>, 'vertical' | 'horizontal'>>,
+  Expect<Equal<Optional<RadioGroupProps, 'orientation'>, true>>,
+  Expect<Equal<NonNullable<RadioGroupProps['className']>, string>>,
+  Expect<Equal<Optional<RadioGroupProps, 'className'>, true>>,
+]
+export const radioGroupExamples = {
+  "Delivery speed": <RadioGroup legend="Delivery speed" helper="Choose one" defaultValue="standard" onValueChange={() => {}} options={[{ value: 'standard', label: 'Standard' }, { value: 'express', label: 'Express' }, { value: 'drone', label: 'Drone', disabled: true }]} />,
+}
+
+// Segmented Control (Web) (manifest/segmented-control.json)
+export type SegmentedControlManifest = [
+  Expect<Equal<Exclude<keyof SegmentedControlProps, never | 'label' | 'options' | 'value' | 'defaultValue' | 'onValueChange' | 'size' | 'fullWidth' | 'disabled' | 'name' | 'className'>, never>>,
+  Expect<Equal<NonNullable<SegmentedControlProps['label']>, string>>,
+  Expect<Equal<Optional<SegmentedControlProps, 'label'>, false>>,
+  Expect<'options' extends keyof SegmentedControlProps ? true : false>,
+  Expect<Equal<Optional<SegmentedControlProps, 'options'>, false>>,
+  Expect<Equal<NonNullable<SegmentedControlProps['value']>, string>>,
+  Expect<Equal<Optional<SegmentedControlProps, 'value'>, true>>,
+  Expect<Equal<NonNullable<SegmentedControlProps['defaultValue']>, string>>,
+  Expect<Equal<Optional<SegmentedControlProps, 'defaultValue'>, true>>,
+  Expect<'onValueChange' extends keyof SegmentedControlProps ? true : false>,
+  Expect<Equal<Optional<SegmentedControlProps, 'onValueChange'>, true>>,
+  Expect<Equal<NonNullable<SegmentedControlProps['size']>, 'large' | 'small'>>,
+  Expect<Equal<Optional<SegmentedControlProps, 'size'>, true>>,
+  Expect<Equal<NonNullable<SegmentedControlProps['fullWidth']>, boolean>>,
+  Expect<Equal<Optional<SegmentedControlProps, 'fullWidth'>, true>>,
+  Expect<Equal<NonNullable<SegmentedControlProps['disabled']>, boolean>>,
+  Expect<Equal<Optional<SegmentedControlProps, 'disabled'>, true>>,
+  Expect<Equal<NonNullable<SegmentedControlProps['name']>, string>>,
+  Expect<Equal<Optional<SegmentedControlProps, 'name'>, true>>,
+  Expect<Equal<NonNullable<SegmentedControlProps['className']>, string>>,
+  Expect<Equal<Optional<SegmentedControlProps, 'className'>, true>>,
+]
+export const segmentedControlExamples = {
+  "Range": <SegmentedControl label="Range" defaultValue="day" onValueChange={() => {}} options={[{ value: 'day', label: 'Day' }, { value: 'week', label: 'Week' }, { value: 'month', label: 'Month' }]} />,
+  "Language, small": <SegmentedControl label="Language" size="small" defaultValue="en" options={[{ value: 'en', label: 'EN', ariaLabel: 'English' }, { value: 'ja', label: '日本語', lang: 'ja' }]} />,
+}
+
+// Timeline (manifest/timeline.json)
+export type TimelineManifest = [
+  Expect<Equal<Exclude<keyof TimelineProps, keyof ComponentPropsWithRef<'ol'> | 'items' | 'size' | 'progress'>, never>>,
+  Expect<'items' extends keyof TimelineProps ? true : false>,
+  Expect<Equal<Optional<TimelineProps, 'items'>, false>>,
+  Expect<Equal<NonNullable<TimelineProps['size']>, 'medium' | 'large'>>,
+  Expect<Equal<Optional<TimelineProps, 'size'>, true>>,
+  Expect<Equal<NonNullable<TimelineProps['progress']>, number>>,
+  Expect<Equal<Optional<TimelineProps, 'progress'>, true>>,
+]
+export const timelineExamples = {
+  "Experience": <Timeline size="large" items={[{ title: 'Senior Designer', description: 'Company A · 2024 to present' }, { title: 'Designer', description: 'Company B · 2021 to 2024' }]} />,
+  "Milestones with a fill": <Timeline progress={0.6} items={[{ label: 'Jan 2026', title: 'Kick-off and research' }, { label: 'Mar 2026', title: 'Prototype' }, { label: 'Jun 2026', title: 'Launch' }]} />,
+}
+
+// Toggle (Web) (manifest/toggle.json)
+export type ToggleManifest = [
+  Expect<Equal<Exclude<keyof ToggleProps, keyof ComponentPropsWithRef<'input'> | 'label'>, never>>,
+  Expect<Equal<NonNullable<ToggleProps['label']>, string>>,
+  Expect<Equal<Optional<ToggleProps, 'label'>, true>>,
+  Expect<'checked' extends keyof ComponentPropsWithRef<'input'> ? true : false>,
+  Expect<'defaultChecked' extends keyof ComponentPropsWithRef<'input'> ? true : false>,
+  Expect<'disabled' extends keyof ComponentPropsWithRef<'input'> ? true : false>,
+]
+export const toggleExamples = {
+  "On by default": <Toggle label="Email notifications" defaultChecked />,
+  "Disabled": <Toggle label="Auto-renew" disabled />,
 }

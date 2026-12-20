@@ -1,0 +1,339 @@
+{
+  "$schema": "./schema.json",
+  "name": "Checkbox",
+  "anchor": "checkbox",
+  "platforms": "web",
+  "summary": "Chooses any number of options, or agrees to one statement in a form. On iOS use Toggle (iOS) for one setting, or Checkmark Row (iOS) rows for several.",
+  "figma": {
+    "name": "Checkbox (Web)",
+    "node": "82:36",
+    "page": "Checkbox",
+    "variants": 9,
+    "properties": [
+      {
+        "name": "Checked",
+        "type": "VARIANT",
+        "options": [
+          "Off",
+          "On",
+          "Mixed"
+        ],
+        "default": "Off",
+        "notes": "Mixed is the DOM `indeterminate` property: a \"select all\" parent when only some children are selected"
+      },
+      {
+        "name": "State",
+        "type": "VARIANT",
+        "options": [
+          "Default",
+          "Error",
+          "Disabled"
+        ],
+        "default": "Default",
+        "notes": "Hover and Focus not yet designed"
+      },
+      {
+        "name": "Label",
+        "type": "TEXT"
+      },
+      {
+        "name": "Show label",
+        "type": "BOOLEAN",
+        "default": true
+      }
+    ],
+    "description": {
+      "use": "several options can be true at once, and the choice is submitted with a form.",
+      "notFor": "a setting that applies at once (use Toggle) or one of many (use Radio Group).",
+      "rules": "the label is part of the click target. Start unchecked, and never pre-check consent. Write short labels (\"Email\", not \"Send me email\"). Use Mixed only for a select-all parent whose children are partly selected. Error shows a message, not color alone. The mark is always background/primary on the checked box.",
+      "accessibility": "a native checkbox inside a label; Space toggles it. Mixed sets indeterminate, read as aria-checked=\"mixed\"."
+    }
+  },
+  "web": {
+    "component": "Checkbox",
+    "element": [
+      "input"
+    ],
+    "codeNote": "; Mixed: indeterminate. Use CheckboxGroup for a related set.",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "figma": "Label"
+      },
+      {
+        "name": "indeterminate",
+        "type": "boolean",
+        "default": false,
+        "figma": "Checked",
+        "notes": "Checked=Mixed; set checked alongside it"
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "figma": "State",
+        "notes": "State=Error"
+      },
+      {
+        "name": "checked",
+        "type": "boolean",
+        "html": true,
+        "figma": "Checked"
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "html": true,
+        "figma": "State"
+      }
+    ]
+  },
+  "examples": [
+    {
+      "name": "Agree",
+      "tree": {
+        "type": "Checkbox",
+        "props": {
+          "label": "I agree"
+        }
+      }
+    },
+    {
+      "name": "Select all, partly selected",
+      "tree": {
+        "type": "Checkbox",
+        "props": {
+          "label": "Select all",
+          "checked": false,
+          "indeterminate": true,
+          "onChange": {
+            "$event": "change"
+          }
+        }
+      }
+    }
+  ],
+  "parts": [
+    {
+      "name": "Checkbox Group (Web)",
+      "platforms": "web",
+      "docs": "table",
+      "summary": "A set of related options under a legend, any number selectable. On iOS use Checkmark Row (iOS) rows bound to a Set, inside a List Section (iOS).",
+      "figma": {
+        "node": "88:171",
+        "page": "Checkbox",
+        "variants": 4,
+        "properties": [
+          {
+            "name": "Orientation",
+            "type": "VARIANT",
+            "options": [
+              "Vertical",
+              "Horizontal"
+            ],
+            "default": "Vertical"
+          },
+          {
+            "name": "State",
+            "type": "VARIANT",
+            "options": [
+              "Default",
+              "Error"
+            ],
+            "default": "Default",
+            "notes": "Colors only the default options: set Error on any option you add"
+          },
+          {
+            "name": "Legend",
+            "type": "TEXT"
+          },
+          {
+            "name": "Helper",
+            "type": "TEXT",
+            "notes": "The error message in Error"
+          },
+          {
+            "name": "Show helper",
+            "type": "BOOLEAN",
+            "default": true
+          },
+          {
+            "name": "Options",
+            "type": "SLOT",
+            "notes": "`Checkbox (Web)` instances: add, remove or reorder them (not limited to three)"
+          }
+        ],
+        "description": {
+          "properties": "Orientation Vertical (default) or Horizontal; State Default or Error. The Options slot holds any number of Checkbox (Web) instances. State=Error colors only the default options: set Error on any option you add.",
+          "rules": "always show the legend. A select-all parent uses the Mixed checkbox. In Error the helper text is the message.",
+          "accessibility": "a fieldset with a legend; the helper is linked with aria-describedby; Error sets aria-invalid on each checkbox (ARIA has no invalid state for a group)."
+        }
+      },
+      "web": {
+        "component": "CheckboxGroup",
+        "element": [],
+        "props": [
+          {
+            "name": "legend",
+            "type": "string",
+            "required": true,
+            "figma": "Legend"
+          },
+          {
+            "name": "options",
+            "type": "array",
+            "required": true,
+            "figma": "Options",
+            "notes": "Each { value, label, disabled? }"
+          },
+          {
+            "name": "value",
+            "type": "array",
+            "notes": "Controlled selected values"
+          },
+          {
+            "name": "defaultValue",
+            "type": "array"
+          },
+          {
+            "name": "onValueChange",
+            "type": "function"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "helper",
+            "type": "string",
+            "figma": "Helper"
+          },
+          {
+            "name": "invalid",
+            "type": "boolean",
+            "figma": "State"
+          },
+          {
+            "name": "disabled",
+            "type": "boolean"
+          },
+          {
+            "name": "orientation",
+            "type": "enum",
+            "values": [
+              "vertical",
+              "horizontal"
+            ],
+            "default": "vertical",
+            "figma": "Orientation"
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Notifications",
+          "tree": {
+            "type": "CheckboxGroup",
+            "props": {
+              "legend": "Notifications",
+              "helper": "Choose any that apply",
+              "options": [
+                {
+                  "value": "email",
+                  "label": "Email"
+                },
+                {
+                  "value": "sms",
+                  "label": "Text message"
+                }
+              ],
+              "defaultValue": [
+                "email"
+              ],
+              "onValueChange": {
+                "$event": "valueChange"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Checkmark Row (iOS)",
+      "platforms": "ios",
+      "summary": "The native checkmark row (iOS has no checkbox or radio). Used for several of many (rows bound to a Set, the checkbox equivalent) and as the options of an inline Picker (one of many, the radio equivalent).",
+      "figma": {
+        "node": "124:58",
+        "page": "Checkbox",
+        "variants": 4,
+        "properties": [
+          {
+            "name": "Checked",
+            "type": "VARIANT",
+            "options": [
+              "Off",
+              "On"
+            ],
+            "default": "Off"
+          },
+          {
+            "name": "State",
+            "type": "VARIANT",
+            "options": [
+              "Default",
+              "Disabled"
+            ],
+            "default": "Default"
+          },
+          {
+            "name": "Label",
+            "type": "TEXT"
+          },
+          {
+            "name": "Show separator",
+            "type": "BOOLEAN",
+            "default": true
+          }
+        ],
+        "description": {
+          "use": "rows in a List Section (iOS); turn Show separator off on the last row.",
+          "tokens": "label Body 1/Regular foreground/primary; the checkmark is the SF Symbol checkmark in Body 1/Emphasized, action/primary; separator border/primary. Disabled: label and checkmark foreground/disabled.",
+          "accessibility": "a selected row carries the isSelected trait."
+        }
+      },
+      "ios": {
+        "code": "Button { toggle(option) } label: { HStack { Text(label); Spacer(); if selected { Image(systemName: \"checkmark\") } } }.accessibilityAddTraits(selected ? .isSelected : [])"
+      }
+    }
+  ],
+  "whenToUse": [
+    "Several options can be true at once: notification channels, filters, \"I agree to the terms\".",
+    "A choice is submitted with a form (Save, Submit) rather than applied immediately.",
+    "Not for a setting that applies at once (use [Toggle](#toggle)) or for exactly one of many (use [Radio](#radio))."
+  ],
+  "do": [
+    "Make the label part of the click target.",
+    "Start unchecked, unless the safe default is on. Never pre-check consent.",
+    "Write labels as short statements of the option: \"Email\", not \"Send me email\".",
+    "Use a Checkbox Group with a legend when options belong together.",
+    "Use Mixed only for a parent whose children are partly selected, and make clicking it select or clear all children."
+  ],
+  "dont": [
+    "Don't use a Checkbox for an action that takes effect immediately (use Toggle).",
+    "Don't use a Checkbox for mutually exclusive options (use Radio).",
+    "Don't use Mixed as a third answer for a single option.",
+    "Don't rely on color alone for Error; show the message in the helper text.",
+    "Don't put a foreground on the checked box other than `background/primary`: `action/primary` is a light step in Cedar Dark (white on it is 2.1:1) and in Default Dark and EVA Dark (3.0:1), so white would fail."
+  ],
+  "accessibility": [
+    "Native `<input type=\"checkbox\">` inside a `<label>`; Space toggles it. Mixed sets `indeterminate`, which exposes `aria-checked=\"mixed\"`.",
+    "Group: `<fieldset>` with a `<legend>`; the helper is linked with `aria-describedby`; Error sets `aria-invalid` on each checkbox (ARIA has no invalid state for a group).",
+    "Unchecked outline `border/tertiary` and Error outline `border/error` pass 3:1 against the surface in all six modes; checked fill `action/primary` also passes 3:1.",
+    "Visible focus ring: `outline: 2px solid var(--color-border-focus)` around the box (not yet in Figma).",
+    "Forced colours: the box and the mark show in the system text colour; Disabled uses `GrayText`."
+  ]
+}

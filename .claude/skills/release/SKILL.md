@@ -14,7 +14,7 @@ Figma: DS - Components `GLymoPHNnAmM4irCifF2Ei`, page `Release Note` (`158:362`)
 - On `main` (or, in a cloud session, its own branch based on the latest `origin/main`), working tree clean, up to date (`git fetch`, `git status -sb`).
 - `node tokens/generate.mjs --check` and `node tokens/palette.mjs --check`.
 - `node scripts/check-docs.mjs`, `node scripts/check-native-first.mjs`, `node scripts/check-strings.mjs` and `node scripts/manifest.mjs --check`.
-- The component manifests match Figma: run the script `node scripts/manifest.mjs --figma-script` prints with `use_figma` on DS - Components, save the result as `manifest/.figma.json`, then `node scripts/manifest.mjs --figma manifest/.figma.json`.
+- The component manifests match Figma (components, descriptions and doc frames): run the script `node scripts/manifest.mjs --figma-script --hash` prints with `use_figma` on DS - Components, save the result as `manifest/.figma.json`, then `node scripts/manifest.mjs --figma manifest/.figma.json`.
 - Web, in `web/`: `npm run build`, `npm run build:lib`, `npm run lint`.
 - iOS: `xcodebuild` the app (it builds the package too) and `xcodebuild test` the package, as in `ios/CLAUDE.md`.
 - The Tokens library is published: run `tokens/export-published.js` with `use_figma` on DS - Components, save the result as `tokens/.published.json`, then `node tokens/check-published.mjs`. If it fails, ask the user to publish the Tokens library (Assets > Libraries > Publish in the Tokens file) and accept the update in DS - Components, then run it again.
