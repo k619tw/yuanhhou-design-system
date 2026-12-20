@@ -6,8 +6,8 @@
  * `.dsListBackground()` taught as package API when it lives only in the demo app. A person (or an agent) reading the
  * docs then writes code that does not compile, or uses a token that does not exist.
  *
- * This reads every Markdown file except CHANGELOG.md (history may name removed things) and checks each code span
- * and code block:
+ * This reads every Markdown file except CHANGELOG.md (history may name removed things), and the component manifests
+ * (manifest/*.json), and checks each code span and code block:
  *   - Swift: every `DSSomething` type and `.dsSomething` modifier or style is declared in the YuanhhouDSKit package
  *     (a name ending in `.swift` must be a file under ios/);
  *   - CSS: every `--color-*`, `--radius-*`, `--spacing-*`, ... custom property is defined in web/src;
@@ -52,23 +52,37 @@ for (const file of docs) {
     ...[...text.matchAll(/```[^\n]*\n([\s\S]*?)```/g)].map((m) => [m[1], m.index]),
     ...[...text.replace(/```[\s\S]*?```/g, (block) => ' '.repeat(block.length)).matchAll(/`([^`\n]+)`/g)].map((m) => [m[1], m.index]),
   ]
-  for (const [code, index] of spans) {
-    const line = text.slice(0, index).split('\n').length
-    const where = `${relative(root, file)}:${line}`
-    for (const [, name, ext] of code.matchAll(/\b(DS[A-Z]\w*)(\.swift)?\b/g)) {
-      if (ext ? !swiftFiles.has(`${name}.swift`) : !swiftNames.has(name)) problems.push(`${where} names \`${name}${ext ?? ''}\`, which is not in YuanhhouDSKit`)
+  for (const [code, index] of spans) checkCode(code, `${relative(root, file)}:${text.slice(0, index).split('\n').length}`)
+}
+
+// Component manifests (manifest/*.json): code spans in their text, and their iOS code, which goes into Figma.
+const manifestFiles = readdirSync(join(root, 'manifest')).filter((f) => f.endsWith('.json') && f !== 'schema.json' && !f.startsWith('.'))
+for (const name of manifestFiles) {
+  const walkJson = (value, path) => {
+    if (typeof value === 'string') {
+      if (path === 'ios.code') checkCode(value, `manifest/${name} ${path}`)
+      else for (const m of value.matchAll(/`([^`\n]+)`/g)) checkCode(m[1], `manifest/${name} ${path}`)
+    } else if (value && typeof value === 'object') {
+      for (const [k, v] of Object.entries(value)) walkJson(v, path ? `${path}.${k}` : k)
     }
-    for (const [, name] of code.matchAll(/(?<![\w$])\.(ds[A-Z]\w*)/g)) {
-      if (!swiftNames.has(name)) problems.push(`${where} names \`.${name}\`, which is not in YuanhhouDSKit`)
-    }
-    for (const [, name] of code.matchAll(/(?<![\w-])(--(?:color|radius|spacing|space|size|typography|shadow|border|opacity|font|density)-[a-z0-9-]*[a-z0-9])(?![\w-]*[<*])/g)) {
-      if (!cssVars.has(name)) problems.push(`${where} names \`${name}\`, which no stylesheet in web/src defines`)
-    }
-    for (const [, path] of code.matchAll(/(?<![\w/<-])((?:color\/)?(?:background|foreground|action|border)\/[a-z0-9/-]*[a-z0-9])(?![\w/-]*[<*{])/g)) {
-      if (/^(?:color\/)?border\/width\//.test(path)) continue // Dimension tokens, not colours
-      const full = path.startsWith('color/') ? path : `color/${path}`
-      if (!colorPaths.has(full)) problems.push(`${where} names the colour \`${path}\`, which is not in tokens/colors.json`)
-    }
+  }
+  walkJson(JSON.parse(read(join(root, 'manifest', name))), '')
+}
+
+function checkCode(code, where) {
+  for (const [, name, ext] of code.matchAll(/\b(DS[A-Z]\w*)(\.swift)?\b/g)) {
+    if (ext ? !swiftFiles.has(`${name}.swift`) : !swiftNames.has(name)) problems.push(`${where} names \`${name}${ext ?? ''}\`, which is not in YuanhhouDSKit`)
+  }
+  for (const [, name] of code.matchAll(/(?<![\w$])\.(ds[A-Z]\w*)/g)) {
+    if (!swiftNames.has(name)) problems.push(`${where} names \`.${name}\`, which is not in YuanhhouDSKit`)
+  }
+  for (const [, name] of code.matchAll(/(?<![\w-])(--(?:color|radius|spacing|space|size|typography|shadow|border|opacity|font|density)-[a-z0-9-]*[a-z0-9])(?![\w-]*[<*])/g)) {
+    if (!cssVars.has(name)) problems.push(`${where} names \`${name}\`, which no stylesheet in web/src defines`)
+  }
+  for (const [, path] of code.matchAll(/(?<![\w/<-])((?:color\/)?(?:background|foreground|action|border)\/[a-z0-9/-]*[a-z0-9])(?![\w/-]*[<*{])/g)) {
+    if (/^(?:color\/)?border\/width\//.test(path)) continue // Dimension tokens, not colours
+    const full = path.startsWith('color/') ? path : `color/${path}`
+    if (!colorPaths.has(full)) problems.push(`${where} names the colour \`${path}\`, which is not in tokens/colors.json`)
   }
 }
 
@@ -78,4 +92,4 @@ if (problems.length) {
   console.error('\nFix the doc (or add the missing API) in the same change.')
   process.exit(1)
 }
-console.log(`check-docs: every Swift name, CSS variable and colour token in ${docs.length} Markdown files exists in the code.`)
+console.log(`check-docs: every Swift name, CSS variable and colour token in ${docs.length} Markdown files and ${manifestFiles.length} manifests exists in the code.`)

@@ -16,7 +16,7 @@ export interface ImageCardProps extends Omit<ComponentPropsWithRef<'article'>, '
   media?: ReactNode
   /** CSS aspect ratio of the media in a vertical (or stacked horizontal) card. Default 16 / 9 (180 high at 320 wide). */
   mediaRatio?: string
-  /** `Badge` row: one or more <Badge size="small" badgeStyle="subtle" />. It wraps. */
+  /** `Badge` row: one or more <Badge size="small" appearance="subtle" />. It wraps. */
   badge?: ReactNode
   title: ReactNode
   /** Heading level of the title, to fit the page outline. */

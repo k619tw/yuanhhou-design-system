@@ -1,6 +1,6 @@
 # Components
 
-Component documentation for the DS - Components Figma file (`GLymoPHNnAmM4irCifF2Ei`) and its React implementation in `web/src/components`. One section per component; the Figma pages carry the same content in a `Component documentation` frame. iOS usage is in [ios.md](ios.md). Foundations and global rules live in [design-system-rules.md](../design-system-rules.md); size tokens in [src/styles/tokens.css](../web/src/styles/tokens.css).
+Component documentation for the DS - Components Figma file (`GLymoPHNnAmM4irCifF2Ei`) and its React implementation in `web/src/components`. One section per component; the Figma pages carry the same content in a `Component documentation` frame. iOS usage is in [ios.md](ios.md). Button, Badge and Image Card are written from their manifests in [manifest/](../manifest/README.md): change the manifest and run `node scripts/manifest.mjs`, not their When to use, Properties, Do, Don't and Accessibility here. Foundations and global rules live in [design-system-rules.md](../design-system-rules.md); size tokens in [src/styles/tokens.css](../web/src/styles/tokens.css).
 
 | Component | Purpose | Interactive | Figma page |
 |---|---|---|---|
@@ -62,12 +62,14 @@ Triggers an action or submits a form. Figma: page `Button`, component set `Butto
 ### Properties
 | Property | Values | Notes |
 |---|---|---|
-| Type | Primary, Secondary, Tertiary, Alert | Emphasis and intent |
+| Type | Primary (default), Secondary, Tertiary, Alert | Emphasis and intent |
 | State | Default, Pressed, Disabled | Pressed = `:active`, Disabled = `disabled`. Hover and Focus are not yet designed in Figma |
-| Size | Large, Small | |
+| Size | Large (default), Small | |
 | Label | text | Text property |
-| Show leading icon / Show trailing icon | boolean, default off | |
-| Leading icon / Trailing icon | instance swap | Pick any `Utility Icon/*` from the right panel; size follows the Button's size |
+| Show leading icon | boolean, default off | |
+| Show trailing icon | boolean, default off | |
+| Leading icon | instance swap | Pick any `Utility Icon/*` from the right panel; size follows the Button's size |
+| Trailing icon | instance swap | Pick any `Utility Icon/*` from the right panel; size follows the Button's size |
 
 ### Types
 | Type | Use | Look |
@@ -296,11 +298,11 @@ A small, non-interactive status label. Figma: page `Badge`, component set `Badge
 ### Properties
 | Property | Values | Notes |
 |---|---|---|
-| Type | Brand, Info, Success, Warning, Error, Promote | Meaning |
-| Style | Solid, Subtle | Solid = high emphasis, Subtle = low emphasis. Default: Subtle |
-| Size | Medium, Small | |
+| Type | Brand (default), Info, Success, Warning, Error, Promote | Meaning |
+| Style | Solid, Subtle (default) | Solid = high emphasis, Subtle = low emphasis |
+| Size | Medium (default), Small | |
 | Label | text | |
-| Show icon | boolean, default off | |
+| Show icon | boolean, default on | In code a Badge has no icon unless `icon` is set |
 | Icon | instance swap | Display-only `Utility Icon/*` (Small, 16) |
 
 ### Types
@@ -327,8 +329,8 @@ Brand and Info currently share the same colors in the Tokens library, so they lo
 ### Color tokens
 | Style | Fill | Text and icon |
 |---|---|---|
-| Solid | `background/<type>/primary` | `foreground/<type>/on/primary` |
-| Subtle | `background/<type>/secondary` | `foreground/<type>/on/secondary` |
+| Solid | `background/<type>/primary` | `foreground/<type>/on-primary` |
+| Subtle | `background/<type>/secondary` | `foreground/<type>/on-secondary` |
 
 Replace `<type>` with brand, info, success, warning, error or promote.
 
@@ -471,10 +473,10 @@ A card led by media (an image or a video), with badges, a title, a description, 
 ### Properties
 | Property | Values | Notes |
 |---|---|---|
-| Orientation | Vertical, Horizontal | Vertical = media on top, Horizontal = media leading |
+| Orientation | Vertical (default), Horizontal | Vertical = media on top, Horizontal = media leading |
 | Style | Elevated (default), Outlined, Filled, Plain | Elevated, Outlined and Filled are the [Card](#card) styles (on `background/primary`). Plain has no container: no fill, edge or shadow; the media takes the card corners and the text sits under it on the page |
 | Size | Medium (default), Large | Large is for a feature card, such as a case study |
-| Media | slot | Any image or video. Vertical media keeps an aspect ratio: 16:9 by default, any ratio in code |
+| Image | slot | The media: any image or video. Vertical media keeps an aspect ratio: 16:9 by default, any ratio in code |
 | Title | text | |
 | Description | text | |
 | Show badge | boolean, default on | Shows the badge row |
@@ -567,7 +569,7 @@ import { Badge, Button, ImageCard } from '@yuanhhou/ds'
   linkNote={<><Icon name="lock" size="small" />Password needed</>}
 />
 ```
-`appearance` is the Figma `Style` (`elevated`, `outlined`, `filled`, `plain`) and `size` is `medium` or `large`. `media` is the Media slot; `mediaRatio` is a CSS aspect ratio (default `16 / 9`). `badge` takes one or more Badges. With `href`, `linkLabel` (required) and `linkNote` (text, with the Small `lock` Icon when the note is about access) draw the link row and make the whole card one link (`linkProps` go on the `<a>`, such as `target`); `actions` are then not shown.
+`appearance` is the Figma `Style` (`elevated`, `outlined`, `filled`, `plain`) and `size` is `medium` or `large`. `media` is the Image slot; `mediaRatio` is a CSS aspect ratio (default `16 / 9`). `badge` takes one or more Badges. With `href`, `linkLabel` (required) and `linkNote` (text, with the Small `lock` Icon when the note is about access) draw the link row and make the whole card one link (`linkProps` go on the `<a>`, such as `target`); `actions` are then not shown.
 
 iOS: `DSImageCard` takes the same parts (`style:`, `size:`, `mediaAspectRatio:`, `badges:`, `link:`, `note:`, and `noteIcon:` for the display-only icon, which VoiceOver does not read):
 ```swift

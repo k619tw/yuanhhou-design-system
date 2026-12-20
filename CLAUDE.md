@@ -12,6 +12,7 @@ One design system, in Figma and implemented twice: React in `web/` and SwiftUI i
 | Typography | Text styles `<Style>/Regular|Emphasized`; mode axes: collections `Platform` and `Typography` |
 | Rules, color pairing, Figma conventions | `design-system-rules.md` |
 | Per-component docs | `docs/components.md` (also on each Figma page in a frame named `Component documentation`) |
+| Component manifests (pilot: Button, Badge, Image Card) | `manifest/*.json`: props, Figma properties, examples and guidance for tools; they write those components' sections of `docs/components.md` (`manifest/README.md`) |
 | iOS usage | `docs/ios.md` |
 | What is missing or accepted | `docs/known-gaps.md`: read it before calling something a bug |
 | Machine checks for repeat mistakes | `docs/checks.md`: a mistake made twice becomes a check |
@@ -35,7 +36,7 @@ Use `/sync-component <Component|tokens> [figma|code]` (`.claude/skills/sync-comp
 2. Apply to both platforms and, for a code-first change, to the Figma component.
 3. Update `docs/components.md`, `design-system-rules.md` and `docs/ios.md` as needed, and the `Component documentation` frame.
 4. Sweep every markdown file and every component page's frame for the old wording. The change is not done until the sweep is clean.
-5. Validate: `node tokens/generate.mjs --check` and `node tokens/palette.mjs --check`; the rule checks `node scripts/check-docs.mjs`, `check-native-first.mjs` and `check-strings.mjs` (what each catches: `docs/checks.md`; CI runs them all on every pull request); `npm run build`, `build:lib` and `lint` in `web/`; `xcodebuild` for `ios/` and `xcodebuild test` in `ios/YuanhhouDSKit/`; check visual changes in the browser and the simulator. The pull request lists the demo pages it changes under `## Visual changes`: the Visual workflow compares every page in the six modes with `main` and fails on a changed page that is not listed. The Figma parity report compares components with their Figma variants (`docs/checks.md`).
+5. Validate: `node tokens/generate.mjs --check` and `node tokens/palette.mjs --check`; the rule checks `node scripts/check-docs.mjs`, `check-native-first.mjs`, `check-strings.mjs` and `manifest.mjs --check` (what each catches: `docs/checks.md`; CI runs them all on every pull request); `npm run build`, `build:lib` and `lint` in `web/`; `xcodebuild` for `ios/` and `xcodebuild test` in `ios/YuanhhouDSKit/`; check visual changes in the browser and the simulator. The pull request lists the demo pages it changes under `## Visual changes`: the Visual workflow compares every page in the six modes with `main` and fails on a changed page that is not listed. The Figma parity report compares components with their Figma variants (`docs/checks.md`).
 
 ## Team
 The main session is the GM of Design and can hand work to the subagents in `.claude/agents/`: content designer, web engineer, DS designer (Figma), iOS engineer, GM assistant (checks everything: native-first verdict before building, then that web, iOS, content, Figma and docs agree; read-only) and PM (summary, questions, release notes, portfolio framing). Only the main session commits, pushes or releases. Roles and the flow are in `docs/workflow.md`.
