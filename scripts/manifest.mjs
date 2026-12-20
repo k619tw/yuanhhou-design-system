@@ -478,6 +478,13 @@ for (const [name, d] of Object.entries(DATA)) {
   const paraTpl = props.children.find((c, i) => i > 0 && c.type === 'TEXT') || doc.findOne((n) => n.type === 'TEXT' && n.name === 'Paragraph') || (whenItem.type === 'TEXT' ? whenItem : lastText(whenItem));
   await fonts([...lists.map(([s]) => s), props, tableTpl, paraTpl]);
   for (const [s, l] of lists) writeList(s, l);
+  // Do and Don't sit side by side at a fixed height: let each hug its new list, then give both the taller height, so nothing is clipped.
+  const [doBox, dontBox] = [lists[1][0], lists[2][0]];
+  if (doBox.parent === dontBox.parent && doBox.parent.layoutMode === 'HORIZONTAL') {
+    for (const b of [doBox, dontBox]) b.layoutSizingVertical = 'HUG';
+    const h = Math.max(doBox.height, dontBox.height);
+    for (const b of [doBox, dontBox]) { b.resize(b.width, h); b.layoutSizingHorizontal = 'FILL'; b.layoutSizingVertical = 'FIXED'; }
+  }
   const hold = figma.createFrame();
   page.appendChild(hold);
   const tTpl = tableTpl.clone(); hold.appendChild(tTpl);
