@@ -545,7 +545,7 @@ A card led by media (an image or a video), with badges, a title, a description, 
 ### Code mapping
 Source: `web/src/components/ImageCard`.
 ```tsx
-import { Badge, Button, ImageCard } from '@yuanhhou/ds'
+import { Badge, Button, Icon, ImageCard } from '@yuanhhou/ds'
 
 <ImageCard
   media={<img src="…" alt="…" />}
@@ -1233,7 +1233,7 @@ An expandable section: a header that toggles a content region. It is text based,
 | Title | text | |
 | Content | slot | Any content |
 
-The chevron is a display-only [Utility Icon](design-system-rules.md#icons-and-the-display-only-vs-interactive-rule) (Material Symbols Rounded, Large 24), not an Icon Button: the whole header is the button, so there is no nested control. It shows `chevron_right` when closed and `expand_more` when open (the same right and down chevrons as iOS), and follows the `Expanded` variant. Its color is `foreground/secondary`, which passes the 3:1 used for UI icons against `background/primary` in every mode. Accordion (iOS) stays on `action/secondary`.
+The chevron is a display-only [Utility Icon](../design-system-rules.md#icons-and-the-display-only-vs-interactive-rule) (Material Symbols Rounded, Large 24), not an Icon Button: the whole header is the button, so there is no nested control. It shows `chevron_right` when closed and `expand_more` when open (the same right and down chevrons as iOS), and follows the `Expanded` variant. Its color is `foreground/secondary`, which passes the 3:1 used for UI icons against `background/primary` in every mode. Accordion (iOS) stays on `action/secondary`.
 
 ### Layout
 | | |

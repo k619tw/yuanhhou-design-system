@@ -19,7 +19,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 
 const root = join(import.meta.dirname, '..')
-const SKIP_DIRS = new Set(['node_modules', 'lib', 'dist', 'build', '.git', 'DerivedData', '.build', '.swiftpm'])
+const SKIP_DIRS = new Set(['node_modules', 'lib', 'dist', 'build', '.git', 'DerivedData', '.build', '.swiftpm', '.figma-guidelines'])
 
 function walk(dir, keep, out = []) {
   for (const name of readdirSync(dir)) {
