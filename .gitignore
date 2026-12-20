@@ -10,3 +10,4 @@ tokens/.published.json
 
 # Figma library guidelines built from the docs (scripts/figma-guidelines.mjs): uploaded, never committed
 .figma-guidelines/
+manifest/.figma.json

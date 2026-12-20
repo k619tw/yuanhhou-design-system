@@ -1,0 +1,177 @@
+{
+  "$schema": "./schema.json",
+  "name": "Badge",
+  "anchor": "badge",
+  "platforms": "shared",
+  "summary": "A small, non-interactive status or category label.",
+  "figma": {
+    "node": "75:191",
+    "page": "Badge",
+    "variants": 24,
+    "properties": [
+      {
+        "name": "Type",
+        "type": "VARIANT",
+        "options": [
+          "Brand",
+          "Info",
+          "Success",
+          "Warning",
+          "Error",
+          "Promote"
+        ],
+        "default": "Brand",
+        "notes": "Meaning"
+      },
+      {
+        "name": "Style",
+        "type": "VARIANT",
+        "options": [
+          "Solid",
+          "Subtle"
+        ],
+        "default": "Subtle",
+        "notes": "Solid = high emphasis, Subtle = low emphasis"
+      },
+      {
+        "name": "Size",
+        "type": "VARIANT",
+        "options": [
+          "Medium",
+          "Small"
+        ],
+        "default": "Medium"
+      },
+      {
+        "name": "Label",
+        "type": "TEXT"
+      },
+      {
+        "name": "Show icon",
+        "type": "BOOLEAN",
+        "default": true,
+        "notes": "In code a Badge has no icon unless `icon` is set"
+      },
+      {
+        "name": "Icon",
+        "type": "INSTANCE_SWAP",
+        "notes": "Display-only `Utility Icon/*` (Small, 16)"
+      }
+    ],
+    "description": {
+      "use": "status or category next to a title or row: New, Paid, Overdue, Beta.",
+      "notFor": "actions or filters (use a Button or a selectable chip).",
+      "rules": "1 or 2 words, sentence case. Subtle by default; Solid when the status must stand out. Match Type to meaning, and never use Error or Warning as decoration. At most 2 Badges on one item. Never clickable, removable or expandable. Change colors only through Type and Style.",
+      "accessibility": "plain text, so color is never the only signal; wrap a status that changes live in role=\"status\". Every Type and Style pair passes 4.5:1."
+    }
+  },
+  "web": {
+    "component": "Badge",
+    "element": [
+      "span"
+    ],
+    "props": [
+      {
+        "name": "variant",
+        "type": "enum",
+        "values": [
+          "brand",
+          "info",
+          "success",
+          "warning",
+          "error",
+          "promote"
+        ],
+        "default": "brand",
+        "figma": "Type"
+      },
+      {
+        "name": "appearance",
+        "type": "enum",
+        "values": [
+          "solid",
+          "subtle"
+        ],
+        "default": "subtle",
+        "figma": "Style"
+      },
+      {
+        "name": "size",
+        "type": "enum",
+        "values": [
+          "medium",
+          "small"
+        ],
+        "default": "medium",
+        "figma": "Size"
+      },
+      {
+        "name": "icon",
+        "type": "icon",
+        "figma": "Icon"
+      },
+      {
+        "name": "children",
+        "type": "node",
+        "figma": "Label",
+        "html": true
+      }
+    ]
+  },
+  "ios": {
+    "code": "DSBadge(\"Paid\", kind: .success, style: .subtle, icon: .check)"
+  },
+  "examples": [
+    {
+      "name": "Status",
+      "tree": {
+        "type": "Badge",
+        "props": {
+          "variant": "success",
+          "appearance": "subtle",
+          "size": "medium",
+          "icon": "check"
+        },
+        "children": [
+          "Paid"
+        ]
+      }
+    },
+    {
+      "name": "Category on a card",
+      "tree": {
+        "type": "Badge",
+        "props": {
+          "size": "small"
+        },
+        "children": [
+          "Design system"
+        ]
+      }
+    }
+  ],
+  "whenToUse": [
+    "To show status or category: \"New\", \"Paid\", \"Overdue\", \"Beta\".",
+    "Inside cards, table rows and list items next to a title.",
+    "Not for actions or filters; use a Button or a selectable chip for that."
+  ],
+  "do": [
+    "Keep labels to 1 or 2 words, sentence case.",
+    "Use Subtle by default; use Solid when the status must stand out.",
+    "Match the type to meaning: Success for good, Error for failed.",
+    "Combine color with text (and optionally an icon) so color is never the only signal.",
+    "Place the Badge next to the thing it describes (title, name, row)."
+  ],
+  "dont": [
+    "Don't make a Badge clickable, removable or expandable.",
+    "Don't use Error and Warning for decoration.",
+    "Don't show more than two Badges on one item.",
+    "Don't write long text or full sentences.",
+    "Don't change colors by hand; use Type and Style."
+  ],
+  "accessibility": [
+    "A Badge is plain text, not a control: `<span class=\"badge\">`.",
+    "When the Badge changes live (such as a status), wrap it in a `role=\"status\"` region.",
+    "Contrast: all Type and Style combinations pass 4.5:1 (audited)."
+  ]
+}

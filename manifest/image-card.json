@@ -1,0 +1,304 @@
+{
+  "$schema": "./schema.json",
+  "name": "Image Card",
+  "anchor": "image-card",
+  "platforms": "shared",
+  "summary": "A card led by media (an image or a video) with badges, a title, a description, and either actions or a link row.",
+  "figma": {
+    "node": "16:183",
+    "page": "Image Card",
+    "variants": 16,
+    "properties": [
+      {
+        "name": "Orientation",
+        "type": "VARIANT",
+        "options": [
+          "Vertical",
+          "Horizontal"
+        ],
+        "default": "Vertical",
+        "notes": "Vertical = media on top, Horizontal = media leading"
+      },
+      {
+        "name": "Style",
+        "type": "VARIANT",
+        "options": [
+          "Elevated",
+          "Outlined",
+          "Filled",
+          "Plain"
+        ],
+        "default": "Elevated",
+        "notes": "Elevated, Outlined and Filled are the [Card](#card) styles (on `background/primary`). Plain has no container: no fill, edge or shadow; the media takes the card corners and the text sits under it on the page"
+      },
+      {
+        "name": "Size",
+        "type": "VARIANT",
+        "options": [
+          "Medium",
+          "Large"
+        ],
+        "default": "Medium",
+        "notes": "Large is for a feature card, such as a case study"
+      },
+      {
+        "name": "Image",
+        "type": "SLOT",
+        "notes": "The media: any image or video. Vertical media keeps an aspect ratio: 16:9 by default, any ratio in code"
+      },
+      {
+        "name": "Title",
+        "type": "TEXT"
+      },
+      {
+        "name": "Description",
+        "type": "TEXT"
+      },
+      {
+        "name": "Show badge",
+        "type": "BOOLEAN",
+        "default": true,
+        "notes": "Shows the badge row"
+      },
+      {
+        "name": "Badges",
+        "type": "SLOT",
+        "notes": "Any number of Badge instances (one by default); the row wraps. Add, remove or edit them in the instance"
+      },
+      {
+        "name": "Show actions",
+        "type": "BOOLEAN",
+        "default": true,
+        "notes": "A Small Primary Button. Off when the card has a link row"
+      },
+      {
+        "name": "Show link",
+        "type": "BOOLEAN",
+        "default": false,
+        "notes": "The link row: the whole card is one link"
+      },
+      {
+        "name": "Link label",
+        "type": "TEXT",
+        "notes": "Says where the card goes (\"Read the case study\")"
+      },
+      {
+        "name": "Show note",
+        "type": "BOOLEAN",
+        "default": false,
+        "notes": "A short note after the link, such as \"Password needed\". It sits in the link row, so it shows only with `Show link` on"
+      },
+      {
+        "name": "Note",
+        "type": "TEXT"
+      },
+      {
+        "name": "Show note icon",
+        "type": "BOOLEAN",
+        "default": true,
+        "notes": "A Small `lock` Utility Icon before the note. Turn it off for a note that is not about access. In code, pass the icon with the note (web `linkNote`, iOS `note:`)"
+      }
+    ],
+    "description": {
+      "use": "a self-contained item with a visual (a case study, article, product or event) in a grid or list. A link card opens one page: Show link on, Show actions off.",
+      "notFor": "dense data (use a table or list), content without media (use Card), or a single big action (use a banner).",
+      "rules": "at most one Primary Button. Never actions and a link row on one card. Keep one media ratio across a group. Titles up to 2 lines, descriptions 2 to 3. Vertical in grids and narrow layouts, Horizontal in wide lists (it stacks like Vertical under 440 px wide on web and at the accessibility text sizes on iOS). Plain in open layouts. No text on media without a contrast-safe scrim. Never nest cards.",
+      "accessibility": "the title is a heading (web h3 by default; titleAs to fit the outline). Media needs alt text, or empty alt when decorative. A link card is one link named by its label and title; the note is its description."
+    }
+  },
+  "web": {
+    "component": "ImageCard",
+    "element": [
+      "article"
+    ],
+    "props": [
+      {
+        "name": "orientation",
+        "type": "enum",
+        "values": [
+          "vertical",
+          "horizontal"
+        ],
+        "default": "vertical",
+        "figma": "Orientation"
+      },
+      {
+        "name": "appearance",
+        "type": "enum",
+        "values": [
+          "elevated",
+          "outlined",
+          "filled",
+          "plain"
+        ],
+        "default": "elevated",
+        "figma": "Style"
+      },
+      {
+        "name": "size",
+        "type": "enum",
+        "values": [
+          "medium",
+          "large"
+        ],
+        "default": "medium",
+        "figma": "Size"
+      },
+      {
+        "name": "media",
+        "type": "node",
+        "figma": "Image"
+      },
+      {
+        "name": "mediaRatio",
+        "type": "string",
+        "notes": "CSS aspect ratio, `16 / 9` by default"
+      },
+      {
+        "name": "badge",
+        "type": "node",
+        "figma": "Badges",
+        "notes": "One or more small Badges"
+      },
+      {
+        "name": "title",
+        "type": "node",
+        "required": true,
+        "figma": "Title"
+      },
+      {
+        "name": "titleAs",
+        "type": "enum",
+        "values": [
+          "h2",
+          "h3",
+          "h4"
+        ],
+        "default": "h3",
+        "notes": "Heading level, to fit the page outline"
+      },
+      {
+        "name": "description",
+        "type": "node",
+        "figma": "Description"
+      },
+      {
+        "name": "actions",
+        "type": "node",
+        "figma": "Show actions",
+        "notes": "Real Button or Icon Button elements; not shown with `href`"
+      },
+      {
+        "name": "href",
+        "type": "string",
+        "figma": "Show link",
+        "notes": "Makes the whole card one link"
+      },
+      {
+        "name": "linkLabel",
+        "type": "node",
+        "figma": "Link label",
+        "notes": "Required with `href`"
+      },
+      {
+        "name": "linkNote",
+        "type": "node",
+        "figma": "Note"
+      },
+      {
+        "name": "linkProps",
+        "type": "object",
+        "notes": "Attributes for the link, such as `target`"
+      }
+    ]
+  },
+  "ios": {
+    "code": "DSImageCard(style: .plain, size: .large, title: \"Pet insurance\", link: \"Read the case study\") { media }",
+    "codeNote": "in a NavigationLink with .buttonStyle(.dsCard)"
+  },
+  "examples": [
+    {
+      "name": "Link card",
+      "tree": {
+        "type": "ImageCard",
+        "props": {
+          "appearance": "plain",
+          "size": "large",
+          "media": {
+            "type": "img",
+            "props": {
+              "src": "cover.jpg",
+              "alt": ""
+            }
+          },
+          "title": "Pet insurance",
+          "description": "One line on the problem and the outcome.",
+          "href": "/work/pet",
+          "linkLabel": "Read the case study"
+        }
+      }
+    },
+    {
+      "name": "Card with an action",
+      "tree": {
+        "type": "ImageCard",
+        "props": {
+          "media": {
+            "type": "img",
+            "props": {
+              "src": "event.jpg",
+              "alt": "A stage with the speaker"
+            }
+          },
+          "badge": {
+            "type": "Badge",
+            "props": {
+              "size": "small"
+            },
+            "children": [
+              "New"
+            ]
+          },
+          "title": "Card title",
+          "description": "Short supporting description.",
+          "actions": {
+            "type": "Button",
+            "props": {
+              "size": "small"
+            },
+            "children": [
+              "Read more"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "whenToUse": [
+    "To present a self-contained item with a visual: a case study, an article, a product, an event.",
+    "In grids or lists where each item has an image and a short summary.",
+    "As a **link card** when the whole card opens one page: give it a link row instead of actions.",
+    "Not for dense data (use a table or list), for content without media (use [Card](#card)), or for a single big action (use a banner)."
+  ],
+  "do": [
+    "Use media with the same aspect ratio across cards in a group.",
+    "Keep titles to two lines and descriptions to two or three lines.",
+    "Give the media meaningful alt text, or empty alt if it is decorative.",
+    "Use Vertical in grids and narrow layouts; use Horizontal in wide lists.",
+    "Give a link card a label that says where it goes, and a note when something is needed to open it.",
+    "Use Plain when the cards sit in an open layout where a container would add noise."
+  ],
+  "dont": [
+    "Don't put several Primary Buttons in one card.",
+    "Don't give one card both actions and a link row: a link card is one link.",
+    "Don't place text on top of the media without a contrast-safe scrim.",
+    "Don't stretch or crop media so faces or key content are cut.",
+    "Don't nest cards inside cards."
+  ],
+  "accessibility": [
+    "Web: the card is an `<article>` with the title as a heading (`h3` by default; set `titleAs` to fit the page outline).",
+    "Link card (web): the link is the label (`<a>`), stretched over the whole card, so the whole card is one tap target and one tab stop. Its accessible name is the link label and the title (\"Read the case study, Pet insurance\"); the note is its description.",
+    "Link card (iOS): wrap the card in one `Button` or `NavigationLink` with `.buttonStyle(.dsCard)`. The card reads as one element; the link row is display only.",
+    "Media: `<img alt=\"…\">`, or `alt=\"\"` when decorative. A video has its own controls and captions."
+  ]
+}
