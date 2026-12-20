@@ -1,0 +1,220 @@
+{
+  "$schema": "./schema.json",
+  "name": "Modal",
+  "anchor": "modal",
+  "platforms": "web",
+  "summary": "A dialog on the native HTML dialog element for a short decision or a small focused task. On iOS use the native .sheet, .alert or .confirmationDialog (iOS System Components, Sheets page).",
+  "figma": {
+    "name": "Modal (Web)",
+    "node": "243:4",
+    "page": "Modal",
+    "properties": [
+      {
+        "name": "Title",
+        "type": "TEXT",
+        "notes": "The decision, as a question or an action. Names the dialog"
+      },
+      {
+        "name": "Description",
+        "type": "TEXT",
+        "notes": "What happens next. Read out with the title"
+      },
+      {
+        "name": "Show description",
+        "type": "BOOLEAN",
+        "default": true
+      },
+      {
+        "name": "Show close button",
+        "type": "BOOLEAN",
+        "default": true,
+        "notes": "Hide it when one of the actions must be chosen"
+      },
+      {
+        "name": "Content",
+        "type": "SLOT",
+        "notes": "Any content. For a field (rename, password), put `Input (Web)` in it; it fills the width"
+      },
+      {
+        "name": "Show content",
+        "type": "BOOLEAN",
+        "default": false
+      },
+      {
+        "name": "Show actions",
+        "type": "BOOLEAN",
+        "default": true,
+        "notes": "One or two Buttons, primary last"
+      }
+    ],
+    "description": {
+      "use": "a decision before going on (discard, delete, confirm) or a small task in context (rename, password).",
+      "notFor": "long forms or flows (use a page), messages that need no answer (use an inline message), anything the person did not ask for, or one modal on top of another.",
+      "rules": "the title is the decision (\"Discard this draft?\"); buttons name the action, never OK. Primary last (right); Alert for a destructive action. Hide the close button only when one action must be chosen. Turn off closing on the backdrop when it would lose typed text. For a field, put Input (Web) in the Content slot.",
+      "accessibility": "showModal() traps focus, makes the page inert and closes on Escape; focus returns to the opener. The title names the dialog and the description is read with it. Put data-autofocus on a field."
+    }
+  },
+  "web": {
+    "component": "Modal",
+    "element": [],
+    "props": [
+      {
+        "name": "open",
+        "type": "boolean",
+        "required": true,
+        "notes": "Controlled: the modal shows while open is true"
+      },
+      {
+        "name": "onClose",
+        "type": "function",
+        "required": true,
+        "notes": "The close button, Escape or a click on the backdrop; set open to false here"
+      },
+      {
+        "name": "title",
+        "type": "node",
+        "required": true,
+        "figma": "Title"
+      },
+      {
+        "name": "description",
+        "type": "node",
+        "figma": "Description"
+      },
+      {
+        "name": "children",
+        "type": "node",
+        "figma": "Content"
+      },
+      {
+        "name": "actions",
+        "type": "node",
+        "figma": "Show actions",
+        "notes": "One or two Buttons, the primary last"
+      },
+      {
+        "name": "closeLabel",
+        "type": "string",
+        "figma": "Show close button",
+        "notes": "The close button's name; leave it out to hide the button"
+      },
+      {
+        "name": "dismissOnBackdrop",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "name": "className",
+        "type": "string"
+      }
+    ]
+  },
+  "examples": [
+    {
+      "name": "Discard",
+      "tree": {
+        "type": "Modal",
+        "props": {
+          "open": true,
+          "onClose": {
+            "$event": "close"
+          },
+          "title": "Discard this draft?",
+          "description": "Your changes will be lost. You can’t undo this.",
+          "closeLabel": "Close",
+          "actions": {
+            "type": "Fragment",
+            "children": [
+              {
+                "type": "Button",
+                "props": {
+                  "variant": "secondary"
+                },
+                "children": [
+                  "Keep editing"
+                ]
+              },
+              {
+                "type": "Button",
+                "props": {
+                  "variant": "alert"
+                },
+                "children": [
+                  "Discard"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "Rename",
+      "tree": {
+        "type": "Modal",
+        "props": {
+          "open": true,
+          "onClose": {
+            "$event": "close"
+          },
+          "title": "Rename file",
+          "closeLabel": "Close",
+          "dismissOnBackdrop": false,
+          "actions": {
+            "type": "Fragment",
+            "children": [
+              {
+                "type": "Button",
+                "props": {
+                  "variant": "secondary"
+                },
+                "children": [
+                  "Cancel"
+                ]
+              },
+              {
+                "type": "Button",
+                "children": [
+                  "Rename"
+                ]
+              }
+            ]
+          }
+        },
+        "children": [
+          {
+            "type": "Input",
+            "props": {
+              "label": "Name",
+              "defaultValue": "Roadmap"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "whenToUse": [
+    "A decision that must be made before going on: discard changes, delete, confirm.",
+    "A small task in context: rename, enter a password, pick one option.",
+    "Not for long forms or flows (use a page), messages that need no answer (use an inline message), or anything the person did not ask for."
+  ],
+  "do": [
+    "Write the title as the decision (\"Discard this draft?\") and label buttons with the action (\"Discard\"), not \"OK\".",
+    "Put the primary action last (right); use the Alert button for a destructive action.",
+    "Turn off closing on the backdrop (`dismissOnBackdrop={false}`) when it would lose what someone typed."
+  ],
+  "dont": [
+    "Don't open a modal nobody asked for, or open one modal on top of another.",
+    "Don't put a long form or a multi-step flow in a modal; use a page.",
+    "Don't build a custom modal on iOS; use `.sheet`, `.alert` or `.confirmationDialog`."
+  ],
+  "accessibility": [
+    "Web: the native `<dialog>` with `showModal()`. Focus moves inside, Tab stays in the modal, the page behind is inert, and Escape closes it.",
+    "Focus starts on the first focusable element (the close button). When the modal holds a field (a rename, a password), put `data-autofocus` on it so focus starts there; React's `autoFocus` does not work in a dialog.",
+    "Focus returns to the control that opened it.",
+    "The title names the dialog (`aria-labelledby`); the description is read with it (`aria-describedby`).",
+    "The close button is an Icon Button with an accessible name (\"Close\"), passed in as `closeLabel` so it is translated.",
+    "The page behind does not scroll while the modal is open. With reduced motion, it appears without animation.",
+    "A backdrop click closes it only when the press and the release are both on the backdrop, so dragging a text selection out of a field never closes it."
+  ]
+}

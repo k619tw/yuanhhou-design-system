@@ -1,0 +1,201 @@
+{
+  "$schema": "./schema.json",
+  "name": "Timeline",
+  "anchor": "timeline",
+  "platforms": "shared",
+  "summary": "An ordered list of moments on a vertical line: experience, milestones, release history. SwiftUI has no timeline, so iOS has a small custom view.",
+  "figma": {
+    "node": "310:61",
+    "page": "Timeline",
+    "variants": 2,
+    "properties": [
+      {
+        "name": "Size",
+        "type": "VARIANT",
+        "options": [
+          "Medium",
+          "Large"
+        ],
+        "default": "Medium",
+        "notes": "Medium for milestones in a page; Large for an experience section"
+      },
+      {
+        "name": "Show fill",
+        "type": "BOOLEAN",
+        "default": true,
+        "notes": "The line fills in `action/primary` from the top. Figma shows it to the third marker as an example; code sets how far. Web: `progress` from 0 to 1, or set `--timeline-progress` yourself, for example from scroll. iOS: `fill: .none`, `.full` or `.scroll`"
+      },
+      {
+        "name": "Medium Timeline",
+        "type": "SLOT",
+        "notes": "The items when Size is Medium: `_Timeline Item/Medium` instances"
+      },
+      {
+        "name": "Large Timeline",
+        "type": "SLOT",
+        "notes": "The items when Size is Large: `_Timeline Item/Large` instances"
+      }
+    ],
+    "description": {
+      "use": "steps or moments in order; with a fill to show progress, or how far someone has scrolled.",
+      "notFor": "steps someone must complete now (use a stepper or a form) or unrelated items (use a list).",
+      "rules": "order items as people read them: newest first for a work history, oldest first for milestones. Keep titles to one line. One Size per page. Markers are display only; put links in the text. The fill means progress only. Markers stay circles in every brand. Show fill draws the progress line; turn on Show filled marker on each item the line reaches.",
+      "accessibility": "an ordered list on web, one element per item on iOS; the line, markers and fill are hidden. The fill respects reduced motion."
+    }
+  },
+  "web": {
+    "component": "Timeline",
+    "element": [
+      "ol"
+    ],
+    "props": [
+      {
+        "name": "items",
+        "type": "array",
+        "required": true,
+        "figma": "Medium Timeline",
+        "notes": "Each { title, label?, description?, key? }"
+      },
+      {
+        "name": "size",
+        "type": "enum",
+        "values": [
+          "medium",
+          "large"
+        ],
+        "default": "medium",
+        "figma": "Size"
+      },
+      {
+        "name": "progress",
+        "type": "number",
+        "figma": "Show fill",
+        "notes": "0 to 1; leave it out for no fill"
+      }
+    ]
+  },
+  "ios": {
+    "code": "DSTimeline([DSTimelineItem(\"Designer\", description: \"Company A\")], size: .large, fill: .scroll)"
+  },
+  "examples": [
+    {
+      "name": "Experience",
+      "tree": {
+        "type": "Timeline",
+        "props": {
+          "size": "large",
+          "items": [
+            {
+              "title": "Senior Designer",
+              "description": "Company A · 2024 to present"
+            },
+            {
+              "title": "Designer",
+              "description": "Company B · 2021 to 2024"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Milestones with a fill",
+      "tree": {
+        "type": "Timeline",
+        "props": {
+          "progress": 0.6,
+          "items": [
+            {
+              "label": "Jan 2026",
+              "title": "Kick-off and research"
+            },
+            {
+              "label": "Mar 2026",
+              "title": "Prototype"
+            },
+            {
+              "label": "Jun 2026",
+              "title": "Launch"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "parts": [
+    {
+      "name": "_Timeline Item/Medium",
+      "platforms": "shared",
+      "docs": "table",
+      "summary": "One moment in a Timeline; use it only in the timeline's slot for its size.",
+      "figma": {
+        "node": "310:3",
+        "page": "Timeline",
+        "same": [
+          {
+            "node": "310:8",
+            "name": "_Timeline Item/Large"
+          }
+        ],
+        "properties": [
+          {
+            "name": "Label",
+            "type": "TEXT",
+            "notes": "Optional line above the title, such as a date"
+          },
+          {
+            "name": "Title",
+            "type": "TEXT"
+          },
+          {
+            "name": "Description",
+            "type": "TEXT"
+          },
+          {
+            "name": "Show label",
+            "type": "BOOLEAN",
+            "default": true
+          },
+          {
+            "name": "Show description",
+            "type": "BOOLEAN",
+            "default": true
+          },
+          {
+            "name": "Show filled marker",
+            "type": "BOOLEAN",
+            "default": false,
+            "notes": "The ring becomes a solid `action/primary` dot, the colour of the fill. In Figma, select an item inside the timeline and turn it on for each item the fill reaches. In code it follows the fill: a marker fills once the fill is past its centre (web and iOS)"
+          }
+        ],
+        "description": {
+          "rules": "keep the title to one line. Turn on Show filled marker on each item the fill reaches; in code the marker follows the fill."
+        }
+      },
+      "ios": {
+        "code": "DSTimelineItem(\"Designer\", description: \"Company A\")"
+      }
+    }
+  ],
+  "whenToUse": [
+    "To show steps or moments in order: a work history, project milestones, a release history.",
+    "With a fill to show progress through the moments, or how far someone has scrolled.",
+    "Not for steps someone must complete now (use a stepper or a form), or for unrelated items (use a list)."
+  ],
+  "do": [
+    "Order items the way people read them: newest first for a work history, oldest first for milestones.",
+    "Keep titles to one line where you can; put the detail in the description.",
+    "Use the same Size for every timeline on a page."
+  ],
+  "dont": [
+    "Don't make markers interactive: the timeline is display only. Put links in the text.",
+    "Don't use the fill for anything that isn't progress.",
+    "Don't change the marker shape per brand."
+  ],
+  "accessibility": [
+    "Web: an ordered list (`<ol>`), so screen readers announce the number of moments and each position. The line, markers and fill are decorative (`aria-hidden`).",
+    "iOS: each item reads as one element (label, title and description); the line and markers are hidden from VoiceOver.",
+    "The scroll fill is motion: with Reduce Motion, iOS shows it full. On web, the page decides how `--timeline-progress` moves and should respect `prefers-reduced-motion`.",
+    "A filled marker is solid, not only recoloured, so the state does not rely on colour. It fades in over 0.2 s; with Reduce Motion (`prefers-reduced-motion` on web) it appears at once.",
+    "Text scales with the type styles (Dynamic Type on iOS), and the marker stays centred on the first line."
+  ]
+}

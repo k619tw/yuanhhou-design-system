@@ -1,0 +1,161 @@
+{
+  "$schema": "./schema.json",
+  "name": "Link",
+  "anchor": "link",
+  "platforms": "web",
+  "summary": "An underlined text link to another page, section or site. On iOS use Link (iOS).",
+  "figma": {
+    "name": "Link (Web)",
+    "node": "209:13",
+    "page": "Link",
+    "variants": 3,
+    "properties": [
+      {
+        "name": "Size",
+        "type": "VARIANT",
+        "options": [
+          "Body 1",
+          "Body 2",
+          "Caption 1"
+        ],
+        "default": "Body 1",
+        "notes": "Match the size of the text around it"
+      },
+      {
+        "name": "Label",
+        "type": "TEXT",
+        "notes": "Says where the link goes"
+      }
+    ],
+    "description": {
+      "use": "going somewhere, inline in a sentence or on its own line (View all, Read the case study).",
+      "notFor": "actions that change data (use Button). A link that needs a button's emphasis is a Button with href.",
+      "rules": "the label says where it goes, never \"Click here\". Match Size (Body 1, Body 2, Caption 1) to the text around it. Keep the underline. Never color it by hand: text and underline are action/primary.",
+      "accessibility": "a real a element with href and a 2px border/focus outline. A standalone link gets a 44 px hit area. Say when a link opens a new tab."
+    }
+  },
+  "web": {
+    "component": "Link",
+    "element": [
+      "a"
+    ],
+    "props": [
+      {
+        "name": "size",
+        "type": "enum",
+        "values": [
+          "body-1",
+          "body-2",
+          "caption-1"
+        ],
+        "default": "body-1",
+        "figma": "Size"
+      },
+      {
+        "name": "href",
+        "type": "string",
+        "html": true
+      },
+      {
+        "name": "children",
+        "type": "node",
+        "html": true,
+        "figma": "Label"
+      }
+    ]
+  },
+  "examples": [
+    {
+      "name": "Standalone",
+      "tree": {
+        "type": "Link",
+        "props": {
+          "href": "/work",
+          "size": "body-2"
+        },
+        "children": [
+          "Read the rebrand story"
+        ]
+      }
+    },
+    {
+      "name": "In a sentence",
+      "tree": {
+        "type": "p",
+        "props": {
+          "className": "text-body-1"
+        },
+        "children": [
+          "See the ",
+          {
+            "type": "Link",
+            "props": {
+              "href": "/about"
+            },
+            "children": [
+              "About page"
+            ]
+          },
+          " for more."
+        ]
+      }
+    }
+  ],
+  "parts": [
+    {
+      "name": "Link (iOS)",
+      "platforms": "ios",
+      "summary": "SwiftUI's native Link with DS tokens, not a custom control. On web use Link (Web).",
+      "figma": {
+        "node": "209:20",
+        "page": "Link",
+        "variants": 3,
+        "properties": [
+          {
+            "name": "Size",
+            "type": "VARIANT",
+            "options": [
+              "Body 1",
+              "Body 2",
+              "Caption 1"
+            ],
+            "default": "Body 1"
+          },
+          {
+            "name": "Label",
+            "type": "TEXT"
+          }
+        ],
+        "description": {
+          "use": "going somewhere, inline in a sentence or on its own line.",
+          "notFor": "actions that change data (use a Button).",
+          "rules": "no underline, as in Apple's apps: the link is set apart by the action/primary tint and the Emphasized weight. Match Size (Body 1, Body 2, Caption 1) to the text around it. Links go on background/primary. Drawn in SF Pro (Platform mode iOS).",
+          "accessibility": "VoiceOver reads it as a link and Dynamic Type scales it. A standalone link gets a 44 pt hit area."
+        }
+      },
+      "ios": {
+        "code": "Link(\"Read the rebrand story\", destination: url).dsLink(.body2)"
+      }
+    }
+  ],
+  "whenToUse": [
+    "To go somewhere: another page, a section, an external site, a document.",
+    "Inside a sentence (inline) or on its own line under content (\"View all\", \"Read the case study\").",
+    "Not for actions that change data (save, delete, submit): use a Button."
+  ],
+  "do": [
+    "Write the destination, not \"Click here\": \"Read the rebrand story\".",
+    "Use the same size as the surrounding text.",
+    "Keep the underline on web: it is how people tell a link from emphasized text."
+  ],
+  "dont": [
+    "Don't use a link for an action; use a Button.",
+    "Don't remove the underline on web or add one on iOS.",
+    "Don't color links by hand."
+  ],
+  "accessibility": [
+    "Web: a real `<a href>`; keyboard focus shows the 2px `border/focus` outline. Links that open a new tab say so in the label or with visually hidden text.",
+    "iOS: SwiftUI's native `Link`, so VoiceOver reads it as a link and Dynamic Type scales it.",
+    "Color is not the only signal on web (underline). On iOS the link is set apart by the tint and the Emphasized weight, as in the system apps."
+  ]
+}

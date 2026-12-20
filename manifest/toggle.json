@@ -1,0 +1,178 @@
+{
+  "$schema": "./schema.json",
+  "name": "Toggle",
+  "anchor": "toggle",
+  "platforms": "web",
+  "summary": "An on/off switch for a setting that applies at once. On iOS use the system switch, shown as Toggle (iOS).",
+  "figma": {
+    "name": "Toggle (Web)",
+    "node": "18:167",
+    "page": "Toggle",
+    "variants": 4,
+    "properties": [
+      {
+        "name": "Checked",
+        "type": "VARIANT",
+        "options": [
+          "Off",
+          "On"
+        ],
+        "default": "Off",
+        "notes": "`:checked` on the switch"
+      },
+      {
+        "name": "State",
+        "type": "VARIANT",
+        "options": [
+          "Default",
+          "Disabled"
+        ],
+        "default": "Default",
+        "notes": "Hover and Focus not yet designed"
+      },
+      {
+        "name": "Label",
+        "type": "TEXT"
+      },
+      {
+        "name": "Show label",
+        "type": "BOOLEAN",
+        "default": true
+      }
+    ],
+    "description": {
+      "use": "binary settings that apply right away: Notifications, Dark mode, Auto-renew.",
+      "notFor": "choices submitted with a form (use Checkbox), more than two options (use Radio Group or a select), or running an action (use Button).",
+      "rules": "no Save step. Label the setting, not the action (\"Email notifications\", not \"Turn on email\"). On always means the feature is active. The label is part of the click target. Group more than 5 Toggles under headings.",
+      "accessibility": "a checkbox input with role=\"switch\"; Space toggles it; 2px border/focus ring. The knob position, not only color, shows On."
+    }
+  },
+  "web": {
+    "component": "Toggle",
+    "element": [
+      "input"
+    ],
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "figma": "Label",
+        "notes": "Without one, give the switch an aria-label"
+      },
+      {
+        "name": "checked",
+        "type": "boolean",
+        "html": true,
+        "figma": "Checked"
+      },
+      {
+        "name": "defaultChecked",
+        "type": "boolean",
+        "html": true
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "html": true,
+        "figma": "State"
+      }
+    ]
+  },
+  "examples": [
+    {
+      "name": "On by default",
+      "tree": {
+        "type": "Toggle",
+        "props": {
+          "label": "Email notifications",
+          "defaultChecked": true
+        }
+      }
+    },
+    {
+      "name": "Disabled",
+      "tree": {
+        "type": "Toggle",
+        "props": {
+          "label": "Auto-renew",
+          "disabled": true
+        }
+      }
+    }
+  ],
+  "parts": [
+    {
+      "name": "Toggle (iOS)",
+      "platforms": "ios",
+      "summary": "The system switch with DS tokens, not a custom control. On web use Toggle (Web).",
+      "figma": {
+        "node": "117:22",
+        "page": "Toggle",
+        "variants": 4,
+        "properties": [
+          {
+            "name": "Checked",
+            "type": "VARIANT",
+            "options": [
+              "Off",
+              "On"
+            ],
+            "default": "Off"
+          },
+          {
+            "name": "State",
+            "type": "VARIANT",
+            "options": [
+              "Default",
+              "Disabled"
+            ],
+            "default": "Default"
+          },
+          {
+            "name": "Label",
+            "type": "TEXT"
+          },
+          {
+            "name": "Show separator",
+            "type": "BOOLEAN",
+            "default": true
+          }
+        ],
+        "description": {
+          "use": "a row in a List Section (iOS) for a setting that applies at once.",
+          "rules": "never redraw it. The On track is action/primary: it replaces Apple green and follows the brand. The Off track (Labels/Tertiary at 30%) and the knob (Grays/White) come from the iOS System Components file, because iOS draws them and an app cannot recolor them. Disabled is the system 50% opacity. Switch 64 x 28 and knob 38 x 24 are Apple geometry. Turn Show separator off on the last row.",
+          "tokens": "label Body 1/Regular foreground/primary (foreground/disabled when Disabled), separator border/primary."
+        }
+      },
+      "ios": {
+        "code": "Toggle(\"Auto-renew\", isOn: $on)",
+        "codeNote": ", tinted once with .dsTheme(_:)"
+      }
+    }
+  ],
+  "whenToUse": [
+    "For binary settings that apply right away: \"Notifications\", \"Dark mode\", \"Auto-renew\".",
+    "Not for choices that are submitted with a form (use a checkbox) or for choosing among more than two options (use radio buttons or a select)."
+  ],
+  "do": [
+    "Make the result immediate; no \"Save\" step.",
+    "Use a label that describes the setting, not the action: \"Email notifications\", not \"Turn on email\".",
+    "Keep On meaning \"feature active\" so the state is obvious without reading the label.",
+    "Make the label part of the click target.",
+    "Show a brief confirmation if the change has side effects."
+  ],
+  "dont": [
+    "Don't use a Toggle inside a form that needs a Submit button to apply.",
+    "Don't use opposite meanings for On and Off in different places.",
+    "Don't rely on color alone to show On; the knob position also signals it.",
+    "Don't stack more than 5 Toggles without grouping and headings.",
+    "Don't use a Toggle to trigger an action (use a Button)."
+  ],
+  "accessibility": [
+    "A native `<input type=\"checkbox\" role=\"switch\">` inside a `<label>`, so screen readers announce a switch that is on or off.",
+    "Space toggles it.",
+    "Visible focus ring: `outline: 2px solid var(--color-border-focus)` (not yet in Figma).",
+    "Track contrast against the surface: both Off (`border/tertiary`) and On (`action/primary`) pass 3:1 in all six modes. Do not use `action/secondary` for the Off track; it is 2.1:1 in Light.",
+    "Forced colours (web): the track and knob are drawn in system colours, an outlined track with the knob on the left for Off and a filled `Highlight` track for On. The iOS Toggle is native and needs nothing."
+  ]
+}

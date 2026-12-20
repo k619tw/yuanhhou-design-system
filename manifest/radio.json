@@ -1,0 +1,316 @@
+{
+  "$schema": "./schema.json",
+  "name": "Radio",
+  "anchor": "radio",
+  "platforms": "web",
+  "summary": "Picks exactly one of 2 to 7 options, all visible at once. On iOS use Picker (iOS) inside a List Section (iOS).",
+  "figma": {
+    "name": "Radio Group (Web)",
+    "node": "88:86",
+    "page": "Radio",
+    "variants": 4,
+    "properties": [
+      {
+        "name": "Orientation",
+        "type": "VARIANT",
+        "options": [
+          "Vertical",
+          "Horizontal"
+        ],
+        "default": "Vertical",
+        "notes": "Horizontal only for 2 to 3 very short options"
+      },
+      {
+        "name": "State",
+        "type": "VARIANT",
+        "options": [
+          "Default",
+          "Error"
+        ],
+        "default": "Default",
+        "notes": "Colors only the default options: set Error on any option you add"
+      },
+      {
+        "name": "Legend",
+        "type": "TEXT"
+      },
+      {
+        "name": "Helper",
+        "type": "TEXT",
+        "notes": "The error message in Error; edit it on the instance"
+      },
+      {
+        "name": "Show helper",
+        "type": "BOOLEAN",
+        "default": true
+      },
+      {
+        "name": "Options",
+        "type": "SLOT",
+        "notes": "`Radio (Web)` instances: add, remove or reorder them (not limited to three)"
+      }
+    ],
+    "description": {
+      "use": "a choice submitted with a form: delivery speed, plan, payment method.",
+      "notFor": "more than about 7 options (use a select), on/off (use Toggle) or several answers (use Checkbox Group).",
+      "rules": "show the legend. Preselect the safest or most common option, unless the choice must be deliberate. Keep options short, mutually exclusive and in a logical order. Horizontal only for 2 to 3 very short options. To allow none, add a None option. In Error the helper text is the message. The Options slot holds Radio (Web) instances; set Error on any option you add.",
+      "accessibility": "native radios sharing one name in a fieldset with a legend; arrow keys move and select. Error and Required go on each radio, never on the fieldset."
+    }
+  },
+  "web": {
+    "component": "RadioGroup",
+    "element": [],
+    "props": [
+      {
+        "name": "legend",
+        "type": "string",
+        "required": true,
+        "figma": "Legend"
+      },
+      {
+        "name": "options",
+        "type": "array",
+        "required": true,
+        "figma": "Options",
+        "notes": "Each { value, label, disabled? }"
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "notes": "Controlled value"
+      },
+      {
+        "name": "defaultValue",
+        "type": "string"
+      },
+      {
+        "name": "onValueChange",
+        "type": "function"
+      },
+      {
+        "name": "name",
+        "type": "string"
+      },
+      {
+        "name": "helper",
+        "type": "string",
+        "figma": "Helper"
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "figma": "State"
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "notes": "One option must be picked"
+      },
+      {
+        "name": "disabled",
+        "type": "boolean"
+      },
+      {
+        "name": "orientation",
+        "type": "enum",
+        "values": [
+          "vertical",
+          "horizontal"
+        ],
+        "default": "vertical",
+        "figma": "Orientation"
+      },
+      {
+        "name": "className",
+        "type": "string"
+      }
+    ]
+  },
+  "examples": [
+    {
+      "name": "Delivery speed",
+      "tree": {
+        "type": "RadioGroup",
+        "props": {
+          "legend": "Delivery speed",
+          "helper": "Choose one",
+          "defaultValue": "standard",
+          "onValueChange": {
+            "$event": "valueChange"
+          },
+          "options": [
+            {
+              "value": "standard",
+              "label": "Standard"
+            },
+            {
+              "value": "express",
+              "label": "Express"
+            },
+            {
+              "value": "drone",
+              "label": "Drone",
+              "disabled": true
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "parts": [
+    {
+      "name": "Radio (Web)",
+      "platforms": "web",
+      "docs": "table",
+      "summary": "One option of a Radio Group, never used alone. On iOS use Picker (iOS).",
+      "figma": {
+        "node": "82:59",
+        "page": "Radio",
+        "variants": 6,
+        "properties": [
+          {
+            "name": "Checked",
+            "type": "VARIANT",
+            "options": [
+              "Off",
+              "On"
+            ],
+            "default": "Off",
+            "notes": "`:checked`"
+          },
+          {
+            "name": "State",
+            "type": "VARIANT",
+            "options": [
+              "Default",
+              "Error",
+              "Disabled"
+            ],
+            "default": "Default",
+            "notes": "Hover and Focus not yet designed"
+          },
+          {
+            "name": "Label",
+            "type": "TEXT"
+          },
+          {
+            "name": "Show label",
+            "type": "BOOLEAN",
+            "default": true
+          }
+        ],
+        "propertiesNote": "A Radio is always used inside a Radio Group.",
+        "description": {
+          "properties": "Checked Off or On; State Default, Error or Disabled. Hover and Focus are not drawn yet.",
+          "rules": "a lone option is a Checkbox. Place Radio inside a Radio Group, which owns the shared name, the legend and the helper. In code, RadioGroup renders the radios; Radio is exported for custom layouts inside a group only."
+        }
+      },
+      "web": {
+        "component": "Radio",
+        "element": [
+          "input"
+        ],
+        "props": [
+          {
+            "name": "label",
+            "type": "string",
+            "figma": "Label"
+          },
+          {
+            "name": "invalid",
+            "type": "boolean",
+            "figma": "State"
+          },
+          {
+            "name": "checked",
+            "type": "boolean",
+            "html": true,
+            "figma": "Checked"
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "html": true,
+            "notes": "Shared by every radio in the group"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Picker (iOS)",
+      "platforms": "ios",
+      "summary": "SwiftUI's native Picker with DS tokens, the iOS answer to radio buttons (one of many). Not a custom control.",
+      "figma": {
+        "node": "125:70",
+        "page": "Radio",
+        "variants": 4,
+        "properties": [
+          {
+            "name": "Style",
+            "type": "VARIANT",
+            "options": [
+              "Menu",
+              "Checkmark"
+            ],
+            "default": "Menu"
+          },
+          {
+            "name": "State",
+            "type": "VARIANT",
+            "options": [
+              "Default",
+              "Disabled"
+            ],
+            "default": "Default"
+          },
+          {
+            "name": "Label",
+            "type": "TEXT"
+          },
+          {
+            "name": "Value",
+            "type": "TEXT"
+          },
+          {
+            "name": "Show separator",
+            "type": "BOOLEAN",
+            "default": true
+          }
+        ],
+        "description": {
+          "use": "rows in a List Section (iOS).",
+          "properties": "Style=Menu: a row with the label, and the value plus the SF Symbol chevron.up.chevron.down in action/primary (.pickerStyle(.menu)). Style=Checkmark: one option of an inline picker (.pickerStyle(.inline)), built from Checkmark Row (iOS). For 2 to 5 short options that switch a view, use the segmented Picker (iOS System Components, Segmented Controls page).",
+          "tokens": "label Body 1/Regular foreground/primary; Menu value and chevron Body 1/Regular action/primary; Disabled foreground/disabled."
+        }
+      },
+      "ios": {
+        "code": "Picker(\"Delivery speed\", selection: $speed) { ForEach(...) { Text(...).tag(...) } }.pickerStyle(.menu)"
+      }
+    }
+  ],
+  "whenToUse": [
+    "One of 2 to 7 options, all of which should be visible at once: delivery speed, plan, payment method.",
+    "The choice is submitted with a form.",
+    "Not for more than about 7 options (use a select), not for on/off (use [Toggle](#toggle)) and not for several answers (use [Checkbox](#checkbox))."
+  ],
+  "do": [
+    "Preselect the safest or most common option, unless the choice must be deliberate (then leave all off and require one).",
+    "Keep options short and mutually exclusive; order them logically.",
+    "Show the legend: a group without a visible question is ambiguous.",
+    "Use Horizontal only for 2 to 3 very short options.",
+    "Let the label be part of the click target."
+  ],
+  "dont": [
+    "Don't use a lone Radio; one option is a Checkbox.",
+    "Don't use Radio for a list that scrolls or has more than about 7 options.",
+    "Don't let a user deselect a Radio; to allow \"none\", add a \"None\" option.",
+    "Don't rely on color alone for Error; put the message in the helper text."
+  ],
+  "accessibility": [
+    "Native `<input type=\"radio\">` elements sharing one `name` inside a `<fieldset>` with a `<legend>`. Tab enters the group at the selected radio; arrow keys move and select; Space selects.",
+    "Error sets `aria-invalid` on each radio, and `required` sets the native `required` on each radio, so screen readers say it and the browser checks it. ARIA has no required or invalid state for a group, so neither goes on the fieldset. The helper is linked with `aria-describedby`.",
+    "Unselected ring `border/tertiary` and Error ring `border/error` pass 3:1 against the surface in all six modes; the selected ring and dot use `action/primary`, which also passes 3:1.",
+    "Visible focus ring: `outline: 2px solid var(--color-border-focus)` around the circle (not yet in Figma).",
+    "Forced colours: the ring and the dot are drawn in system colours, `Highlight` for the selected ring and dot and `GrayText` for Disabled."
+  ]
+}

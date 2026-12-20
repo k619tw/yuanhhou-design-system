@@ -60,7 +60,7 @@ const manifestFiles = readdirSync(join(root, 'manifest')).filter((f) => f.endsWi
 for (const name of manifestFiles) {
   const walkJson = (value, path) => {
     if (typeof value === 'string') {
-      if (path === 'ios.code') checkCode(value, `manifest/${name} ${path}`)
+      if (/(^|\.)ios\.code$|family\.ios$/.test(path)) checkCode(value, `manifest/${name} ${path}`)
       else for (const m of value.matchAll(/`([^`\n]+)`/g)) checkCode(m[1], `manifest/${name} ${path}`)
     } else if (value && typeof value === 'object') {
       for (const [k, v] of Object.entries(value)) walkJson(v, path ? `${path}.${k}` : k)

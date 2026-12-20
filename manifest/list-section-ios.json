@@ -1,0 +1,76 @@
+{
+  "$schema": "./schema.json",
+  "name": "List Section (iOS)",
+  "anchor": "list-section-ios",
+  "platforms": "ios",
+  "summary": "The native grouping of rows in a Form or List (SwiftUI Section inside Form), not a custom control. On web, use the web components in a normal layout.",
+  "figma": {
+    "node": "120:49",
+    "page": "List Section (iOS)",
+    "variants": 2,
+    "properties": [
+      {
+        "name": "State",
+        "type": "VARIANT",
+        "options": [
+          "Default",
+          "Error"
+        ],
+        "default": "Default",
+        "notes": "Error colors the footer `foreground/error`; also set the failing row to `State=Error`"
+      },
+      {
+        "name": "Rows",
+        "type": "SLOT",
+        "notes": "`Input (iOS)`, `Toggle (iOS)`, `Checkmark Row (iOS)`, `Picker (iOS)`, `Accordion (iOS)` and `Labeled Content (iOS)` instances, as many as needed. Turn `Show separator` off on the last row"
+      },
+      {
+        "name": "Header",
+        "type": "TEXT"
+      },
+      {
+        "name": "Show header",
+        "type": "BOOLEAN",
+        "default": true
+      },
+      {
+        "name": "Footer",
+        "type": "TEXT",
+        "notes": "Helper text, or the error message in Error"
+      },
+      {
+        "name": "Show footer",
+        "type": "BOOLEAN",
+        "default": true
+      }
+    ],
+    "description": {
+      "properties": "the Rows slot holds Input (iOS), Toggle (iOS), Checkmark Row (iOS), Picker (iOS), Accordion (iOS) and Labeled Content (iOS), as many as needed; turn Show separator off on the last row. The section owns the header and the footer (helper or error text).",
+      "states": "Default (footer foreground/secondary) or Error (footer foreground/error; also set the failing row to State=Error).",
+      "tokens": "page background/grouped-primary; rows background/grouped-secondary with radius/xl (24; Apple's inset grouped corners are about 26); padding spacing/200; header Body 2/Regular and footer Caption 1/Regular in foreground/secondary."
+    }
+  },
+  "ios": {
+    "code": "Form { Section { rows } header: { Text(...) } footer: { Text(...).dsTextFieldFooter() }.listRowBackground(Rectangle().fill(DSColor.backgroundGroupedSecondary)) }.scrollContentBackground(.hidden).background(DSColor.backgroundGroupedPrimary)"
+  },
+  "whenToUse": [
+    "To group related iOS rows: sign-in fields, settings toggles, a short form.",
+    "Not on web (use the web components in a normal layout)."
+  ],
+  "do": [
+    "Group rows that belong together, and give each section a short header when a screen has more than one.",
+    "Put helper and error text in the section footer; in Error, also set the failing row to `State=Error`.",
+    "Turn `Show separator` off on the last row.",
+    "Use the grouped pair: the page on `background/grouped-primary`, the rows on `background/grouped-secondary`."
+  ],
+  "dont": [
+    "Don't draw section cards by hand on iOS; use `Form` or `List` with `Section`, so SwiftUI draws the corners, separators and spacing.",
+    "Don't use the grouped pair for pages and cards; they stay on `background/primary` and `background/secondary`.",
+    "Don't put long text in a footer; keep it to a line or two and link to a page for more."
+  ],
+  "accessibility": [
+    "Give every field row its own accessibility label: the section header does not name the field, and SwiftUI does not make a `TextField`'s title its label.",
+    "The footer is plain text, so VoiceOver reads an error with the section and color is never the only signal.",
+    "Rows grow with Dynamic Type; never fix their height."
+  ]
+}

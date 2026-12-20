@@ -1,6 +1,6 @@
 # Components
 
-Component documentation for the DS - Components Figma file (`GLymoPHNnAmM4irCifF2Ei`) and its React implementation in `web/src/components`. One section per component; the Figma pages carry the same content in a `Component documentation` frame. iOS usage is in [ios.md](ios.md). Button, Badge and Image Card are written from their manifests in [manifest/](../manifest/README.md): change the manifest and run `node scripts/manifest.mjs`, not their When to use, Properties, Do, Don't and Accessibility here. Foundations and global rules live in [design-system-rules.md](../design-system-rules.md); size tokens in [src/styles/tokens.css](../web/src/styles/tokens.css).
+Component documentation for the DS - Components Figma file (`GLymoPHNnAmM4irCifF2Ei`) and its React implementation in `web/src/components`. One section per component; the Figma pages carry the same content in a `Component documentation` frame. iOS usage is in [ios.md](ios.md). Each section's When to use, Properties, Do, Don't and Accessibility are written from its manifest in [manifest/](../manifest/README.md): change the manifest and run `node scripts/manifest.mjs`, not those lists and tables here. The rest of each section (anatomy, layout, color tokens, code mapping, the iOS notes) is written by hand. Foundations and global rules live in [design-system-rules.md](../design-system-rules.md); size tokens in [src/styles/tokens.css](../web/src/styles/tokens.css).
 
 | Component | Purpose | Interactive | Figma page |
 |---|---|---|---|
@@ -165,9 +165,9 @@ An interactive button that shows only an icon. Figma: page `Icon Button`, compon
 ### Properties
 | Property | Values | Notes |
 |---|---|---|
-| Type | Primary, Secondary, Tertiary, Alert | Same meaning as Button |
+| Type | Primary (default), Secondary, Tertiary, Alert | Same meaning as Button |
 | State | Default, Pressed, Disabled | Hover and Focus not yet designed |
-| Size | Large, Small | |
+| Size | Large (default), Small | Large 48, Small 32 |
 | Icon | instance swap | Pick any `Utility Icon/*` from the right panel. Large uses Large (24), Small uses Medium (20); size is kept when swapping |
 
 ### Layout
@@ -235,9 +235,9 @@ A display-only icon from Material Symbols Rounded. Figma: page `Icons`, 31 compo
 The set name is the Material Symbols ligature name, so `Utility Icon/search` maps to the text `search` in the Material Symbols Rounded font.
 
 ### Properties
-| Property | Values |
-|---|---|
-| Size | Small (16, `size/icon/sm`), Medium (20, `size/icon/md`), Large (24, `size/icon/lg`) |
+| Property | Values | Notes |
+|---|---|---|
+| Size | Small (default), Medium, Large | Small 16 (`size/icon/sm`), Medium 20 (`size/icon/md`), Large 24 (`size/icon/lg`) |
 
 The glyph color defaults to `foreground/primary`. In components it is overridden to match the surrounding text (for example `foreground/brand/on-primary` inside a Primary Button).
 
@@ -383,7 +383,7 @@ A surface that groups related content: a summary, a demo, a list, a set of facts
 | Property | Values | Notes |
 |---|---|---|
 | Style | Filled (default), Outlined, Elevated | Material 3's card types. Filled is one step off the surface it sits on; Outlined adds a hairline; Elevated adds a hairline and a small shadow |
-| Padding | Default (16), Comfortable (24), None (0) | None is for full-bleed media inside: the card clips it to its corners |
+| Padding | Default, Comfortable, None | Default 16, Comfortable 24, None 0. None is for full-bleed media inside: the card clips it to its corners |
 | Surface | Primary (default), Secondary | The background the card sits on. Filled and Outlined take their fill from it, so the card always stands out |
 | Content | slot | Any content |
 
@@ -602,7 +602,7 @@ A text link that takes the user to another page, screen or site. Figma: page `Li
 ### Properties
 | Property | Values | Notes |
 |---|---|---|
-| Size | Body 1, Body 2, Caption 1 | Match the size of the text around it |
+| Size | Body 1 (default), Body 2, Caption 1 | Match the size of the text around it |
 | Label | text | Says where the link goes |
 
 ### Layout
@@ -668,11 +668,12 @@ A single-line text field with a label and helper text. Figma: page `Input`, comp
 | Property | Values | Notes |
 |---|---|---|
 | State | Default, Focus, Error, Disabled | Focus = `:focus-visible`, Error = `aria-invalid="true"`, Disabled = `disabled` |
-| Size | Medium (field 40), Large (field 48) | |
+| Size | Medium (default), Large | Medium: a 40 field. Large: a 48 field |
 | Label | text | Required for accessibility |
 | Value | text | Placeholder or entered value |
 | Helper | text | Help or error message |
-| Show label / Show helper | boolean, default on | |
+| Show label | boolean, default on | |
+| Show helper | boolean, default on | |
 | Show leading icon | boolean, default off | |
 | Leading icon | instance swap | Display-only `Utility Icon/*` (Medium, 20), default `search` |
 | Show trailing action | boolean, default off | |
@@ -770,7 +771,7 @@ An on/off switch for a setting that takes effect immediately. Figma: page `Toggl
 ### Properties
 | Property | Values | Notes |
 |---|---|---|
-| Checked | Off, On | `aria-checked` |
+| Checked | Off (default), On | `:checked` on the switch |
 | State | Default, Disabled | Hover and Focus not yet designed |
 | Label | text | |
 | Show label | boolean, default on | |
@@ -806,8 +807,8 @@ An on/off switch for a setting that takes effect immediately. Figma: page `Toggl
 - Don't use a Toggle to trigger an action (use a Button).
 
 ### Accessibility
-- `<button role="switch" aria-checked="true|false">` or `<input type="checkbox" role="switch">`.
-- Space and Enter toggle it.
+- A native `<input type="checkbox" role="switch">` inside a `<label>`, so screen readers announce a switch that is on or off.
+- Space toggles it.
 - Visible focus ring: `outline: 2px solid var(--color-border-focus)` (not yet in Figma).
 - Track contrast against the surface: both Off (`border/tertiary`) and On (`action/primary`) pass 3:1 in all six modes. Do not use `action/secondary` for the Off track; it is 2.1:1 in Light.
 - Forced colours (web): the track and knob are drawn in system colours, an outlined track with the knob on the left for Off and a filled `Highlight` track for On. The iOS Toggle is native and needs nothing.
@@ -856,8 +857,10 @@ iOS only. The native grouping of rows in a Form or List (SwiftUI `Section` insid
 |---|---|---|
 | State | Default, Error | Error colors the footer `foreground/error`; also set the failing row to `State=Error` |
 | Rows | slot | `Input (iOS)`, `Toggle (iOS)`, `Checkmark Row (iOS)`, `Picker (iOS)`, `Accordion (iOS)` and `Labeled Content (iOS)` instances, as many as needed. Turn `Show separator` off on the last row |
-| Header / Show header | text, boolean (on) | |
-| Footer / Show footer | text, boolean (on) | Helper text, or the error message in Error |
+| Header | text | |
+| Show header | boolean, default on | |
+| Footer | text | Helper text, or the error message in Error |
+| Show footer | boolean, default on | |
 
 ### Layout and tokens
 | Part | Value / token |
@@ -916,12 +919,21 @@ Chooses any number of options, or agrees to a single statement in a form. Figma:
 ### Properties
 | Property | Values | Notes |
 |---|---|---|
-| Checked | Off, On, Mixed | Mixed is the DOM `indeterminate` property: a "select all" parent when only some children are selected |
+| Checked | Off (default), On, Mixed | Mixed is the DOM `indeterminate` property: a "select all" parent when only some children are selected |
 | State | Default, Error, Disabled | Hover and Focus not yet designed |
 | Label | text | |
 | Show label | boolean, default on | |
 
-Checkbox Group: `Orientation` Vertical, Horizontal; `State` Default, Error; text properties `Legend`, `Helper`; boolean `Show helper`. The options live in an `Options` slot: add, remove or reorder Checkbox instances in it (not limited to three). `State=Error` only colors the default options; set Error on any option you add.
+`Checkbox Group (Web)`:
+
+| Property | Values | Notes |
+|---|---|---|
+| Orientation | Vertical (default), Horizontal | |
+| State | Default, Error | Colors only the default options: set Error on any option you add |
+| Legend | text | |
+| Helper | text | The error message in Error |
+| Show helper | boolean, default on | |
+| Options | slot | `Checkbox (Web)` instances: add, remove or reorder them (not limited to three) |
 
 ### Layout
 | | |
@@ -1028,12 +1040,23 @@ Chooses exactly one option from a short list. Figma: page `Radio`, component set
 ### Properties
 | Property | Values | Notes |
 |---|---|---|
-| Checked | Off, On | `:checked` |
+| Orientation | Vertical (default), Horizontal | Horizontal only for 2 to 3 very short options |
+| State | Default, Error | Colors only the default options: set Error on any option you add |
+| Legend | text | |
+| Helper | text | The error message in Error; edit it on the instance |
+| Show helper | boolean, default on | |
+| Options | slot | `Radio (Web)` instances: add, remove or reorder them (not limited to three) |
+
+`Radio (Web)`:
+
+| Property | Values | Notes |
+|---|---|---|
+| Checked | Off (default), On | `:checked` |
 | State | Default, Error, Disabled | Hover and Focus not yet designed |
 | Label | text | |
 | Show label | boolean, default on | |
 
-Radio Group: `Orientation` Vertical, Horizontal; `State` Default, Error; text properties `Legend`, `Helper` (in Error the helper text is edited on the instance); boolean `Show helper`. The options live in an `Options` slot: add, remove or reorder Radio instances in it (not limited to three). `State=Error` only colors the default options; set Error on any option you add. A Radio is always used inside a Radio Group.
+A Radio is always used inside a Radio Group.
 
 ### Layout
 | | |
@@ -1144,11 +1167,17 @@ Picks one of 2 to 5 short options that switch a view or a setting right away. Fi
 ### Properties
 | Property | Values | Notes |
 |---|---|---|
-| Size | Large, Small | `Segmented Control (Web)` and `Segment (Web)` |
-| Segments | slot, 2 to 5 | `Segment (Web)` instances; set one to `Selected=On` |
-| Selected | On, Off | `Segment (Web)`; exactly one On |
-| State | Default, Disabled | `Segment (Web)`; Hover and Focus are not yet designed |
-| Label | text | `Segment (Web)` |
+| Size | Large (default), Small | Large 48 high, Small 40 for dense bars; set the same Size on its segments |
+| Segments | slot | 2 to 5 `Segment (Web)` instances; set one to `Selected=On` |
+
+`Segment (Web)`:
+
+| Property | Values | Notes |
+|---|---|---|
+| Selected | On (default), Off | Exactly one On |
+| State | Default, Disabled | Hover and Focus are not yet designed |
+| Size | Large (default), Small | The control's Size |
+| Label | text | |
 
 ### Layout
 | Part | Value / token |
@@ -1228,12 +1257,15 @@ An expandable section: a header that toggles a content region. It is text based,
 ### Properties
 | Property | Values | Notes |
 |---|---|---|
-| Expanded | False, True | `aria-expanded` |
+| Expanded | False (default), True | The `open` state of the `<details>` |
 | State | Default, Disabled | Disabled items cannot be toggled |
 | Title | text | |
 | Content | slot | Any content |
 
-The chevron is a display-only [Utility Icon](../design-system-rules.md#icons-and-the-display-only-vs-interactive-rule) (Material Symbols Rounded, Large 24), not an Icon Button: the whole header is the button, so there is no nested control. It shows `chevron_right` when closed and `expand_more` when open (the same right and down chevrons as iOS), and follows the `Expanded` variant. Its color is `foreground/secondary`, which passes the 3:1 used for UI icons against `background/primary` in every mode. Accordion (iOS) stays on `action/secondary`.
+### Chevron
+- The chevron is a display-only [Utility Icon](../design-system-rules.md#icons-and-the-display-only-vs-interactive-rule) (Material Symbols Rounded, Large 24), not an Icon Button: the whole header is the button, so there is no nested control.
+- It shows `chevron_right` when closed and `expand_more` when open (the same right and down chevrons as iOS), and follows the `Expanded` variant.
+- Its color is `foreground/secondary`, which passes the 3:1 used for UI icons against `background/primary` in every mode. [Accordion (iOS)](#ios-accordion-ios) stays on `action/secondary`.
 
 ### Layout
 | | |
@@ -1327,10 +1359,12 @@ A dialog on top of the page that asks for a short decision or a small focused ta
 | Property | Values | Notes |
 |---|---|---|
 | Title | text | The decision, as a question or an action. Names the dialog |
-| Description | text; `Show description` | What happens next. Read out with the title |
-| Show close button | True (default), False | Hide it when one of the actions must be chosen |
-| Content | slot; `Show content` (default False) | Any content. For a field (rename, password), put `Input (Web)` in it; it fills the width |
-| Show actions | True (default), False | One or two Buttons, primary last |
+| Description | text | What happens next. Read out with the title |
+| Show description | boolean, default on | |
+| Show close button | boolean, default on | Hide it when one of the actions must be chosen |
+| Content | slot | Any content. For a field (rename, password), put `Input (Web)` in it; it fills the width |
+| Show content | boolean, default off | |
+| Show actions | boolean, default on | One or two Buttons, primary last |
 
 ### Layout
 | Part | Value | Token |
@@ -1413,13 +1447,27 @@ Term and value pairs: project facts, order details, specifications. Figma: page 
 2. Details (the value), under the term
 
 ### Properties
-`Description List (Web)`:
 | Property | Values | Notes |
 |---|---|---|
 | Layout | Grid (default), Rows | Grid: pairs side by side, wrapping into as many columns as fit. Rows: one pair per row with a hairline between |
-| Items | slot | Any number of pairs. Grid: `_Description Item` instances, each with the text properties Term and Details. Rows: `Row` frames (a `_Description Item` with 12 above and below) with a `Divider` between them |
+| Items | slot | Any number of pairs. Grid: `_Description Item` instances. Rows: `Row` frames (a `_Description Item` with 12 above and below) with a `Divider` between them |
 
-`Labeled Content (iOS)`: a bare row (label above value, SF Pro through the `Platform` mode iOS) with a `Show separator` boolean, for the Rows slot of [List Section (iOS)](#list-section-ios), like `Checkmark Row (iOS)`.
+`_Description Item`:
+
+| Property | Values | Notes |
+|---|---|---|
+| Term | text | Caption 1/Regular, `foreground/secondary` |
+| Details | text | Body 1/Regular, `foreground/primary`, 4 below the term |
+
+`Labeled Content (iOS)`:
+
+| Property | Values | Notes |
+|---|---|---|
+| Label | text | |
+| Value | text | |
+| Show separator | boolean, default on | Off on the last row |
+
+A bare row (label above value, SF Pro through the `Platform` mode iOS) for the Rows slot of [List Section (iOS)](#list-section-ios), like `Checkmark Row (iOS)`.
 
 ### Layout
 | Part | Value | Token |
@@ -1504,9 +1552,20 @@ An ordered list of moments on a vertical line: experience, milestones, release h
 | Property | Values | Notes |
 |---|---|---|
 | Size | Medium (default), Large | Medium for milestones in a page; Large for an experience section |
-| Items | `_Timeline Item` instances | Each has Label, Title and Description text, and `Show label`, `Show description` and `Show filled marker` booleans |
-| Show fill | boolean, default off | The line fills in `action/primary` from the top. Figma shows it to the third marker as an example; code sets how far. Web: `progress` from 0 to 1, or set `--timeline-progress` yourself, for example from scroll. iOS: `fill: .none`, `.full` or `.scroll` |
-| Show filled marker (on each item) | boolean, default off | The ring becomes a solid `action/primary` dot, the colour of the fill. In Figma, select an item inside the timeline and turn it on for each item the fill reaches. In code it follows the fill: a marker fills once the fill is past its centre (web and iOS) |
+| Show fill | boolean, default on | The line fills in `action/primary` from the top. Figma shows it to the third marker as an example; code sets how far. Web: `progress` from 0 to 1, or set `--timeline-progress` yourself, for example from scroll. iOS: `fill: .none`, `.full` or `.scroll` |
+| Medium Timeline | slot | The items when Size is Medium: `_Timeline Item/Medium` instances |
+| Large Timeline | slot | The items when Size is Large: `_Timeline Item/Large` instances |
+
+`_Timeline Item/Medium` and `_Timeline Item/Large`:
+
+| Property | Values | Notes |
+|---|---|---|
+| Label | text | Optional line above the title, such as a date |
+| Title | text | |
+| Description | text | |
+| Show label | boolean, default on | |
+| Show description | boolean, default on | |
+| Show filled marker | boolean, default off | The ring becomes a solid `action/primary` dot, the colour of the fill. In Figma, select an item inside the timeline and turn it on for each item the fill reaches. In code it follows the fill: a marker fills once the fill is past its centre (web and iOS) |
 
 ### Layout
 | Part | Medium | Large |

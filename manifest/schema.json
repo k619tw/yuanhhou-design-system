@@ -2,75 +2,360 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/k619tw/yuanhhou-design-system/blob/main/manifest/schema.json",
   "title": "yuanhhou design system component manifest",
-  "description": "One file per component: what it is for, its Figma properties, its web props and iOS code, examples as element trees, and its do's and don'ts. scripts/manifest.mjs writes the component's guidance lists and Figma properties table in docs/components.md, its Figma description, and a type check of the web props (web/src/manifest.check.tsx) from it.",
+  "description": "One file per section of docs/components.md: what the component is for, its Figma properties, its web props and iOS code, examples as element trees, its do's and don'ts, and the other Figma components documented with it (parts). scripts/manifest.mjs writes the section's guidance lists and Properties tables in docs/components.md, the Figma descriptions, the Properties tables of the Figma documentation frame, and a type check of the web props (web/src/manifest.check.tsx) from it.",
   "type": "object",
-  "required": ["name", "anchor", "platforms", "summary", "figma", "web", "ios", "examples", "whenToUse", "do", "dont", "accessibility"],
+  "required": [
+    "name",
+    "anchor",
+    "platforms",
+    "summary",
+    "figma",
+    "whenToUse",
+    "do",
+    "dont",
+    "accessibility"
+  ],
   "additionalProperties": false,
+  "if": {
+    "properties": {
+      "platforms": {
+        "const": "ios"
+      }
+    }
+  },
+  "else": {
+    "required": [
+      "web",
+      "examples"
+    ]
+  },
   "properties": {
-    "$schema": { "type": "string" },
-    "name": { "type": "string", "description": "The component's name in Figma and its heading in docs/components.md." },
-    "anchor": { "type": "string", "description": "The heading's anchor in docs/components.md." },
-    "platforms": { "enum": ["shared", "web", "ios"], "description": "shared = no suffix in Figma; web = (Web); ios = (iOS), the native iOS control with tokens." },
-    "summary": { "type": "string", "description": "One sentence: what it is." },
+    "$schema": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string",
+      "description": "The heading in docs/components.md, and the Figma component's name unless figma.name says otherwise."
+    },
+    "anchor": {
+      "type": "string",
+      "description": "The heading's anchor in docs/components.md."
+    },
+    "platforms": {
+      "$ref": "#/$defs/platforms"
+    },
+    "summary": {
+      "type": "string",
+      "description": "One sentence: what it is. Opens the Figma description."
+    },
+    "figma": {
+      "$ref": "#/$defs/figma"
+    },
+    "web": {
+      "$ref": "#/$defs/web"
+    },
+    "ios": {
+      "$ref": "#/$defs/ios"
+    },
+    "examples": {
+      "$ref": "#/$defs/examples"
+    },
+    "parts": {
+      "type": "array",
+      "description": "Other Figma components documented in the same section: a group, an item, or the native iOS control drawn with tokens.",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "platforms",
+          "summary",
+          "figma"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The Figma component's name."
+          },
+          "platforms": {
+            "$ref": "#/$defs/platforms"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "docs": {
+            "enum": [
+              "table"
+            ],
+            "description": "table = its own Properties table in docs/components.md and the documentation frame. Leave out when another heading (such as iOS: Input (iOS)) documents it."
+          },
+          "figma": {
+            "$ref": "#/$defs/figma"
+          },
+          "web": {
+            "$ref": "#/$defs/web"
+          },
+          "ios": {
+            "$ref": "#/$defs/ios"
+          },
+          "examples": {
+            "$ref": "#/$defs/examples"
+          }
+        }
+      }
+    },
+    "whenToUse": {
+      "$ref": "#/$defs/bullets"
+    },
+    "do": {
+      "$ref": "#/$defs/bullets"
+    },
+    "dont": {
+      "$ref": "#/$defs/bullets"
+    },
+    "accessibility": {
+      "$ref": "#/$defs/bullets"
+    }
+  },
+  "$defs": {
+    "platforms": {
+      "enum": [
+        "shared",
+        "web",
+        "ios"
+      ],
+      "description": "shared = no suffix in Figma; web = (Web); ios = (iOS), the native iOS control with tokens."
+    },
     "figma": {
       "type": "object",
-      "required": ["node", "page", "properties", "description"],
+      "required": [
+        "properties",
+        "description"
+      ],
       "additionalProperties": false,
       "properties": {
-        "node": { "type": "string", "pattern": "^\\d+:\\d+$", "description": "Component or component set node id in DS - Components (GLymoPHNnAmM4irCifF2Ei)." },
-        "page": { "type": "string" },
-        "variants": { "type": "integer", "minimum": 1 },
+        "node": {
+          "type": "string",
+          "pattern": "^\\d+:\\d+$",
+          "description": "Component or component set node id in DS - Components (GLymoPHNnAmM4irCifF2Ei)."
+        },
+        "name": {
+          "type": "string",
+          "description": "The Figma component's name when it differs from the docs heading, such as Input (Web)."
+        },
+        "page": {
+          "type": "string",
+          "description": "The Figma page, which holds the Component documentation frame."
+        },
+        "variants": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "same": {
+          "type": "array",
+          "description": "Other Figma components with the same properties and description, such as one per size.",
+          "items": {
+            "type": "object",
+            "required": [
+              "node",
+              "name"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "node": {
+                "type": "string",
+                "pattern": "^\\d+:\\d+$"
+              },
+              "name": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "family": {
+          "type": "object",
+          "required": [
+            "prefix",
+            "web",
+            "ios"
+          ],
+          "additionalProperties": false,
+          "description": "One component set per item, such as Utility Icon/<name>: every set on the page whose name starts with prefix has these properties, and a description with {icon}, {case} (the Swift case) and {symbol} (the SF Symbol) filled in.",
+          "properties": {
+            "prefix": {
+              "type": "string"
+            },
+            "web": {
+              "type": "string"
+            },
+            "webNote": {
+              "type": "string"
+            },
+            "ios": {
+              "type": "string"
+            },
+            "iosNote": {
+              "type": "string"
+            },
+            "summary": {
+              "type": "string",
+              "description": "The first line for each item, after the platform, with {icon} filled in."
+            }
+          }
+        },
         "properties": {
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["name", "type"],
+            "required": [
+              "name",
+              "type"
+            ],
             "additionalProperties": false,
             "properties": {
-              "name": { "type": "string", "description": "As in Figma, without the #id suffix." },
-              "type": { "enum": ["VARIANT", "TEXT", "BOOLEAN", "INSTANCE_SWAP", "SLOT"] },
-              "options": { "type": "array", "items": { "type": "string" } },
-              "default": { "type": ["string", "boolean"] },
-              "notes": { "type": "string" }
+              "name": {
+                "type": "string",
+                "description": "As in Figma, without the #id suffix."
+              },
+              "type": {
+                "enum": [
+                  "VARIANT",
+                  "TEXT",
+                  "BOOLEAN",
+                  "INSTANCE_SWAP",
+                  "SLOT"
+                ]
+              },
+              "options": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "default": {
+                "type": [
+                  "string",
+                  "boolean"
+                ]
+              },
+              "notes": {
+                "type": "string"
+              }
             }
           }
         },
+        "propertiesNote": {
+          "type": "string",
+          "description": "Markdown shown after the Properties table."
+        },
         "description": {
           "type": "object",
-          "required": ["use", "notFor", "rules", "accessibility"],
           "additionalProperties": false,
-          "description": "The short form shown in Figma's description panel and read by Figma's agent.",
+          "minProperties": 1,
+          "description": "The short form shown in Figma's description panel and read by Figma's agent, in this order.",
           "properties": {
-            "use": { "type": "string" },
-            "notFor": { "type": "string" },
-            "rules": { "type": "string" },
-            "accessibility": { "type": "string" }
+            "use": {
+              "type": "string"
+            },
+            "notFor": {
+              "type": "string"
+            },
+            "properties": {
+              "type": "string"
+            },
+            "states": {
+              "type": "string"
+            },
+            "rules": {
+              "type": "string"
+            },
+            "tokens": {
+              "type": "string"
+            },
+            "accessibility": {
+              "type": "string"
+            }
           }
         }
       }
     },
     "web": {
       "type": "object",
-      "required": ["component", "element", "props"],
+      "required": [
+        "component",
+        "element",
+        "props"
+      ],
       "additionalProperties": false,
       "properties": {
-        "component": { "type": "string", "description": "Export name in @yuanhhou/ds." },
-        "element": { "type": "array", "items": { "type": "string" }, "description": "The HTML elements it renders, whose attributes it also takes." },
+        "component": {
+          "type": "string",
+          "description": "Export name in @yuanhhou/ds."
+        },
+        "element": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The HTML elements whose attributes it also takes (none for a component that takes only its own props)."
+        },
+        "codeNote": {
+          "type": "string",
+          "description": "Shown after the web example in the Figma description."
+        },
         "props": {
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["name", "type"],
+            "required": [
+              "name",
+              "type"
+            ],
             "additionalProperties": false,
             "properties": {
-              "name": { "type": "string" },
-              "type": { "enum": ["enum", "boolean", "string", "icon", "node", "object"] },
-              "values": { "type": "array", "items": { "type": "string" } },
-              "default": { "type": ["string", "boolean", "number"] },
-              "required": { "type": "boolean" },
-              "html": { "type": "boolean", "description": "Also an attribute of the HTML element (children, href, disabled)." },
-              "figma": { "type": "string", "description": "The Figma property it maps to." },
-              "notes": { "type": "string" }
+              "name": {
+                "type": "string"
+              },
+              "type": {
+                "enum": [
+                  "enum",
+                  "boolean",
+                  "string",
+                  "number",
+                  "icon",
+                  "node",
+                  "object",
+                  "array",
+                  "function"
+                ]
+              },
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "default": {
+                "type": [
+                  "string",
+                  "boolean",
+                  "number"
+                ]
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "html": {
+                "type": "boolean",
+                "description": "Also an attribute of the HTML element (children, href, disabled)."
+              },
+              "figma": {
+                "type": "string",
+                "description": "The Figma property it maps to."
+              },
+              "notes": {
+                "type": "string"
+              }
             }
           }
         }
@@ -78,11 +363,17 @@
     },
     "ios": {
       "type": "object",
-      "required": ["code"],
+      "required": [
+        "code"
+      ],
       "additionalProperties": false,
       "properties": {
-        "code": { "type": "string" },
-        "codeNote": { "type": "string" }
+        "code": {
+          "type": "string"
+        },
+        "codeNote": {
+          "type": "string"
+        }
       }
     },
     "examples": {
@@ -91,39 +382,104 @@
       "description": "The first example is the code shown in Figma. A builder can render any of them.",
       "items": {
         "type": "object",
-        "required": ["name", "tree"],
+        "required": [
+          "name",
+          "tree"
+        ],
         "additionalProperties": false,
         "properties": {
-          "name": { "type": "string" },
-          "tree": { "$ref": "#/$defs/element" }
+          "name": {
+            "type": "string"
+          },
+          "tree": {
+            "$ref": "#/$defs/element"
+          }
         }
       }
     },
-    "whenToUse": { "$ref": "#/$defs/bullets" },
-    "do": { "$ref": "#/$defs/bullets" },
-    "dont": { "$ref": "#/$defs/bullets" },
-    "accessibility": { "$ref": "#/$defs/bullets" }
-  },
-  "$defs": {
-    "bullets": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "Markdown, one bullet each." },
+    "bullets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      },
+      "description": "Markdown, one bullet each."
+    },
     "element": {
       "type": "object",
-      "required": ["type"],
+      "required": [
+        "type"
+      ],
       "additionalProperties": false,
-      "description": "A DS component (its export name) or an HTML element, with props and children. A prop may hold another element.",
+      "description": "A DS component (its export name), an HTML element or a Fragment, with props and children.",
       "properties": {
-        "type": { "type": "string" },
+        "type": {
+          "type": "string"
+        },
         "props": {
           "type": "object",
           "additionalProperties": {
-            "anyOf": [{ "type": ["string", "number", "boolean"] }, { "$ref": "#/$defs/element" }]
+            "$ref": "#/$defs/value"
           }
         },
         "children": {
           "type": "array",
-          "items": { "anyOf": [{ "type": "string" }, { "$ref": "#/$defs/element" }] }
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/element"
+              }
+            ]
+          }
         }
       }
+    },
+    "value": {
+      "description": "A prop value: text, a number or true/false, another element, a list (items, options), a plain object, or an event handler placeholder ({ \"$event\": \"close\" }) that a tool wires up.",
+      "anyOf": [
+        {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ]
+        },
+        {
+          "$ref": "#/$defs/element"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/value"
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "$event"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "$event": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "not": {
+            "required": [
+              "type"
+            ]
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/value"
+          }
+        }
+      ]
     }
   }
 }

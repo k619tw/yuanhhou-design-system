@@ -1,0 +1,224 @@
+{
+  "$schema": "./schema.json",
+  "name": "Accordion",
+  "anchor": "accordion",
+  "platforms": "web",
+  "summary": "An expandable section: a header that shows and hides text right under its label, with the same look as the iOS disclosure group. On iOS use Accordion (iOS).",
+  "figma": {
+    "name": "Accordion (Web)",
+    "node": "18:221",
+    "page": "Accordion",
+    "variants": 4,
+    "properties": [
+      {
+        "name": "Expanded",
+        "type": "VARIANT",
+        "options": [
+          "False",
+          "True"
+        ],
+        "default": "False",
+        "notes": "The `open` state of the `<details>`"
+      },
+      {
+        "name": "State",
+        "type": "VARIANT",
+        "options": [
+          "Default",
+          "Disabled"
+        ],
+        "default": "Default",
+        "notes": "Disabled items cannot be toggled"
+      },
+      {
+        "name": "Title",
+        "type": "TEXT"
+      },
+      {
+        "name": "Content",
+        "type": "SLOT",
+        "notes": "Any content"
+      }
+    ],
+    "description": {
+      "use": "long, optional content: FAQs, settings groups, details.",
+      "notFor": "content everyone must read, errors or required fields, navigation between pages (use tabs or a menu), or long forms (link to a page).",
+      "rules": "titles predict the content. The whole header is the control; the chevron is a display-only Utility Icon (chevron_right closed, expand_more open), never an Icon Button. Never nest Accordions. Items in a single-open group share one name.",
+      "accessibility": "the native details and summary; the title is a heading inside the summary; one tab stop per item; Enter and Space toggle it."
+    }
+  },
+  "web": {
+    "component": "Accordion",
+    "element": [],
+    "props": [
+      {
+        "name": "title",
+        "type": "node",
+        "required": true,
+        "figma": "Title"
+      },
+      {
+        "name": "children",
+        "type": "node",
+        "required": true,
+        "figma": "Content"
+      },
+      {
+        "name": "defaultExpanded",
+        "type": "boolean",
+        "default": false,
+        "figma": "Expanded",
+        "notes": "Uncontrolled"
+      },
+      {
+        "name": "expanded",
+        "type": "boolean",
+        "figma": "Expanded",
+        "notes": "Controlled; pair with onExpandedChange"
+      },
+      {
+        "name": "onExpandedChange",
+        "type": "function"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "notes": "Items with the same name are one group: opening one closes the others"
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "figma": "State"
+      },
+      {
+        "name": "className",
+        "type": "string"
+      },
+      {
+        "name": "ref",
+        "type": "object",
+        "notes": "Reaches the <details>"
+      }
+    ]
+  },
+  "examples": [
+    {
+      "name": "Open",
+      "tree": {
+        "type": "Accordion",
+        "props": {
+          "title": "Shipping and returns",
+          "defaultExpanded": true
+        },
+        "children": [
+          "Orders ship in 2 working days. Returns are free for 30 days."
+        ]
+      }
+    },
+    {
+      "name": "One open at a time",
+      "tree": {
+        "type": "div",
+        "children": [
+          {
+            "type": "Accordion",
+            "props": {
+              "title": "Shipping",
+              "name": "faq"
+            },
+            "children": [
+              "Orders ship in 2 working days."
+            ]
+          },
+          {
+            "type": "Accordion",
+            "props": {
+              "title": "Returns",
+              "name": "faq"
+            },
+            "children": [
+              "Returns are free for 30 days."
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "parts": [
+    {
+      "name": "Accordion (iOS)",
+      "platforms": "ios",
+      "summary": "SwiftUI's native DisclosureGroup with text content and DS tokens, not a custom control. On web use Accordion (Web).",
+      "figma": {
+        "node": "137:129",
+        "page": "Accordion",
+        "variants": 4,
+        "properties": [
+          {
+            "name": "Expanded",
+            "type": "VARIANT",
+            "options": [
+              "False",
+              "True"
+            ],
+            "default": "False"
+          },
+          {
+            "name": "State",
+            "type": "VARIANT",
+            "options": [
+              "Default",
+              "Disabled"
+            ],
+            "default": "Default"
+          },
+          {
+            "name": "Label",
+            "type": "TEXT"
+          },
+          {
+            "name": "Content",
+            "type": "SLOT"
+          },
+          {
+            "name": "Show separator",
+            "type": "BOOLEAN",
+            "default": true
+          }
+        ],
+        "description": {
+          "use": "a row in a List Section (iOS). Expanded=False shows chevron.right; Expanded=True shows chevron.down and the Content slot: a text row in Body 2/Regular foreground/secondary, aligned with the label, no top padding, spacing/150 below. Show separator is the line under the row; turn it off on the last row. There is no separator between the header and the content.",
+          "tokens": "label Body 1/Regular foreground/primary; chevron SF Symbol in Body 2/Emphasized, action/secondary (the system chevron cannot be recolored); separator border/primary. Disabled: foreground/disabled."
+        }
+      },
+      "ios": {
+        "code": "DisclosureGroup(\"Shipping and returns\") { Text(...) }.disclosureGroupStyle(.dsAccordion)",
+        "codeNote": "in a Form section, with .dsAccordionList() on the Form"
+      }
+    }
+  ],
+  "whenToUse": [
+    "To keep long, optional content tidy: FAQs, settings groups, details.",
+    "Not for content everyone must read, or for navigation between pages (use tabs or a menu)."
+  ],
+  "do": [
+    "Write titles that predict the content (\"Shipping and returns\").",
+    "Make the whole header clickable, not just the chevron.",
+    "Keep related items stacked in one group with equal widths.",
+    "Decide group behavior: single-open for long answers, multi-open for independent sections. This is code behavior, not a Figma variant.",
+    "Open the most important item by default only when it is useful on arrival."
+  ],
+  "dont": [
+    "Don't hide critical information, errors or required fields inside a closed item.",
+    "Don't nest Accordions.",
+    "Don't make the chevron its own button: the whole header is the button, so the chevron is a display-only Utility Icon.",
+    "Don't change the chevron direction rules (right = closed, down = open, as on iOS).",
+    "Don't put long forms in an item; link to a page."
+  ],
+  "accessibility": [
+    "Web: the native `<details>` and `<summary>`. The browser gives the disclosure role and its expanded state, Enter and Space toggle, Tab moves between headers, and find-in-page can open a closed item to show a match (in Chromium).",
+    "The title is a heading inside the summary, so the Headings list still finds it.",
+    "The content is not a `region` landmark, so a long FAQ doesn't fill the landmarks list.",
+    "The whole header is the summary and the chevron is `aria-hidden`, so there is one tab stop. A disabled item has `aria-disabled` and is skipped by Tab."
+  ]
+}

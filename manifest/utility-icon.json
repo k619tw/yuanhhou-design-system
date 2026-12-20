@@ -1,0 +1,109 @@
+{
+  "$schema": "./schema.json",
+  "name": "Utility Icon",
+  "anchor": "utility-icon",
+  "platforms": "shared",
+  "summary": "A display-only icon from Material Symbols Rounded, one of the 31 in the set. Not clickable: an icon that triggers an action is an Icon Button.",
+  "figma": {
+    "page": "Icons",
+    "variants": 3,
+    "family": {
+      "prefix": "Utility Icon/",
+      "summary": "Utility Icon \"{icon}\": a display-only Material Symbols Rounded icon. Not clickable: an icon that triggers an action is an Icon Button.",
+      "web": "<Icon name=\"{icon}\" size=\"medium\" />",
+      "webNote": "(the font ligature, aria-hidden, translate=\"no\")",
+      "ios": "DSIcon.{case}.image",
+      "iosNote": ", the SF Symbol {symbol}, hidden from VoiceOver"
+    },
+    "properties": [
+      {
+        "name": "Size",
+        "type": "VARIANT",
+        "options": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "default": "Small",
+        "notes": "Small 16 (`size/icon/sm`), Medium 20 (`size/icon/md`), Large 24 (`size/icon/lg`)"
+      }
+    ],
+    "propertiesNote": "The glyph color defaults to `foreground/primary`. In components it is overridden to match the surrounding text (for example `foreground/brand/on-primary` inside a Primary Button).",
+    "description": {
+      "rules": "Size Small 16, Medium 20 or Large 24 (`size/icon/*`); change Size, never scale by dragging. Inside a component the color follows the text around it; recolor only with tokens. Never the only carrier of meaning."
+    }
+  },
+  "web": {
+    "component": "Icon",
+    "element": [
+      "span"
+    ],
+    "props": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": true,
+        "notes": "The exact Material Symbols name, such as search or expand_more; it must be in the app's icon font"
+      },
+      {
+        "name": "size",
+        "type": "enum",
+        "values": [
+          "small",
+          "medium",
+          "large"
+        ],
+        "default": "medium",
+        "figma": "Size"
+      }
+    ]
+  },
+  "ios": {
+    "code": "DSUtilityIcon(.search, size: .medium)",
+    "codeNote": "(the SF Symbol magnifyingglass, hidden from VoiceOver)"
+  },
+  "examples": [
+    {
+      "name": "Search",
+      "tree": {
+        "type": "Icon",
+        "props": {
+          "name": "search",
+          "size": "medium"
+        }
+      }
+    },
+    {
+      "name": "Lock, beside a small note",
+      "tree": {
+        "type": "Icon",
+        "props": {
+          "name": "lock",
+          "size": "small"
+        }
+      }
+    }
+  ],
+  "whenToUse": [
+    "To support a label or status inside something that is already interactive or purely informational: Button, Badge, Input, list rows.",
+    "Not clickable. If the icon needs to trigger an action, use an [Icon Button](#icon-button)."
+  ],
+  "do": [
+    "Use icons to reinforce meaning, never as the only carrier of meaning.",
+    "Keep one icon style (rounded, regular weight) across the product.",
+    "Use the size that matches the surrounding text and control.",
+    "Add new icons as new `Utility Icon/<material_name>` sets with the same three sizes, bound to the size tokens."
+  ],
+  "dont": [
+    "Don't make a Utility Icon clickable or add a click handler to it.",
+    "Don't scale an icon by dragging its handles; change `Size` instead.",
+    "Don't mix in icons from other families (outlined, sharp, custom) without adding them to the set.",
+    "Don't use color alone to separate meaning (success vs error); pair with text.",
+    "Don't recolor outside the token colors."
+  ],
+  "accessibility": [
+    "Decorative icons: `aria-hidden=\"true\"` (the label already says it).",
+    "Icons that carry meaning on their own need a text alternative (visually hidden text or `aria-label` on the parent).",
+    "The glyph is a ligature: the icon's name is text in the page. `translate=\"no\"` stops page translation from rewriting it, and the font loads with `display=block`, so an icon is blank while the font loads instead of showing its name."
+  ]
+}

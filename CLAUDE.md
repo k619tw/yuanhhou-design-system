@@ -12,7 +12,7 @@ One design system, in Figma and implemented twice: React in `web/` and SwiftUI i
 | Typography | Text styles `<Style>/Regular|Emphasized`; mode axes: collections `Platform` and `Typography` |
 | Rules, color pairing, Figma conventions | `design-system-rules.md` |
 | Per-component docs | `docs/components.md` (also on each Figma page in a frame named `Component documentation`) |
-| Component manifests (pilot: Button, Badge, Image Card) | `manifest/*.json`: props, Figma properties, examples and guidance for tools; they write those components' sections of `docs/components.md` (`manifest/README.md`) |
+| Component manifests | `manifest/*.json`, one per section of `docs/components.md`: Figma properties, web props, iOS code, examples and guidance, for people, agents and tools. They write each section's guidance lists and Properties tables, the Figma descriptions and the doc frames (`manifest/README.md`) |
 | iOS usage | `docs/ios.md` |
 | What is missing or accepted | `docs/known-gaps.md`: read it before calling something a bug |
 | Machine checks for repeat mistakes | `docs/checks.md`: a mistake made twice becomes a check |

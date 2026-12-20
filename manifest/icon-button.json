@@ -1,0 +1,178 @@
+{
+  "$schema": "./schema.json",
+  "name": "Icon Button",
+  "anchor": "icon-button",
+  "platforms": "shared",
+  "summary": "A button that shows only an icon: the icon itself triggers the action.",
+  "figma": {
+    "node": "15:99",
+    "page": "Icon Button",
+    "variants": 24,
+    "properties": [
+      {
+        "name": "Type",
+        "type": "VARIANT",
+        "options": [
+          "Primary",
+          "Secondary",
+          "Tertiary",
+          "Alert"
+        ],
+        "default": "Primary",
+        "notes": "Same meaning as Button"
+      },
+      {
+        "name": "State",
+        "type": "VARIANT",
+        "options": [
+          "Default",
+          "Pressed",
+          "Disabled"
+        ],
+        "default": "Default",
+        "notes": "Hover and Focus not yet designed"
+      },
+      {
+        "name": "Size",
+        "type": "VARIANT",
+        "options": [
+          "Large",
+          "Small"
+        ],
+        "default": "Large",
+        "notes": "Large 48, Small 32"
+      },
+      {
+        "name": "Icon",
+        "type": "INSTANCE_SWAP",
+        "notes": "Pick any `Utility Icon/*` from the right panel. Large uses Large (24), Small uses Medium (20); size is kept when swapping"
+      }
+    ],
+    "description": {
+      "use": "compact actions with a well-known icon (close, more, delete, edit, share), and the Input clear button.",
+      "notFor": "decoration (use Utility Icon), the main action of a view (use a Button with a label), or inside another button.",
+      "rules": "always give it an accessible name. Use well-known icons, or add a tooltip. At most 3 in a row, then a more menu. Change the icon through the Icon property; never detach it or recolor the glyph.",
+      "accessibility": "a button with aria-label on web, label: on iOS; the glyph is hidden from assistive tech. Small (32) keeps a 44 x 44 hit area. A toggle-style button adds aria-expanded or aria-pressed."
+    }
+  },
+  "web": {
+    "component": "IconButton",
+    "element": [
+      "button"
+    ],
+    "props": [
+      {
+        "name": "icon",
+        "type": "icon",
+        "required": true,
+        "figma": "Icon"
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": true,
+        "html": true,
+        "notes": "The accessible name: the icon alone has no text"
+      },
+      {
+        "name": "variant",
+        "type": "enum",
+        "values": [
+          "primary",
+          "secondary",
+          "tertiary",
+          "alert"
+        ],
+        "default": "primary",
+        "figma": "Type"
+      },
+      {
+        "name": "size",
+        "type": "enum",
+        "values": [
+          "large",
+          "small"
+        ],
+        "default": "large",
+        "figma": "Size"
+      },
+      {
+        "name": "iconSize",
+        "type": "enum",
+        "values": [
+          "small",
+          "medium",
+          "large"
+        ],
+        "default": "large",
+        "notes": "Medium (20) when nested in Input and the Modal header"
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "default": "button",
+        "html": true
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "html": true,
+        "figma": "State"
+      }
+    ]
+  },
+  "ios": {
+    "code": "DSIconButton(.close, label: \"Close\", kind: .tertiary, size: .small) { }"
+  },
+  "examples": [
+    {
+      "name": "Close",
+      "tree": {
+        "type": "IconButton",
+        "props": {
+          "icon": "close",
+          "aria-label": "Close",
+          "variant": "tertiary",
+          "size": "small"
+        }
+      }
+    },
+    {
+      "name": "Clear, inside an Input",
+      "tree": {
+        "type": "IconButton",
+        "props": {
+          "icon": "close",
+          "aria-label": "Clear",
+          "variant": "tertiary",
+          "size": "small",
+          "iconSize": "medium"
+        }
+      }
+    }
+  ],
+  "whenToUse": [
+    "Compact actions where the meaning is universal and space is tight: close, more, delete, edit, share, expand.",
+    "Inside other components: the Input's clear button.",
+    "Not for the main action of a view; use a [Button](#button) with a label."
+  ],
+  "do": [
+    "Give every Icon Button an accessible name (`aria-label=\"Close\"`).",
+    "Use well-known icons only: `close`, `more_horiz`, `delete`, `edit`, `share`, `expand_more`.",
+    "Add a tooltip for any icon that is not instantly obvious.",
+    "Keep a 44 × 44 touch target; Small (32) needs extra hit padding.",
+    "Swap the icon through the `Icon` property rather than detaching."
+  ],
+  "dont": [
+    "Don't use an Icon Button as decoration; use a Utility Icon.",
+    "Don't use ambiguous icons without a label or tooltip.",
+    "Don't put an Icon Button inside a Button (nested interactive controls).",
+    "Don't recolor the icon manually; the color comes from Type and State.",
+    "Don't group more than three Icon Buttons in a row; use a \"more\" menu."
+  ],
+  "accessibility": [
+    "Real `<button type=\"button\" aria-label=\"…\">`; the icon is `aria-hidden=\"true\"`.",
+    "Toggle-style buttons also need `aria-expanded` or `aria-pressed`.",
+    "Visible focus ring using `--color-border-focus`."
+  ]
+}

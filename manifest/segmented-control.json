@@ -1,0 +1,223 @@
+{
+  "$schema": "./schema.json",
+  "name": "Segmented Control",
+  "anchor": "segmented-control",
+  "platforms": "web",
+  "summary": "Picks one of 2 to 5 short, related options that switch a view or a setting at once (HIG segmented control; Material 3 single-select segmented button). On iOS use the native segmented Picker (iOS System Components, Segmented Controls page).",
+  "figma": {
+    "name": "Segmented Control (Web)",
+    "node": "281:36",
+    "page": "Segmented Control",
+    "variants": 2,
+    "properties": [
+      {
+        "name": "Size",
+        "type": "VARIANT",
+        "options": [
+          "Large",
+          "Small"
+        ],
+        "default": "Large",
+        "notes": "Large 48 high, Small 40 for dense bars; set the same Size on its segments"
+      },
+      {
+        "name": "Segments",
+        "type": "SLOT",
+        "notes": "2 to 5 `Segment (Web)` instances; set one to `Selected=On`"
+      }
+    ],
+    "description": {
+      "use": "language, platform, Day / Week / Month.",
+      "notFor": "a choice submitted with a form (use Radio Group), on/off (use Toggle), going to another page (links or tabs), or more than 5 options or long labels.",
+      "rules": "labels of 1 or 2 words of the same kind. Always one option selected; preselect the most common. Name the group. Small in dense bars. Never mix icon-only and text segments, and never let labels wrap. Segments share the width equally.",
+      "accessibility": "native radios in role=\"radiogroup\" with aria-label; arrow keys move and select. The thumb and the label color show the selection together."
+    }
+  },
+  "web": {
+    "component": "SegmentedControl",
+    "element": [],
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "notes": "The accessible name of the group (aria-label)"
+      },
+      {
+        "name": "options",
+        "type": "array",
+        "required": true,
+        "figma": "Segments",
+        "notes": "Each { value, label, ariaLabel?, lang?, disabled? }"
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "notes": "Controlled value"
+      },
+      {
+        "name": "defaultValue",
+        "type": "string"
+      },
+      {
+        "name": "onValueChange",
+        "type": "function"
+      },
+      {
+        "name": "size",
+        "type": "enum",
+        "values": [
+          "large",
+          "small"
+        ],
+        "default": "large",
+        "figma": "Size"
+      },
+      {
+        "name": "fullWidth",
+        "type": "boolean"
+      },
+      {
+        "name": "disabled",
+        "type": "boolean"
+      },
+      {
+        "name": "name",
+        "type": "string"
+      },
+      {
+        "name": "className",
+        "type": "string"
+      }
+    ]
+  },
+  "examples": [
+    {
+      "name": "Range",
+      "tree": {
+        "type": "SegmentedControl",
+        "props": {
+          "label": "Range",
+          "defaultValue": "day",
+          "onValueChange": {
+            "$event": "valueChange"
+          },
+          "options": [
+            {
+              "value": "day",
+              "label": "Day"
+            },
+            {
+              "value": "week",
+              "label": "Week"
+            },
+            {
+              "value": "month",
+              "label": "Month"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Language, small",
+      "tree": {
+        "type": "SegmentedControl",
+        "props": {
+          "label": "Language",
+          "size": "small",
+          "defaultValue": "en",
+          "options": [
+            {
+              "value": "en",
+              "label": "EN",
+              "ariaLabel": "English"
+            },
+            {
+              "value": "ja",
+              "label": "日本語",
+              "lang": "ja"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "parts": [
+    {
+      "name": "Segment (Web)",
+      "platforms": "web",
+      "docs": "table",
+      "summary": "One option inside Segmented Control (Web); use it only in that control's Segments slot, never alone.",
+      "figma": {
+        "node": "281:19",
+        "page": "Segmented Control",
+        "variants": 8,
+        "properties": [
+          {
+            "name": "Selected",
+            "type": "VARIANT",
+            "options": [
+              "On",
+              "Off"
+            ],
+            "default": "On",
+            "notes": "Exactly one On"
+          },
+          {
+            "name": "State",
+            "type": "VARIANT",
+            "options": [
+              "Default",
+              "Disabled"
+            ],
+            "default": "Default",
+            "notes": "Hover and Focus are not yet designed"
+          },
+          {
+            "name": "Size",
+            "type": "VARIANT",
+            "options": [
+              "Large",
+              "Small"
+            ],
+            "default": "Large",
+            "notes": "The control's Size"
+          },
+          {
+            "name": "Label",
+            "type": "TEXT"
+          }
+        ],
+        "description": {
+          "rules": "exactly one segment is Selected=On, which draws the thumb (background/primary with shadow/sm); in code one thumb slides between options."
+        }
+      }
+    }
+  ],
+  "whenToUse": [
+    "Switch between 2 to 5 related views or modes of the same content: language, platform, Day / Week / Month.",
+    "The change applies at once, with no Save step.",
+    "Not for a choice submitted with a form (use [Radio](#radio)), not for on/off (use [Toggle](#toggle)), not for moving to another page (use links or tabs), and not for more than 5 options or long labels (use a select or Radio)."
+  ],
+  "do": [
+    "Keep labels to one or two words of the same kind.",
+    "Always have one option selected; preselect the most common.",
+    "Name the group (`label`), even when no heading is shown.",
+    "Use Small in dense bars such as the page header."
+  ],
+  "dont": [
+    "Don't use more than 5 segments or long labels.",
+    "Don't use it to run an action or open another page.",
+    "Don't mix icon-only and text segments.",
+    "Don't let the labels wrap; shorten them or use a select."
+  ],
+  "accessibility": [
+    "Native `<input type=\"radio\">` elements sharing one `name` inside `role=\"radiogroup\"` with `aria-label`. Tab enters at the selected option; arrow keys move and select, skipping disabled options.",
+    "Text pairs pass 4.5:1 in all six modes: `foreground/primary` on `background/primary`, `foreground/secondary` on `background/secondary`.",
+    "Selection is shown by the thumb and the label color together, not color alone.",
+    "Visible focus ring: `outline: 2px solid var(--color-border-focus)` around the focused segment (not yet in Figma). With reduced motion the thumb moves without animating.",
+    "Forced colours: the track gets an outline, and the thumb and the selected label use `Highlight` and `HighlightText`.",
+    "An option in another language (日本語 in an English page) takes `lang` on the whole segment, radio included, so a screen reader reads its name in that language. Write its `ariaLabel` in the same language."
+  ]
+}
