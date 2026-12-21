@@ -8,7 +8,8 @@ const bundleCss = fs.readFileSync(path.join(proj, 'components/bundle.css'), 'utf
 // The bundle's @imports (fonts) must come first, so they are taken out and put at the top.
 const imports = (bundleCss.match(/@import url\('[^']+'\);|@import "[^"]+";/g) || []).join('')
 const css = imports + ['primitives.css', 'colors.css', 'tokens.css', 'shape.css'].map((f) => fs.readFileSync(S + f, 'utf8')).join('\n') + bundleCss
-const umd = (p) => fs.readFileSync(require.resolve(p), 'utf8')
+// React's exports map hides umd/, so the files are read from the package folder.
+const umd = (p) => { const [pkg, ...rest] = p.split('/'); return fs.readFileSync(path.join(path.dirname(require.resolve(`${pkg}/package.json`)), ...rest), 'utf8') }
 let html = fs.readFileSync(path.join(proj, 'components', comp, 'preview.html'), 'utf8')
 const head = `<style>${css}</style><script>${umd('react/umd/react.production.min.js')}</script><script>${umd('react-dom/umd/react-dom.production.min.js')}</script><script>${fs.readFileSync(path.join(proj, 'components/bundle.js'), 'utf8')}</script>`
 html = html.replace('<head>', `<head>${head}`).replace('<html>', `<html data-theme="${theme}">`)

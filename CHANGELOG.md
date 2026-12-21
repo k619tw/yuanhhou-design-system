@@ -4,6 +4,19 @@ Every release of the yuanhhou design system: the web package `@yuanhhou/ds`, the
 
 Versions follow [semantic versioning](https://semver.org): a breaking change (a removed or renamed component, property, token or API) is a major release, or a minor one while the version is 0.x; a new component, token or feature is a minor release; fixes and doc-only changes are a patch.
 
+## 2.1.0 · 2026-12-21
+
+Mono joins as a fourth theme: white to black, in Light and Dark, with Atkinson Hyperlegible Next on web.
+
+### Added
+- All: the Mono theme (モノクロ in Japanese), in Mono Light and Mono Dark. In Light the brand and primary buttons are near black (Gray 900, not pure black) on white; in Dark they are near white on a black page. Status colours, accents and the round corners are the same as Default.
+- Web: `applyTheme('mono')`, or `data-theme="mono-light"` and `"mono-dark"` with `loadDisplayFont('mono')`. Headings (Large Title, Title 1 to 3) are Atkinson Hyperlegible Next Bold 700 and other text is Regular 400, with Bold 700 for emphasized text. Japanese keeps the system font.
+- iOS: `.dsTheme(.mono)`, with `DSThemeMode.monoLight` and `.monoDark`. Text keeps the system font and Dynamic Type. If you switch over `DSTheme` or `DSThemeMode`, add the new cases. Your own `DSColor` values take optional `monoLight:` and `monoDark:`, which default to `light` and `dark`.
+- Figma: Mono Light and Mono Dark modes in the Tokens library, and a Mono page of verified colour pairs in its docs. Accept the Tokens library update in your files to use them.
+
+### Changed
+- Figma: every component's description and documentation frame is written from the same source as the repo docs, so Figma, the docs and Figma's AI guidelines say the same thing. Do and Don't boxes no longer cut off long lists.
+
 ## 2.0.2 · 2026-12-16
 
 Codex can now follow the same design system workflow as Claude Code.
