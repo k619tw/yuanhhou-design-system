@@ -26,8 +26,8 @@ Component documentation for the DS - Components Figma file (`GLymoPHNnAmM4irCifF
 ## Conventions every component follows
 - **Icon rule:** an icon inside something already interactive is a Utility Icon (display only). An icon that triggers an action is an Icon Button.
 - **Icons** are chosen through instance swap properties (right panel); **slots** are only for free-form content (card image, accordion content, input trailing action).
-- **Color** binds only to the Tokens library (`02 Semantics`) and follows the pairing table in the rules file. All text pairs pass 4.5:1 in all six modes (Light, Dark, EVA Light, EVA Dark, Cedar Light, Cedar Dark).
-- **Type** uses the text styles `<Style>/Regular|Emphasized`. On web every style follows the brand's fonts: Figtree in Default, Noto Serif JP in EVA, Cormorant Garamond (BIZ UDPMincho for Japanese) in Cedar, with heavier weights for Large Title and Title 1 to 3 in EVA. Platform mode `iOS` switches to SF Pro in every brand.
+- **Color** binds only to the Tokens library (`02 Semantics`) and follows the pairing table in the rules file. All text pairs pass 4.5:1 in all eight modes (Light, Dark, EVA Light, EVA Dark, Cedar Light, Cedar Dark, Mono Light, Mono Dark).
+- **Type** uses the text styles `<Style>/Regular|Emphasized`. On web every style follows the brand's fonts: Figtree in Default, Noto Serif JP in EVA, Cormorant Garamond (BIZ UDPMincho for Japanese) in Cedar, Atkinson Hyperlegible Next in Mono, with heavier weights for Large Title and Title 1 to 3 in EVA and Mono (Bold 700; the other styles stay Regular 400). Platform mode `iOS` switches to SF Pro in every brand.
 - **States:** Pressed and Disabled are designed. Hover and Focus are not yet in Figma; implement focus as a 2px `--color-border-focus` outline.
 - **Forced colours** (Windows contrast themes): the browser replaces background colours there, so a state shown only by a background (a thumb, a knob, a dot) disappears. Such parts also get a `@media (forced-colors: active)` style in system colours (`Highlight` for the selection, `GrayText` for Disabled), as native controls are drawn there. Check it in Chromium with forced colours emulated.
 - **Sizes** use size tokens where they exist (icons: `size/icon/*`).
@@ -392,7 +392,7 @@ A surface that groups related content: a summary, a demo, a list, a set of facts
 |---|---|---|
 | Padding | 16, 24 or 0 | `space/inset/default`, `space/inset/comfortable` |
 | Gap between children (web) | 16 | `space/gap/stack` (iOS: the content's own stack sets the spacing) |
-| Corner radius | follows the brand: Default 16, EVA 0, Cedar 12 | `radius/card` |
+| Corner radius | follows the brand: Default and Mono 16, EVA 0, Cedar 12 | `radius/card` |
 | Border (Outlined, Elevated) | 1 | `border/width/thin` |
 | Shadow (Elevated) | small | `shadow/sm` |
 | Width | fills its container | |
@@ -404,7 +404,7 @@ A surface that groups related content: a summary, a demo, a list, a set of facts
 | Outlined | fill `background/primary`, edge `border/primary` | fill `background/secondary`, edge `border/primary` |
 | Elevated | fill `background/primary`, edge `border/primary`, `shadow/sm` | same |
 
-Text on a card uses the foregrounds for that fill (pairing table in [design-system-rules.md](../design-system-rules.md)): `foreground/primary` and `foreground/secondary` work on both `background/primary` and `background/secondary` in all six modes. The edge is decorative and keeps Elevated visible in Dark, where shadows don't show. Pressed (card as one link or button): `background/overlay` over the whole card, as on Secondary and Tertiary buttons.
+Text on a card uses the foregrounds for that fill (pairing table in [design-system-rules.md](../design-system-rules.md)): `foreground/primary` and `foreground/secondary` work on both `background/primary` and `background/secondary` in all eight modes. The edge is decorative and keeps Elevated visible in Dark, where shadows don't show. Pressed (card as one link or button): `background/overlay` over the whole card, as on Secondary and Tertiary buttons.
 
 ### Do
 - Use one style per group of cards.
@@ -506,7 +506,7 @@ A card led by media (an image or a video), with badges, a title, a description, 
 - Horizontal stacks like Vertical when the text would get too narrow: on web when the card is under 440 px wide (a container query, so it follows the card, not the window), on iOS at the accessibility text sizes, as Apple's own rows do.
 - Badge row: 8 between badges and between rows of badges (`spacing/100`).
 - Link row: the label in `Body 2/Emphasized` with a Small `chevron_right` Utility Icon 4 after it (`spacing/50`), centred on the letters. On web that is the middle of the lowercase letters (or of the Japanese characters), because a chevron centred on the line looks too high. In Figma the icon sits in a frame with 3 top padding to match. On iOS the SF Symbol already matches the capitals. The note in `Caption 1/Regular` with its Small `lock` icon 4 before the text (`spacing/50`), 16 after the link (`spacing/200`); the row wraps with 8 between lines.
-- Corner radius: `radius/card` (Default 16, EVA 0, Cedar 12), on the card, or on the media for Plain.
+- Corner radius: `radius/card` (Default and Mono 16, EVA 0, Cedar 12), on the card, or on the media for Plain.
 - Elevated: `shadow/sm`. Elevated and Outlined: 1px `border/primary`.
 
 ### Color tokens
@@ -619,7 +619,7 @@ A link has no padding of its own. When it stands alone (not inside a sentence), 
 | Text and underline | `action/primary` |
 | Focus outline (Web) | `border/focus`, 2px |
 
-`action/primary` is tint with no fill behind it. It passes 4.5:1 against `background/primary` (lowest: Light, 5.0:1) and `background/secondary` (lowest: Light, 4.67:1) in all six modes. Prefer `background/primary`. Do not put a link on a brand or inverted surface.
+`action/primary` is tint with no fill behind it. It passes 4.5:1 against `background/primary` (lowest: Light, 5.0:1) and `background/secondary` (lowest: Light, 4.67:1) in all eight modes. Prefer `background/primary`. Do not put a link on a brand or inverted surface.
 
 ### Do
 - Write the destination, not "Click here": "Read the rebrand story".
@@ -740,7 +740,7 @@ import { IconButton, Input } from '../components'
 `invalid` sets the Error state (`aria-invalid`, red outline); keep `helper` as the error message. `size`: `medium` (40) or `large` (48). Focus is `:focus-within`; Disabled is the native `disabled` attribute. The label is linked with `htmlFor` and the helper with `aria-describedby` automatically; an `aria-describedby` you pass is added after the helper, not instead of it. `ref` reaches the `<input>`.
 
 ### iOS: Input (iOS)
-Apple has a native text field, so there is no DS input on iOS (hard rule: native first). Figma shows the native field instead: component set `Input (iOS)` (node `116:51`) on the `Input` page, copied from Apple's iOS kit and bound to the Tokens library so it follows all six modes, 6 variants, `Platform` mode iOS. It is a bare row: place it in [List Section (iOS)](#list-section-ios), which draws the background, corners, header and footer.
+Apple has a native text field, so there is no DS input on iOS (hard rule: native first). Figma shows the native field instead: component set `Input (iOS)` (node `116:51`) on the `Input` page, copied from Apple's iOS kit and bound to the Tokens library so it follows all eight modes, 6 variants, `Platform` mode iOS. It is a bare row: place it in [List Section (iOS)](#list-section-ios), which draws the background, corners, header and footer.
 
 | Property | Values | Notes |
 |---|---|---|
@@ -810,7 +810,7 @@ An on/off switch for a setting that takes effect immediately. Figma: page `Toggl
 - A native `<input type="checkbox" role="switch">` inside a `<label>`, so screen readers announce a switch that is on or off.
 - Space toggles it.
 - Visible focus ring: `outline: 2px solid var(--color-border-focus)` (not yet in Figma).
-- Track contrast against the surface: both Off (`border/tertiary`) and On (`action/primary`) pass 3:1 in all six modes. Do not use `action/secondary` for the Off track; it is 2.1:1 in Light.
+- Track contrast against the surface: both Off (`border/tertiary`) and On (`action/primary`) pass 3:1 in all eight modes. Do not use `action/secondary` for the Off track; it is 2.1:1 in Light.
 - Forced colours (web): the track and knob are drawn in system colours, an outlined track with the knob on the left for Off and a filled `Highlight` track for On. The iOS Toggle is native and needs nothing.
 
 ### Code mapping
@@ -823,7 +823,7 @@ import { Toggle } from '../components'
 Built on a native checkbox with `role="switch"`, so Off/On is `:checked` and Default/Disabled is `:disabled`; it works in forms and with `onChange`. The label is part of the click target.
 
 ### iOS: Toggle (iOS)
-Apple has a native switch, so there is no DS toggle on iOS (hard rule: native first); Figma shows the system switch, copied from Apple's iOS kit. Apple's green On track is replaced by `action/primary`, the brand control tint, so it follows the theme (brand blue in Default, red in EVA, sand in Cedar). The Off track and the knob are what iOS draws and an app cannot recolor, so they are not DS tokens: `Labels/Tertiary` at 30% and `Grays/White`, both from the iOS System Components file. Figma: page `Toggle`, component set `Toggle (iOS)` (node `117:22`), 4 variants, `Platform` mode iOS.
+Apple has a native switch, so there is no DS toggle on iOS (hard rule: native first); Figma shows the system switch, copied from Apple's iOS kit. Apple's green On track is replaced by `action/primary`, the brand control tint, so it follows the theme (brand blue in Default, red in EVA, sand in Cedar, near-black or gray in Mono). The Off track and the knob are what iOS draws and an app cannot recolor, so they are not DS tokens: `Labels/Tertiary` at 30% and `Grays/White`, both from the iOS System Components file. Figma: page `Toggle`, component set `Toggle (iOS)` (node `117:22`), 4 variants, `Platform` mode iOS.
 
 | Property | Values | Notes |
 |---|---|---|
@@ -968,12 +968,12 @@ Group helper: `foreground/secondary`; in Error `foreground/error`.
 - Don't use a Checkbox for mutually exclusive options (use Radio).
 - Don't use Mixed as a third answer for a single option.
 - Don't rely on color alone for Error; show the message in the helper text.
-- Don't put a foreground on the checked box other than `background/primary`: `action/primary` is a light step in Cedar Dark (white on it is 2.1:1) and in Default Dark and EVA Dark (3.0:1), so white would fail.
+- Don't put a foreground on the checked box other than `background/primary`: `action/primary` is a light step in Cedar Dark and Mono Dark (white on it is 2.1:1) and in Default Dark and EVA Dark (3.0:1), so white would fail.
 
 ### Accessibility
 - Native `<input type="checkbox">` inside a `<label>`; Space toggles it. Mixed sets `indeterminate`, which exposes `aria-checked="mixed"`.
 - Group: `<fieldset>` with a `<legend>`; the helper is linked with `aria-describedby`; Error sets `aria-invalid` on each checkbox (ARIA has no invalid state for a group).
-- Unchecked outline `border/tertiary` and Error outline `border/error` pass 3:1 against the surface in all six modes; checked fill `action/primary` also passes 3:1.
+- Unchecked outline `border/tertiary` and Error outline `border/error` pass 3:1 against the surface in all eight modes; checked fill `action/primary` also passes 3:1.
 - Visible focus ring: `outline: 2px solid var(--color-border-focus)` around the box (not yet in Figma).
 - Forced colours: the box and the mark show in the system text colour; Disabled uses `GrayText`.
 
@@ -1095,7 +1095,7 @@ Group helper: `foreground/secondary`; in Error `foreground/error`.
 ### Accessibility
 - Native `<input type="radio">` elements sharing one `name` inside a `<fieldset>` with a `<legend>`. Tab enters the group at the selected radio; arrow keys move and select; Space selects.
 - Error sets `aria-invalid` on each radio, and `required` sets the native `required` on each radio, so screen readers say it and the browser checks it. ARIA has no required or invalid state for a group, so neither goes on the fieldset. The helper is linked with `aria-describedby`.
-- Unselected ring `border/tertiary` and Error ring `border/error` pass 3:1 against the surface in all six modes; the selected ring and dot use `action/primary`, which also passes 3:1.
+- Unselected ring `border/tertiary` and Error ring `border/error` pass 3:1 against the surface in all eight modes; the selected ring and dot use `action/primary`, which also passes 3:1.
 - Visible focus ring: `outline: 2px solid var(--color-border-focus)` around the circle (not yet in Figma).
 - Forced colours: the ring and the dot are drawn in system colours, `Highlight` for the selected ring and dot and `GrayText` for Disabled.
 
@@ -1211,7 +1211,7 @@ Picks one of 2 to 5 short options that switch a view or a setting right away. Fi
 
 ### Accessibility
 - Native `<input type="radio">` elements sharing one `name` inside `role="radiogroup"` with `aria-label`. Tab enters at the selected option; arrow keys move and select, skipping disabled options.
-- Text pairs pass 4.5:1 in all six modes: `foreground/primary` on `background/primary`, `foreground/secondary` on `background/secondary`.
+- Text pairs pass 4.5:1 in all eight modes: `foreground/primary` on `background/primary`, `foreground/secondary` on `background/secondary`.
 - Selection is shown by the thumb and the label color together, not color alone.
 - Visible focus ring: `outline: 2px solid var(--color-border-focus)` around the focused segment (not yet in Figma). With reduced motion the thumb moves without animating.
 - Forced colours: the track gets an outline, and the thumb and the selected label use `Highlight` and `HighlightText`.
@@ -1329,7 +1329,7 @@ Apple has a native disclosure group, so there is no custom accordion on iOS (nat
 | Part | Value / token |
 |---|---|
 | Header | height 52 with the separator, padding 16 horizontal (`spacing/200`); label `Body 1/Regular`, `foreground/primary` |
-| Chevron | SF Symbol glyph in `Body 2/Emphasized` (15 pt Semibold), `action/secondary`; `foreground/disabled` when Disabled. `action/secondary` is 2.1:1 against `background/primary` in Light (4.2 Dark, 2.0 EVA Light, 5.8 EVA Dark, 10.4 Cedar Light, 5.8 Cedar Dark), below the 3:1 used for UI icons. Reviewed with an accessibility specialist and accepted. In SwiftUI this is the one thing the style changes, because the system chevron cannot be recolored |
+| Chevron | SF Symbol glyph in `Body 2/Emphasized` (15 pt Semibold), `action/secondary`; `foreground/disabled` when Disabled. `action/secondary` is 2.1:1 against `background/primary` in Light (4.2 Dark, 2.0 EVA Light, 5.8 EVA Dark, 10.4 Cedar Light, 5.8 Cedar Dark, 2.1 Mono Light, 4.2 Mono Dark), below the 3:1 used for UI icons. Reviewed with an accessibility specialist and accepted. In SwiftUI this is the one thing the style changes, because the system chevron cannot be recolored |
 | Content | text row aligned with the label (16 padding), no top padding, `spacing/150` bottom padding, `Body 2/Regular`, `foreground/secondary` |
 | Separator | 1 (`border/width/thin`), inset 16, `border/primary` |
 
@@ -1373,7 +1373,7 @@ A dialog on top of the page that asks for a short decision or a small focused ta
 | Padding and gaps | 24 (16 under 480px) | `spacing/300` (`--spacing-xl`; `--spacing-lg` on a phone) |
 | Title to description | 8 | `spacing/100` |
 | Between actions | 12 | `spacing/150` |
-| Corners | follow the brand: Default 16, EVA 0, Cedar 12 | `radius/dialog` |
+| Corners | follow the brand: Default and Mono 16, EVA 0, Cedar 12 | `radius/dialog` |
 | Shadow | large | `shadow/lg` |
 
 On a phone (480px or narrower) the actions share the row equally. A field in the content slot fills the modal's width.
@@ -1387,7 +1387,7 @@ On a phone (480px or narrower) the actions share the row equally. A field in the
 | Description | `foreground/secondary` |
 | Backdrop (code only) | `background/scrim`: `alpha/black/40` in Light modes, `alpha/black/60` in Dark modes |
 
-Title and description pass 4.5:1 on `background/primary` in all six modes (the pairing table). Nothing is drawn on `background/scrim`; it only dims the page. It is not `background/overlay`, which is the pressed fill of Secondary and Tertiary controls.
+Title and description pass 4.5:1 on `background/primary` in all eight modes (the pairing table). Nothing is drawn on `background/scrim`; it only dims the page. It is not `background/overlay`, which is the pressed fill of Secondary and Tertiary controls.
 
 ### Do
 - Write the title as the decision ("Discard this draft?") and label buttons with the action ("Discard"), not "OK".
@@ -1486,7 +1486,7 @@ A bare row (label above value, SF Pro through the `Platform` mode iOS) for the R
 | Details | `foreground/primary` |
 | Hairline (Rows) | `border/primary` |
 
-Both pass 4.5:1 on `background/primary` and `background/secondary` in all six modes, so a list can sit on the page or on a [Card](#card).
+Both pass 4.5:1 on `background/primary` and `background/secondary` in all eight modes, so a list can sit on the page or on a [Card](#card).
 
 ### Do
 - Keep terms short and consistent ("Role", "Company", "Dates").
@@ -1501,7 +1501,7 @@ Both pass 4.5:1 on `background/primary` and `background/secondary` in all six mo
 ### Accessibility
 - Web: a real `<dl>` with each pair in a `<div>` (valid HTML), so screen readers announce terms and their values.
 - iOS: each `LabeledContent` reads as one element ("Role, Lead designer"), and the text scales with Dynamic Type.
-- Term and details pass 4.5:1 on `background/primary` and `background/secondary` in all six modes.
+- Term and details pass 4.5:1 on `background/primary` and `background/secondary` in all eight modes.
 
 ### Code mapping
 Source: `web/src/components/DescriptionList`.
@@ -1587,7 +1587,7 @@ An ordered list of moments on a vertical line: experience, milestones, release h
 | Title | `foreground/primary` |
 | Description | `foreground/secondary` |
 | Marker | fill `background/primary`, ring `border/brand` |
-| Marker, filled | `action/primary` (4.6:1 or better against `background/primary` and `background/secondary` in all six modes) |
+| Marker, filled | `action/primary` (4.6:1 or better against `background/primary` and `background/secondary` in all eight modes) |
 | Line | `border/primary` |
 | Fill | `action/primary` |
 

@@ -17,7 +17,7 @@ export const dsComponentIconNames = ['chevron_right', 'close', 'expand_more'] as
 
 const GOOGLE_FONTS = 'https://fonts.googleapis.com/css2'
 
-/** Figtree, the Default brand's text font (Regular 400 and Emphasized 600). EVA and Cedar load theirs with `loadDisplayFont`. */
+/** Figtree, the Default brand's text font (Regular 400 and Emphasized 600). EVA, Cedar and Mono load theirs with `loadDisplayFont`. */
 export const textFontHref = `${GOOGLE_FONTS}?family=Figtree:wght@400;600&display=swap`
 
 /**

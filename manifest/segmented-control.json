@@ -214,7 +214,7 @@
   ],
   "accessibility": [
     "Native `<input type=\"radio\">` elements sharing one `name` inside `role=\"radiogroup\"` with `aria-label`. Tab enters at the selected option; arrow keys move and select, skipping disabled options.",
-    "Text pairs pass 4.5:1 in all six modes: `foreground/primary` on `background/primary`, `foreground/secondary` on `background/secondary`.",
+    "Text pairs pass 4.5:1 in all eight modes: `foreground/primary` on `background/primary`, `foreground/secondary` on `background/secondary`.",
     "Selection is shown by the thumb and the label color together, not color alone.",
     "Visible focus ring: `outline: 2px solid var(--color-border-focus)` around the focused segment (not yet in Figma). With reduced motion the thumb moves without animating.",
     "Forced colours: the track gets an outline, and the thumb and the selected label use `Highlight` and `HighlightText`.",

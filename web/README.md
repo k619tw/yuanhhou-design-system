@@ -35,7 +35,7 @@ applyTheme() // once when the app starts; or applyTheme('eva'), applyTheme('ceda
 
 <Button variant="primary">Save</Button>
 ```
-`applyTheme` sets the brand and follows the device's Light or Dark setting, like `.dsTheme(_:)` on iOS. To force one mode, set `data-theme` on `<html>` instead: `light`, `dark`, `eva-light`, `eva-dark`, `cedar-light`, `cedar-dark`.
+`applyTheme` sets the brand and follows the device's Light or Dark setting, like `.dsTheme(_:)` on iOS. To force one mode, set `data-theme` on `<html>` instead: `light`, `dark`, `eva-light`, `eva-dark`, `cedar-light`, `cedar-dark`, `mono-light`, `mono-dark`.
 
 React 19 is a peer dependency.
 
@@ -45,7 +45,7 @@ React 19 is a peer dependency.
 - **At runtime:** add a `<link rel="stylesheet">` for each of `fontHrefs()` when the app starts, as the demo does.
 - **Simplest:** `import '@yuanhhou/ds/fonts.css'` after `style.css`. It is the same two fonts through `@import`, so it is slower to first paint.
 
- EVA and Cedar use their own fonts for all text, headings included (Noto Serif JP; Cormorant Garamond with BIZ UDPMincho for Japanese): `applyTheme('eva')` loads them, and if you set `data-theme` yourself, call `loadDisplayFont('eva')` too. Only that brand's fonts load. The heading styles (bare `h1` to `h3` and `.text-large-title`, `.text-title-1` to `-3`) set `--typography-font-family-display`; body text and the other classes set `--typography-font-family`, and the weights per style follow the brand too. Any element with `data-theme` re-applies its theme's text font. An area drawn in another font (a mock of another product) sets both variables on its container.
+ EVA, Cedar and Mono use their own fonts for all text, headings included (Noto Serif JP; Cormorant Garamond with BIZ UDPMincho for Japanese; Atkinson Hyperlegible Next, with the system font for Japanese): `applyTheme('eva')` loads them, and if you set `data-theme` yourself, call `loadDisplayFont('eva')` too. Only that brand's fonts load. The heading styles (bare `h1` to `h3` and `.text-large-title`, `.text-title-1` to `-3`) set `--typography-font-family-display`; body text and the other classes set `--typography-font-family`, and the weights per style follow the brand too. Any element with `data-theme` re-applies its theme's text font. An area drawn in another font (a mock of another product) sets both variables on its container.
 
 ### Trying kit changes before they are published
 Install a packed file: `npm pack` in `web/` builds `lib/` and writes `yuanhhou-ds-<version>.tgz`, then run `npm install path/to/that.tgz` in the app. Or run `npm run build:lib` and then `npm install --install-links ../path/to/web`, which copies the package. Repeat either after each kit change.

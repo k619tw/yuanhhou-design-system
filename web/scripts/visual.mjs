@@ -1,7 +1,7 @@
 /* Visual regression for the web components, in every theme.
  *
- * Every page of the demo catalog (the four foundations and every component page) is shot in the six modes (Blue, EVA
- * and Cedar, each Light and Dark), and two builds are compared pixel by pixel. On a pull request the two builds are the
+ * Every page of the demo catalog (the four foundations and every component page) is shot in the eight modes (Blue, EVA,
+ * Cedar and Mono, each Light and Dark), and two builds are compared pixel by pixel. On a pull request the two builds are the
  * base branch and the pull request, built and shot on the same runner, so fonts and rendering match and no screenshot
  * is ever stored in git (.github/workflows/visual.yml).
  *
@@ -31,6 +31,8 @@ export const MODES = [
   { id: 'eva-dark', theme: 'eva', appearance: 'dark', name: 'EVA Dark' },
   { id: 'cedar-light', theme: 'cedar', appearance: 'light', name: 'Cedar Light' },
   { id: 'cedar-dark', theme: 'cedar', appearance: 'dark', name: 'Cedar Dark' },
+  { id: 'mono-light', theme: 'mono', appearance: 'light', name: 'Mono Light' },
+  { id: 'mono-dark', theme: 'mono', appearance: 'dark', name: 'Mono Dark' },
 ]
 const VIEWPORT = { width: 1024, height: 768 }
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.json': 'application/json' }

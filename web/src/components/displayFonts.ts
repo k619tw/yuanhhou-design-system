@@ -10,6 +10,7 @@ import type { ThemeBrand } from './theme'
 export const displayFontHref: Partial<Record<ThemeBrand, string>> = {
   eva: 'https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&display=swap',
   cedar: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=BIZ+UDPMincho:wght@400;700&display=swap',
+  mono: 'https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap',
 }
 
 /**

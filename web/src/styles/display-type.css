@@ -256,3 +256,65 @@
   --typography-title-3-weight-regular: 400;
   --typography-title-3-weight-emphasized: 400;
 }
+
+[data-theme='mono-light'] {
+  --typography-font-family: 'Atkinson Hyperlegible Next', var(--typography-font-family-system);
+  --typography-text-weight-regular: 400;
+  --typography-text-weight-emphasized: 700;
+  --typography-headline-weight-regular: 400;
+  --typography-headline-weight-emphasized: 700;
+  --typography-body-1-weight-regular: 400;
+  --typography-body-1-weight-emphasized: 700;
+  --typography-body-2-weight-regular: 400;
+  --typography-body-2-weight-emphasized: 700;
+  --typography-button-1-weight-regular: 400;
+  --typography-button-1-weight-emphasized: 700;
+  --typography-button-2-weight-regular: 400;
+  --typography-button-2-weight-emphasized: 700;
+  --typography-caption-1-weight-regular: 400;
+  --typography-caption-1-weight-emphasized: 700;
+  --typography-caption-2-weight-regular: 400;
+  --typography-caption-2-weight-emphasized: 700;
+  --typography-font-family-display: 'Atkinson Hyperlegible Next', var(--typography-font-family-system);
+  --typography-display-weight-regular: 700;
+  --typography-display-weight-emphasized: 800;
+  --typography-large-title-weight-regular: 700;
+  --typography-large-title-weight-emphasized: 800;
+  --typography-title-1-weight-regular: 700;
+  --typography-title-1-weight-emphasized: 800;
+  --typography-title-2-weight-regular: 700;
+  --typography-title-2-weight-emphasized: 800;
+  --typography-title-3-weight-regular: 700;
+  --typography-title-3-weight-emphasized: 800;
+}
+
+[data-theme='mono-dark'] {
+  --typography-font-family: 'Atkinson Hyperlegible Next', var(--typography-font-family-system);
+  --typography-text-weight-regular: 400;
+  --typography-text-weight-emphasized: 700;
+  --typography-headline-weight-regular: 400;
+  --typography-headline-weight-emphasized: 700;
+  --typography-body-1-weight-regular: 400;
+  --typography-body-1-weight-emphasized: 700;
+  --typography-body-2-weight-regular: 400;
+  --typography-body-2-weight-emphasized: 700;
+  --typography-button-1-weight-regular: 400;
+  --typography-button-1-weight-emphasized: 700;
+  --typography-button-2-weight-regular: 400;
+  --typography-button-2-weight-emphasized: 700;
+  --typography-caption-1-weight-regular: 400;
+  --typography-caption-1-weight-emphasized: 700;
+  --typography-caption-2-weight-regular: 400;
+  --typography-caption-2-weight-emphasized: 700;
+  --typography-font-family-display: 'Atkinson Hyperlegible Next', var(--typography-font-family-system);
+  --typography-display-weight-regular: 700;
+  --typography-display-weight-emphasized: 800;
+  --typography-large-title-weight-regular: 700;
+  --typography-large-title-weight-emphasized: 800;
+  --typography-title-1-weight-regular: 700;
+  --typography-title-1-weight-emphasized: 800;
+  --typography-title-2-weight-regular: 700;
+  --typography-title-2-weight-emphasized: 800;
+  --typography-title-3-weight-regular: 700;
+  --typography-title-3-weight-emphasized: 800;
+}

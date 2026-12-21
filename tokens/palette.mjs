@@ -9,7 +9,7 @@
 //   Light: subtler 100, subtle 200, bolder 500, text 600, bolder text 700, border 500
 //   Dark:  subtler 900, subtle 800, bolder 400, text 300, bolder text 200, border 400
 //
-//   node tokens/palette.mjs           print the palette and the WCAG AA audit of tokens/colors.json (all six modes)
+//   node tokens/palette.mjs           print the palette and the WCAG AA audit of tokens/colors.json (every mode)
 //   node tokens/palette.mjs --write   rewrite the colour primitives in primitives.css and DSPrimitive.swift
 //   node tokens/palette.mjs --check   exit 1 when those files are out of date or any audited pair fails
 //
@@ -182,7 +182,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   }
   if (!write && !check) for (const [hue, ramp] of Object.entries(ramps)) console.log(hue.padEnd(8), Object.values(ramp).join(' '))
   const { count, failures } = audit()
-  console.log(`\nWCAG AA audit of tokens/colors.json: ${count - failures.length} of ${count} pairs pass in all six modes.`)
+  console.log(`\nWCAG AA audit of tokens/colors.json: ${count - failures.length} of ${count} pairs pass in all ${JSON.parse(readFileSync(join(root, 'tokens/colors.json'), 'utf8')).modes.length} modes.`)
   for (const f of failures) console.log(`  FAIL ${f}`)
   if (check && (stale || failures.length)) process.exit(1)
 }

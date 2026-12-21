@@ -15,7 +15,7 @@ No single file is the source of truth: the person making the change is, and desi
 ```mermaid
 flowchart LR
   subgraph Figma["Figma"]
-    T["Tokens library<br/>01 Primitives: one palette, 11 hues<br/>02 Semantics: colors + brand corners, 6 modes"]
+    T["Tokens library<br/>01 Primitives: one palette, 11 hues<br/>02 Semantics: colors + brand corners, 8 modes"]
     C["DS - Components<br/>components + doc frames"]
     S["iOS System Components<br/>native iOS controls, brand applied"]
   end
@@ -96,7 +96,7 @@ flowchart TD
   V --> OK{"All clean?"}
   OK -- no --> AP
   OK -- yes --> REP["6. Report<br/>what changed, what was not verified"]
-  REP --> PR["Pull request, visual changes listed<br/>Checks run in CI: tokens, contrast,<br/>rule checks, web build and lint<br/>Visual: every page in 6 modes vs main<br/>Figma parity report"]
+  REP --> PR["Pull request, visual changes listed<br/>Checks run in CI: tokens, contrast,<br/>rule checks, web build and lint<br/>Visual: every page in 8 modes vs main<br/>Figma parity report"]
   PR --> M["Merge to main<br/>once the checks pass"]
   M --> REL["/release<br/>Tokens library published? check-published.mjs<br/>version · CHANGELOG.md · Figma Release Note<br/>test in an outside app · push to main<br/>GitHub Actions: tag vX.Y.Z, GitHub release, npm<br/>DS - Components library: you publish"]
   REL --> AD["Adopt<br/>portfolio pull request: new @yuanhhou/ds + YuanhhouDSKit pin<br/>its checks · merge deploys yuanhhou.com · live check<br/>re-sync Claude Design · Figma Live page"]

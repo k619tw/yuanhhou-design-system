@@ -1,8 +1,8 @@
 import SwiftUI
 
-/// The six Figma color modes of the Tokens library: each brand in Light and Dark.
+/// The eight Figma color modes of the Tokens library: each brand in Light and Dark.
 public nonisolated enum DSThemeMode: String, CaseIterable, Sendable {
-    case light, dark, evaLight, evaDark, cedarLight, cedarDark
+    case light, dark, evaLight, evaDark, cedarLight, cedarDark, monoLight, monoDark
 
     @available(*, deprecated, renamed: "cedarLight")
     public static let heritageLuxuryLight = DSThemeMode.cedarLight
@@ -18,6 +18,9 @@ public nonisolated enum DSTheme: String, CaseIterable, Identifiable, Sendable {
     case eva
     // The raw value stays "heritageLuxury" so settings saved before the rename still load.
     case cedar = "heritageLuxury"
+    /// Near-black on white in Light, near-white on black in Dark. On web it also sets Atkinson Hyperlegible Next;
+    /// iOS keeps the system font, as in every brand.
+    case mono
 
     /// The Default brand was named `.system`, which read like the device setting.
     @available(*, deprecated, renamed: "default")
@@ -38,6 +41,7 @@ public nonisolated enum DSTheme: String, CaseIterable, Identifiable, Sendable {
         case .default: "Default"
         case .eva: "EVA"
         case .cedar: "Cedar"
+        case .mono: "Mono"
         }
     }
 
@@ -47,6 +51,7 @@ public nonisolated enum DSTheme: String, CaseIterable, Identifiable, Sendable {
         case .default: return dark ? .dark : .light
         case .eva: return dark ? .evaDark : .evaLight
         case .cedar: return dark ? .cedarDark : .cedarLight
+        case .mono: return dark ? .monoDark : .monoLight
         }
     }
 }

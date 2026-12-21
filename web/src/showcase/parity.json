@@ -1,5 +1,5 @@
 {
-  "about": "Figma-vs-web parity cases: each case is one Figma variant and the same component in React, drawn in the six modes. The Figma side lives on the Parity page of DS - Components (built from this file by scripts/figma-parity.mjs setup); the node ids it returns are in parity-figma.json. Keep labels short and identical on both sides.",
+  "about": "Figma-vs-web parity cases: each case is one Figma variant and the same component in React, drawn in the eight modes. The Figma side lives on the Parity page of DS - Components (built from this file by scripts/figma-parity.mjs setup); the node ids it returns are in parity-figma.json. Keep labels short and identical on both sides.",
   "figmaFile": "GLymoPHNnAmM4irCifF2Ei",
   "sets": {"Button": "4:94", "Icon Button": "15:99", "Badge": "75:191", "Toggle (Web)": "18:167", "Checkbox (Web)": "82:36", "Radio (Web)": "82:59"},
   "cases": [

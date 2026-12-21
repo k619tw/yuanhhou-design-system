@@ -1,5 +1,5 @@
 /* No web fonts here: an @import in a style sheet holds back the first paint, and the whole icon font is 1.4 MB. Apps put
-   the font links in their HTML (fontHrefs() in fonts.ts, or fonts.css). The EVA and Cedar fonts (text and headings)
+   the font links in their HTML (fontHrefs() in fonts.ts, or fonts.css). The EVA, Cedar and Mono fonts (text and headings)
    load only with their theme: applyTheme() or loadDisplayFont() adds them (displayFonts.ts). */
 @import './reset.css';
 @import './primitives.css';

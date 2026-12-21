@@ -21,7 +21,7 @@ import { MODES, diffImages, launch, openInMode, serve } from './visual.mjs'
 
 const web = resolve(import.meta.dirname, '..')
 const parity = JSON.parse(readFileSync(join(web, 'src/showcase/parity.json'), 'utf8'))
-const FIGMA_MODE = { light: 'Light', dark: 'Dark', 'eva-light': 'EVA Light', 'eva-dark': 'EVA Dark', 'cedar-light': 'Cedar Light', 'cedar-dark': 'Cedar Dark' }
+const FIGMA_MODE = { light: 'Light', dark: 'Dark', 'eva-light': 'EVA Light', 'eva-dark': 'EVA Dark', 'cedar-light': 'Cedar Light', 'cedar-dark': 'Cedar Dark', 'mono-light': 'Mono Light', 'mono-dark': 'Mono Dark' }
 // A case is flagged when its size differs by more than this (CSS px) or more than this share of its pixels differ.
 const SIZE_TOLERANCE = 1
 const PIXEL_TOLERANCE = 0.1
@@ -45,7 +45,7 @@ const local = await figma.variables.getLocalVariableCollectionsAsync()
 const platform = local.find((c) => c.name === 'Platform')
 const density = local.find((c) => c.name === 'Density')
 // Every theme's fonts, so instances can change mode and labels can change.
-const families = ['Figtree', 'Noto Serif JP', 'Cormorant Garamond', 'BIZ UDPMincho', 'Inter']
+const families = ['Figtree', 'Noto Serif JP', 'Cormorant Garamond', 'BIZ UDPMincho', 'Atkinson Hyperlegible Next', 'Inter']
 const fonts = (await figma.listAvailableFontsAsync()).filter((f) => families.includes(f.fontName.family))
 await Promise.all(fonts.map((f) => figma.loadFontAsync(f.fontName)))
 const fill = () => [figma.variables.setBoundVariableForPaint({ type: 'SOLID', color: { r: 1, g: 1, b: 1 } }, 'color', bg)]

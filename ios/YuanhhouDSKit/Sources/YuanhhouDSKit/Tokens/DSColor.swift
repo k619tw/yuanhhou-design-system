@@ -17,14 +17,17 @@ public nonisolated struct DSColor: ShapeStyle, Hashable, Sendable, Identifiable 
     public let evaDark: String
     public let cedarLight: String
     public let cedarDark: String
-    /// The six values parsed once, when the token is first used, so resolving a color never parses hex.
+    public let monoLight: String
+    public let monoDark: String
+    /// The eight values parsed once, when the token is first used, so resolving a color never parses hex.
     private let values: [DSColorValue]
 
     public var id: String { name }
 
+    /// `monoLight` and `monoDark` default to `light` and `dark`, so tokens made before Mono (2.1.0) still compile.
     public init(
         _ name: String, light: String, dark: String, evaLight: String, evaDark: String,
-        cedarLight: String, cedarDark: String
+        cedarLight: String, cedarDark: String, monoLight: String? = nil, monoDark: String? = nil
     ) {
         self.name = name
         self.light = light
@@ -33,7 +36,10 @@ public nonisolated struct DSColor: ShapeStyle, Hashable, Sendable, Identifiable 
         self.evaDark = evaDark
         self.cedarLight = cedarLight
         self.cedarDark = cedarDark
-        values = [light, dark, evaLight, evaDark, cedarLight, cedarDark].map(DSColorValue.init(hex:))
+        self.monoLight = monoLight ?? light
+        self.monoDark = monoDark ?? dark
+        values = [light, dark, evaLight, evaDark, cedarLight, cedarDark, self.monoLight, self.monoDark]
+            .map(DSColorValue.init(hex:))
     }
 
     public func resolve(in environment: EnvironmentValues) -> Color {
@@ -49,6 +55,8 @@ public nonisolated struct DSColor: ShapeStyle, Hashable, Sendable, Identifiable 
         case .evaDark: evaDark
         case .cedarLight: cedarLight
         case .cedarDark: cedarDark
+        case .monoLight: monoLight
+        case .monoDark: monoDark
         }
     }
 
@@ -106,6 +114,8 @@ nonisolated extension DSThemeMode {
         case .evaDark: 3
         case .cedarLight: 4
         case .cedarDark: 5
+        case .monoLight: 6
+        case .monoDark: 7
         }
     }
 }

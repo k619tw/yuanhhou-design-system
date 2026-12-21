@@ -327,12 +327,12 @@
     "Don't use a Checkbox for mutually exclusive options (use Radio).",
     "Don't use Mixed as a third answer for a single option.",
     "Don't rely on color alone for Error; show the message in the helper text.",
-    "Don't put a foreground on the checked box other than `background/primary`: `action/primary` is a light step in Cedar Dark (white on it is 2.1:1) and in Default Dark and EVA Dark (3.0:1), so white would fail."
+    "Don't put a foreground on the checked box other than `background/primary`: `action/primary` is a light step in Cedar Dark and Mono Dark (white on it is 2.1:1) and in Default Dark and EVA Dark (3.0:1), so white would fail."
   ],
   "accessibility": [
     "Native `<input type=\"checkbox\">` inside a `<label>`; Space toggles it. Mixed sets `indeterminate`, which exposes `aria-checked=\"mixed\"`.",
     "Group: `<fieldset>` with a `<legend>`; the helper is linked with `aria-describedby`; Error sets `aria-invalid` on each checkbox (ARIA has no invalid state for a group).",
-    "Unchecked outline `border/tertiary` and Error outline `border/error` pass 3:1 against the surface in all six modes; checked fill `action/primary` also passes 3:1.",
+    "Unchecked outline `border/tertiary` and Error outline `border/error` pass 3:1 against the surface in all eight modes; checked fill `action/primary` also passes 3:1.",
     "Visible focus ring: `outline: 2px solid var(--color-border-focus)` around the box (not yet in Figma).",
     "Forced colours: the box and the mark show in the system text colour; Disabled uses `GrayText`."
   ]

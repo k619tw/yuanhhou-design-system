@@ -180,6 +180,6 @@
   "accessibility": [
     "Web: a real `<dl>` with each pair in a `<div>` (valid HTML), so screen readers announce terms and their values.",
     "iOS: each `LabeledContent` reads as one element (\"Role, Lead designer\"), and the text scales with Dynamic Type.",
-    "Term and details pass 4.5:1 on `background/primary` and `background/secondary` in all six modes."
+    "Term and details pass 4.5:1 on `background/primary` and `background/secondary` in all eight modes."
   ]
 }

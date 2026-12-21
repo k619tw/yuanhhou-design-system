@@ -1,4 +1,4 @@
-# Visual: every web component page, in all six modes (Blue, EVA and Cedar, each Light and Dark), compared pixel by pixel
+# Visual: every web component page, in all eight modes (Blue, EVA, Cedar and Mono, each Light and Dark), compared pixel by pixel
 # between the base branch and the pull request.
 #
 # Both builds are made and shot on this runner, so fonts and rendering match and no screenshot is stored in git.
@@ -59,11 +59,11 @@ jobs:
         working-directory: web
         run: npx playwright install --with-deps chromium
 
-      - name: Accessibility (axe on every page, six modes)
+      - name: Accessibility (axe on every page, eight modes)
         working-directory: web
         run: node scripts/a11y.mjs dist
 
-      - name: Shoot both builds in the six modes
+      - name: Shoot both builds in the eight modes
         working-directory: web
         run: |
           node scripts/visual.mjs shoot ../../base/web/dist ../.visual/before

@@ -172,7 +172,7 @@
     "A native `<input type=\"checkbox\" role=\"switch\">` inside a `<label>`, so screen readers announce a switch that is on or off.",
     "Space toggles it.",
     "Visible focus ring: `outline: 2px solid var(--color-border-focus)` (not yet in Figma).",
-    "Track contrast against the surface: both Off (`border/tertiary`) and On (`action/primary`) pass 3:1 in all six modes. Do not use `action/secondary` for the Off track; it is 2.1:1 in Light.",
+    "Track contrast against the surface: both Off (`border/tertiary`) and On (`action/primary`) pass 3:1 in all eight modes. Do not use `action/secondary` for the Off track; it is 2.1:1 in Light.",
     "Forced colours (web): the track and knob are drawn in system colours, an outlined track with the knob on the left for Off and a filled `Highlight` track for On. The iOS Toggle is native and needs nothing."
   ]
 }

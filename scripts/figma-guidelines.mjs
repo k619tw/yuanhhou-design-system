@@ -106,7 +106,7 @@ files['README.md'] = `# yuanhhou design system: guidelines for DS - Components
 
 These files are generated from the docs in the design system repository (${REPO.replace('/blob/main/', '')}) by \`scripts/figma-guidelines.mjs\`. Do not edit them in Figma: change the repository docs and upload them again.
 
-One design system, drawn in Figma and built twice: React (\`@yuanhhou/ds\`) and SwiftUI (\`YuanhhouDSKit\`, iOS 17 or later). Colors come from the Tokens library, collection \`02 Semantics\`, in six modes: Light, Dark, EVA Light, EVA Dark, Cedar Light and Cedar Dark.
+One design system, drawn in Figma and built twice: React (\`@yuanhhou/ds\`) and SwiftUI (\`YuanhhouDSKit\`, iOS 17 or later). Colors come from the Tokens library, collection \`02 Semantics\`, in eight modes: Light, Dark, EVA Light, EVA Dark, Cedar Light, Cedar Dark, Mono Light and Mono Dark.
 
 ## Files
 - \`design-system-rules.md\`: token layers, color pairing, icons, building in Figma and the native-first rule. Read it first.
