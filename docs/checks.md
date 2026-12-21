@@ -29,6 +29,7 @@ These run the built demo in a browser instead of reading code. None stores a scr
 
 ## Before a release
 - **The Tokens library is published.** Figma has no API to publish a library, so publishing stays a click, but it can be checked: run `tokens/export-published.js` with `use_figma` on DS - Components, save the result as `tokens/.published.json` (ignored by git), then `node tokens/check-published.mjs`. It fails, naming each token and mode, when `colors.json` and what apps get from the published library differ. `/release` runs it in its preflight.
+- **Claude Design holds the release.** `node scripts/check-claude-design.mjs` fails when `claude-design/synced.json` names another version than `web/package.json`, or another `tokens/colors.json` than the repository's. `/release` re-syncs Claude Design and records it before the push, and the release workflow runs the check before it tags and publishes a new version, so a release cannot skip the sync. Pull requests do not run it.
 - **iOS builds and tests on a Mac.** `xcodebuild` for `ios/` and `xcodebuild test` in `ios/YuanhhouDSKit/` (the token contrast, icon, string and version tests). The cloud and Linux CI cannot run them.
 
 ## Checks a person makes

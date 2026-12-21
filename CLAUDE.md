@@ -16,6 +16,7 @@ One design system, in Figma and implemented twice: React in `web/` and SwiftUI i
 | iOS usage | `docs/ios.md` |
 | What is missing or accepted | `docs/known-gaps.md`: read it before calling something a bug |
 | Machine checks for repeat mistakes | `docs/checks.md`: a mistake made twice becomes a check |
+| The copy in Claude Design | `claude-design/`: how to re-sync it, and `synced.json`, the version it holds |
 
 ## Packages
 - Web: `@yuanhhou/ds` from `web/`, public on npm. A plain folder install crashes hook components in production builds; see `web/README.md`.
@@ -44,4 +45,4 @@ The main session is the GM of Design and can hand work to the subagents in `.cla
 When the workflow changes, update `docs/workflow.md` and the Figma file `IJKMYKXRddNKjFwY9yWYAv` (frame `4:2`).
 
 ## Releases
-`/release [major|minor|patch]` (`.claude/skills/release`) cuts one version for both packages and the Figma libraries. Pushing the release commit to `main` publishes it: the GitHub Actions workflow `.github/workflows/release.yml` tags `vX.Y.Z`, creates the GitHub release and publishes `@yuanhhou/ds` to npm. "Publish" or "release" from the user is the go-ahead to push to `main`; otherwise ask first.
+`/release [major|minor|patch]` (`.claude/skills/release`) cuts one version for both packages and the Figma libraries, and re-syncs Claude Design (`claude-design/README.md`). Pushing the release commit to `main` publishes it: the GitHub Actions workflow `.github/workflows/release.yml` tags `vX.Y.Z`, creates the GitHub release and publishes `@yuanhhou/ds` to npm. "Publish" or "release" from the user is the go-ahead to push to `main`; otherwise ask first.
