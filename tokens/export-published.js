@@ -4,7 +4,7 @@
 // Run it with the Figma MCP `use_figma` tool on DS - Components (GLymoPHNnAmM4irCifF2Ei), save the returned JSON as
 // tokens/.published.json (ignored by git), then run `node tokens/check-published.mjs`: it fails when colors.json and
 // the published library disagree, which means the Tokens library was not published after the last change.
-const order = ['Light', 'Dark', 'EVA Light', 'EVA Dark', 'Cedar Light', 'Cedar Dark']
+const order = ['Light', 'Dark', 'EVA Light', 'EVA Dark', 'Cedar Light', 'Cedar Dark', 'Mono Light', 'Mono Dark']
 const library = await figma.teamLibrary.getAvailableLibraryVariableCollectionsAsync()
 const find = (name) => {
   const c = library.find((x) => x.name === name && x.libraryName === 'DS - Design Tokens')

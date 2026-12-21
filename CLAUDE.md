@@ -16,6 +16,7 @@ One design system, in Figma and implemented twice: React in `web/` and SwiftUI i
 | iOS usage | `docs/ios.md` |
 | What is missing or accepted | `docs/known-gaps.md`: read it before calling something a bug |
 | Machine checks for repeat mistakes | `docs/checks.md`: a mistake made twice becomes a check |
+| The copy in Claude Design | `claude-design/`: how to re-sync it, and `synced.json`, the version it holds |
 
 ## Packages
 - Web: `@yuanhhou/ds` from `web/`, public on npm. A plain folder install crashes hook components in production builds; see `web/README.md`.
@@ -36,7 +37,7 @@ Use `/sync-component <Component|tokens> [figma|code]` (`.claude/skills/sync-comp
 2. Apply to both platforms and, for a code-first change, to the Figma component.
 3. Update `docs/components.md`, `design-system-rules.md` and `docs/ios.md` as needed, and the `Component documentation` frame.
 4. Sweep every markdown file and every component page's frame for the old wording. The change is not done until the sweep is clean.
-5. Validate: `node tokens/generate.mjs --check` and `node tokens/palette.mjs --check`; the rule checks `node scripts/check-docs.mjs`, `check-native-first.mjs`, `check-strings.mjs` and `manifest.mjs --check` (what each catches: `docs/checks.md`; CI runs them all on every pull request); `npm run build`, `build:lib` and `lint` in `web/`; `xcodebuild` for `ios/` and `xcodebuild test` in `ios/YuanhhouDSKit/`; check visual changes in the browser and the simulator. The pull request lists the demo pages it changes under `## Visual changes`: the Visual workflow compares every page in the six modes with `main` and fails on a changed page that is not listed. The Figma parity report compares components with their Figma variants (`docs/checks.md`).
+5. Validate: `node tokens/generate.mjs --check` and `node tokens/palette.mjs --check`; the rule checks `node scripts/check-docs.mjs`, `check-native-first.mjs`, `check-strings.mjs` and `manifest.mjs --check` (what each catches: `docs/checks.md`; CI runs them all on every pull request); `npm run build`, `build:lib` and `lint` in `web/`; `xcodebuild` for `ios/` and `xcodebuild test` in `ios/YuanhhouDSKit/`; check visual changes in the browser and the simulator. The pull request lists the demo pages it changes under `## Visual changes`: the Visual workflow compares every page in the eight modes with `main` and fails on a changed page that is not listed. The Figma parity report compares components with their Figma variants (`docs/checks.md`).
 
 ## Team
 The main session is the GM of Design and can hand work to the subagents in `.claude/agents/`: content designer, web engineer, DS designer (Figma), iOS engineer, GM assistant (checks everything: native-first verdict before building, then that web, iOS, content, Figma and docs agree; read-only) and PM (summary, questions, release notes, portfolio framing). Only the main session commits, pushes or releases. Roles and the flow are in `docs/workflow.md`.
@@ -44,4 +45,4 @@ The main session is the GM of Design and can hand work to the subagents in `.cla
 When the workflow changes, update `docs/workflow.md` and the Figma file `IJKMYKXRddNKjFwY9yWYAv` (frame `4:2`).
 
 ## Releases
-`/release [major|minor|patch]` (`.claude/skills/release`) cuts one version for both packages and the Figma libraries. Pushing the release commit to `main` publishes it: the GitHub Actions workflow `.github/workflows/release.yml` tags `vX.Y.Z`, creates the GitHub release and publishes `@yuanhhou/ds` to npm. "Publish" or "release" from the user is the go-ahead to push to `main`; otherwise ask first.
+`/release [major|minor|patch]` (`.claude/skills/release`) cuts one version for both packages and the Figma libraries, and re-syncs Claude Design (`claude-design/README.md`). Pushing the release commit to `main` publishes it: the GitHub Actions workflow `.github/workflows/release.yml` tags `vX.Y.Z`, creates the GitHub release and publishes `@yuanhhou/ds` to npm. "Publish" or "release" from the user is the go-ahead to push to `main`; otherwise ask first.

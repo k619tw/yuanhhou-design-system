@@ -15,7 +15,7 @@ No single file is the source of truth: the person making the change is, and desi
 ```mermaid
 flowchart LR
   subgraph Figma["Figma"]
-    T["Tokens library<br/>01 Primitives: one palette, 11 hues<br/>02 Semantics: colors + brand corners, 6 modes"]
+    T["Tokens library<br/>01 Primitives: one palette, 11 hues<br/>02 Semantics: colors + brand corners, 8 modes"]
     C["DS - Components<br/>components + doc frames"]
     S["iOS System Components<br/>native iOS controls, brand applied"]
   end
@@ -96,10 +96,10 @@ flowchart TD
   V --> OK{"All clean?"}
   OK -- no --> AP
   OK -- yes --> REP["6. Report<br/>what changed, what was not verified"]
-  REP --> PR["Pull request, visual changes listed<br/>Checks run in CI: tokens, contrast,<br/>rule checks, web build and lint<br/>Visual: every page in 6 modes vs main<br/>Figma parity report"]
+  REP --> PR["Pull request, visual changes listed<br/>Checks run in CI: tokens, contrast,<br/>rule checks, web build and lint<br/>Visual: every page in 8 modes vs main<br/>Figma parity report"]
   PR --> M["Merge to main<br/>once the checks pass"]
-  M --> REL["/release<br/>Tokens library published? check-published.mjs<br/>version · CHANGELOG.md · Figma Release Note<br/>test in an outside app · push to main<br/>GitHub Actions: tag vX.Y.Z, GitHub release, npm<br/>DS - Components library: you publish"]
-  REL --> AD["Adopt<br/>portfolio pull request: new @yuanhhou/ds + YuanhhouDSKit pin<br/>its checks · merge deploys yuanhhou.com · live check<br/>re-sync Claude Design · Figma Live page"]
+  M --> REL["/release<br/>Tokens library published? check-published.mjs<br/>version · CHANGELOG.md · Figma Release Note<br/>test in an outside app · re-sync Claude Design · push to main<br/>GitHub Actions: Claude Design holds the version?<br/>GitHub Actions: tag vX.Y.Z, GitHub release, npm<br/>DS - Components library: you publish"]
+  REL --> AD["Adopt<br/>portfolio pull request: new @yuanhhou/ds + YuanhhouDSKit pin<br/>its checks · merge deploys yuanhhou.com · live check<br/>Figma Live page"]
   AD -. "findings" .-> A
 ```
 
@@ -113,6 +113,7 @@ Everything else in the flow is a command or a workflow. These steps stay with a 
 | iOS build, tests and the simulator | They need Xcode on a Mac; CI here is Linux | `xcodebuild` and `xcodebuild test` on the Mac before a release |
 | Native first before building, the Figma doc frames, status colours | They need judgement | The GM assistant and the checks a person makes in [checks.md](checks.md) |
 | Whether a visual change was meant | Only the author knows | The Visual workflow fails on a changed page the pull request does not list |
+| Re-syncing Claude Design | Only a Claude session with the artifact tools can write it | `scripts/check-claude-design.mjs` in the release workflow refuses a version Claude Design does not hold |
 | Whether React still looks like Figma | Figma and a browser never draw text the same, so it cannot be a pass or fail | The Figma parity report, weekly and on component pull requests |
 
 ## After a release: adopt
@@ -123,7 +124,7 @@ Real apps take each release the way any outside app would, which is how gaps in 
 |---|---|
 | Portfolio site (yuanhhou.com) | A pull request in the portfolio repo moves `@yuanhhou/ds` to the new version. Its checks run: lint, build, text cut off at 320 px in English and Japanese, axe (WCAG 2.2 AA) and contrast in every theme. Merging to `main` deploys through Cloudflare, then the live site is checked. |
 | Portfolio iOS app | The same pull request moves the app's YuanhhouDSKit pin. Xcode build and simulator check on the Mac. |
-| Claude Design | The design system there is re-synced from the repo: tokens, the component bundle and the docs. |
+| Claude Design | Re-synced in the release itself, before the push: tokens, the component bundle and the docs (`claude-design/README.md`). A prototype there then uses the released components. |
 | Figma Live page | The 1:1 Figma copy of the site, built on the library variables and text styles, is kept in step when the site or the library changes. |
 
 What they find comes back as a change (feedback from an app) and goes through the same loop.

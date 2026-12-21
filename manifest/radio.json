@@ -309,7 +309,7 @@
   "accessibility": [
     "Native `<input type=\"radio\">` elements sharing one `name` inside a `<fieldset>` with a `<legend>`. Tab enters the group at the selected radio; arrow keys move and select; Space selects.",
     "Error sets `aria-invalid` on each radio, and `required` sets the native `required` on each radio, so screen readers say it and the browser checks it. ARIA has no required or invalid state for a group, so neither goes on the fieldset. The helper is linked with `aria-describedby`.",
-    "Unselected ring `border/tertiary` and Error ring `border/error` pass 3:1 against the surface in all six modes; the selected ring and dot use `action/primary`, which also passes 3:1.",
+    "Unselected ring `border/tertiary` and Error ring `border/error` pass 3:1 against the surface in all eight modes; the selected ring and dot use `action/primary`, which also passes 3:1.",
     "Visible focus ring: `outline: 2px solid var(--color-border-focus)` around the circle (not yet in Figma).",
     "Forced colours: the ring and the dot are drawn in system colours, `Highlight` for the selected ring and dot and `GrayText` for Disabled."
   ]

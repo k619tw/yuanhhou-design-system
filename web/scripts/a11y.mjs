@@ -1,6 +1,6 @@
 /* Accessibility check for the web components, in every theme.
  *
- * Runs axe-core (WCAG 2.2 A and AA, plus axe's best practices) on every page of the demo catalog in the six modes, the
+ * Runs axe-core (WCAG 2.2 A and AA, plus axe's best practices) on every page of the demo catalog in the eight modes, the
  * same pages and modes the Visual workflow shoots, and fails on any violation. The Modal page is also checked with each
  * modal open, because a closed modal renders no content.
  *

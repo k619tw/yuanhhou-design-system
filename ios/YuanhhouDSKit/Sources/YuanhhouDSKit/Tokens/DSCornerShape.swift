@@ -1,7 +1,7 @@
 import SwiftUI
 
 public nonisolated extension EnvironmentValues {
-    /// The corner radii of the current brand: Default round, EVA sharp, Cedar soft.
+    /// The corner radii of the current brand: Default and Mono round, EVA sharp, Cedar soft.
     /// Set by ``SwiftUI/View/dsTheme(_:)``; read it with `@Environment(\.dsShape)`.
     var dsShape: DSShape { dsTheme.mode(for: colorScheme).shape }
 }

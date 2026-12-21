@@ -1,6 +1,6 @@
 import { loadDisplayFont } from './displayFonts'
 
-export type ThemeBrand = 'default' | 'eva' | 'cedar'
+export type ThemeBrand = 'default' | 'eva' | 'cedar' | 'mono'
 
 let stopFollowing: (() => void) | undefined
 

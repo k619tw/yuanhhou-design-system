@@ -1,4 +1,4 @@
-# Figma parity: does each React component look like its variant in Figma, in all six modes?
+# Figma parity: does each React component look like its variant in Figma, in all eight modes?
 #
 # Exports the cases on the Parity page of DS - Components through the Figma REST API, shoots the same cases on the
 # demo's #/parity fixture, and reports the size and pixel difference of each. Text never renders identically in Figma

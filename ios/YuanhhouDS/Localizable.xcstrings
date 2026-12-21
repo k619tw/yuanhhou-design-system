@@ -815,12 +815,12 @@
         }
       }
     },
-    "Corners follow the brand: Default is round, EVA is sharp, Cedar is soft." : {
+    "Corners follow the brand: Default and Mono are round, EVA is sharp, Cedar is soft." : {
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "角の形はブランドに合わせて変わります。Defaultは丸く、EVAは角ばり、Cedarはやわらかい角です。"
+            "value" : "角の形はブランドに合わせて変わります。DefaultとMonoは丸く、EVAは角ばり、Cedarはやわらかい角です。"
           }
         }
       }

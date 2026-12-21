@@ -58,6 +58,19 @@ jobs:
             exit 1
           fi
 
+      # Claude Design holds a copy of the system; /release re-syncs it before the push (claude-design/README.md).
+      # Checked only for a version that is not tagged yet, so a change to this file on main (which also runs the
+      # workflow) does not fail on an old release.
+      - name: Claude Design is synced
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" > /dev/null; then
+            echo "$TAG is already released."
+          else
+            node scripts/check-claude-design.mjs
+          fi
+
       - name: Check, build and lint
         run: |
           node tokens/generate.mjs --check
