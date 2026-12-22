@@ -47,7 +47,7 @@
       {
         "name": "Options",
         "type": "SLOT",
-        "notes": "`Radio (Web)` instances: add, remove or reorder them (not limited to three)"
+        "notes": "`_Radio (Web)` instances: add, remove or reorder them (not limited to three)"
       }
     ],
     "description": {
@@ -159,7 +159,7 @@
   ],
   "parts": [
     {
-      "name": "Radio (Web)",
+      "name": "_Radio (Web)",
       "platforms": "web",
       "docs": "table",
       "summary": "One option of a Radio Group, never used alone. On iOS use Picker (iOS).",

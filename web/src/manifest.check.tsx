@@ -295,7 +295,7 @@ export const modalExamples = {
   "Rename": <Modal open onClose={() => {}} title="Rename file" closeLabel="Close" dismissOnBackdrop={false} actions={<><Button variant="secondary">Cancel</Button><Button>Rename</Button></>}><Input label="Name" defaultValue="Roadmap" /></Modal>,
 }
 
-// Radio (Web) (manifest/radio.json)
+// _Radio (Web) (manifest/radio.json)
 export type RadioManifest = [
   Expect<Equal<Exclude<keyof RadioProps, keyof ComponentPropsWithRef<'input'> | 'label' | 'invalid'>, never>>,
   Expect<Equal<NonNullable<RadioProps['label']>, string>>,

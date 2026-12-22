@@ -10,7 +10,7 @@ One JSON file per section of `docs/components.md`, for people, agents and tools 
 
 A section often documents more than one Figma component. The manifest's main component is the one the section is named for; the others are its `parts`, each with its own Figma node, properties and description:
 
-- the parts of a web component (`Checkbox Group (Web)`, `Segment (Web)`, `_Description Item`, `_Timeline Item/Medium`);
+- the parts of a web component (`Checkbox Group (Web)`, `_Segment (Web)`, `_Description Item`, `_Timeline Item/Medium`);
 - the native iOS control shown on the same page (`Toggle (iOS)`, `Input (iOS)`, `Picker (iOS)`), which has `ios` and no `web`.
 
 A part with `"docs": "table"` gets its own Properties table in the docs, under its name. `figma.same` lists other Figma components that share a part's description (`_Timeline Item/Large`). `figma.family` describes a set of components with one description each, filled in per member: the 31 `Utility Icon/<name>` sets, with each icon's Swift case and SF Symbol read from `DSIcon.swift`. `schema.json` describes the shape.

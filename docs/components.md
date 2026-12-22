@@ -14,7 +14,7 @@ Component documentation for the DS - Components Figma file (`GLymoPHNnAmM4irCifF
 | [Input](#input) | `Input (Web)`: single-line text field. iOS: `Input (iOS)` | Yes | `Input` |
 | [Toggle](#toggle) | `Toggle (Web)`: on/off switch. iOS: `Toggle (iOS)` | Yes | `Toggle` |
 | [Checkbox](#checkbox) | `Checkbox (Web)`, `Checkbox Group (Web)`: choose any number of options. iOS: `Toggle (iOS)` or `Checkmark Row (iOS)` | Yes | `Checkbox` |
-| [Radio](#radio) | `Radio (Web)`, `Radio Group (Web)`: choose exactly one option. iOS: `Picker (iOS)` | Yes | `Radio` |
+| [Radio](#radio) | `_Radio (Web)`, `Radio Group (Web)`: choose exactly one option. iOS: `Picker (iOS)` | Yes | `Radio` |
 | [Segmented Control](#segmented-control) | `Segmented Control (Web)`: pick one of 2 to 5 short options that switch a view. iOS: the native segmented `Picker`, in the iOS System Components file | Yes | `Segmented Control` |
 | [Accordion](#accordion) | `Accordion (Web)`: expandable section. iOS: `Accordion (iOS)`, the native disclosure group with text | Yes | `Accordion` |
 | [Modal](#modal) | `Modal (Web)`: a dialog for a short decision or task. iOS: the native sheet, alert or confirmation dialog | Yes | `Modal` |
@@ -39,7 +39,7 @@ Component documentation for the DS - Components Figma file (`GLymoPHNnAmM4irCifF
   | Name | Use on | Today |
   |---|---|---|
   | no suffix | web and iOS (shared) | Button, Icon Button, Utility Icon, Badge, Card, Image Card, Timeline |
-  | `(Web)` | web only, because iOS has a native control | `Accordion (Web)`, `Input (Web)`, `Link (Web)`, `Modal (Web)`, `Toggle (Web)`, `Checkbox (Web)`, `Checkbox Group (Web)`, `Radio (Web)`, `Radio Group (Web)`, `Segmented Control (Web)`, `Segment (Web)`, `Description List (Web)` |
+  | `(Web)` | web only, because iOS has a native control | `Accordion (Web)`, `Input (Web)`, `Link (Web)`, `Modal (Web)`, `Toggle (Web)`, `Checkbox (Web)`, `Checkbox Group (Web)`, `_Radio (Web)`, `Radio Group (Web)`, `Segmented Control (Web)`, `_Segment (Web)`, `Description List (Web)` |
   | `(iOS)` | iOS only: the native control shown with our tokens | `Accordion (iOS)`, `Input (iOS)`, `Link (iOS)`, `Toggle (iOS)`, `Checkmark Row (iOS)`, `Picker (iOS)`, `List Section (iOS)`, `Labeled Content (iOS)` |
 
   An iOS screen uses no-suffix and `(iOS)` components, never `(Web)`; a web screen the reverse. When a platform has the control, no DS component is built there (hard rule, root `CLAUDE.md`): the `(iOS)` copy only shows the native control. Rows go in `List Section (iOS)`. Later, Android gets `(Android)`. Use a variant instead of a separate component only when the parts are the same and only sizes differ.
@@ -1038,7 +1038,7 @@ The native checkmark row, shown in Figma: component set `Checkmark Row (iOS)` (n
 
 ## Radio
 
-Chooses exactly one option from a short list. Figma: page `Radio`, component sets `Radio (Web)` (node `82:59`, 6 variants) and `Radio Group (Web)` (node `88:86`, 4 variants). **Web only.** On iOS use [Picker (iOS)](#ios-picker-ios), on the same page.
+Chooses exactly one option from a short list. Figma: page `Radio`, component sets `_Radio (Web)` (node `82:59`, 6 variants) and `Radio Group (Web)` (node `88:86`, 4 variants). **Web only.** On iOS use [Picker (iOS)](#ios-picker-ios), on the same page.
 
 ### When to use
 - One of 2 to 7 options, all of which should be visible at once: delivery speed, plan, payment method.
@@ -1053,9 +1053,9 @@ Chooses exactly one option from a short list. Figma: page `Radio`, component set
 | Legend | text | |
 | Helper | text | The error message in Error; edit it on the instance |
 | Show helper | boolean, default on | |
-| Options | slot | `Radio (Web)` instances: add, remove or reorder them (not limited to three) |
+| Options | slot | `_Radio (Web)` instances: add, remove or reorder them (not limited to three) |
 
-`Radio (Web)`:
+`_Radio (Web)`:
 
 | Property | Values | Notes |
 |---|---|---|
@@ -1160,7 +1160,7 @@ SwiftUI: `Picker("Delivery speed", selection: $speed) { … }` with `.pickerStyl
 
 ## Segmented Control
 
-Picks one of 2 to 5 short options that switch a view or a setting right away. Figma: page `Segmented Control`, component sets `Segmented Control (Web)` (node `281:36`, 2 variants) and `Segment (Web)` (node `281:19`, 8 variants). **Web only.** On iOS use the native segmented `Picker` ([iOS](#ios-segmented-control)). It follows the HIG segmented control and Material 3 single-select segmented buttons.
+Picks one of 2 to 5 short options that switch a view or a setting right away. Figma: page `Segmented Control`, component sets `Segmented Control (Web)` (node `281:36`, 2 variants) and `_Segment (Web)` (node `281:19`, 8 variants). **Web only.** On iOS use the native segmented `Picker` ([iOS](#ios-segmented-control)). It follows the HIG segmented control and Material 3 single-select segmented buttons.
 
 ### When to use
 - Switch between 2 to 5 related views or modes of the same content: language, platform, Day / Week / Month.
@@ -1176,9 +1176,9 @@ Picks one of 2 to 5 short options that switch a view or a setting right away. Fi
 | Property | Values | Notes |
 |---|---|---|
 | Size | Large (default), Small | Large 48 high, Small 40 for dense bars; set the same Size on its segments |
-| Segments | slot | 2 to 5 `Segment (Web)` instances; set one to `Selected=On` |
+| Segments | slot | 2 to 5 `_Segment (Web)` instances; set one to `Selected=On` |
 
-`Segment (Web)`:
+`_Segment (Web)`:
 
 | Property | Values | Notes |
 |---|---|---|

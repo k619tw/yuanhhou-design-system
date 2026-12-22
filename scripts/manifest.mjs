@@ -7,7 +7,7 @@
  * A manifest holds what a tool needs to use a component (Figma properties, web props, iOS code, examples as element
  * trees) and the guidance (when to use, do, don't, accessibility). One manifest covers one section of
  * docs/components.md: its main Figma component and its `parts`, the other Figma components documented there (Checkbox
- * Group (Web), Segment (Web), Toggle (iOS) and so on). This script writes from it:
+ * Group (Web), _Segment (Web), Toggle (iOS) and so on). This script writes from it:
  *   - in docs/components.md, the section's When to use, Do, Don't and Accessibility lists and its Properties tables;
  *   - web/src/manifest.check.tsx, which `npm run build` type-checks: every prop a component adds is in the manifest,
  *     each enum has exactly the manifest's values, optional and required match, and every example compiles;
