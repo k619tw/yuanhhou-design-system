@@ -95,7 +95,7 @@ flowchart TD
   SW --> V["5. Validate<br/>generate.mjs --check · palette.mjs --check · rule checks<br/>build · build:lib · lint · browser<br/>xcodebuild · xcodebuild test · simulator (on a Mac)"]
   V --> OK{"All clean?"}
   OK -- no --> AP
-  OK -- yes --> REP["6. Report<br/>what changed, what was not verified"]
+  OK -- yes --> REP["6. Review and report<br/>the list in checks.md: look at it, look for repeated mistakes<br/>what changed, what was not verified"]
   REP --> PR["Pull request, visual changes listed<br/>Checks run in CI: tokens, contrast,<br/>rule checks, web build and lint<br/>iOS: package tests and demo app build<br/>Visual: every page in 8 modes vs main<br/>Figma parity report"]
   PR --> M["Merge to main<br/>once the checks pass"]
   M --> REL["/release<br/>Tokens library published? check-published.mjs<br/>version · CHANGELOG.md · Figma Release Note<br/>test in an outside app · re-sync Claude Design · push to main<br/>GitHub Actions: Claude Design holds the version?<br/>GitHub Actions: tag vX.Y.Z, GitHub release, npm<br/>DS - Components library: you publish"]

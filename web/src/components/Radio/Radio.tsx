@@ -22,6 +22,7 @@ export function Radio({ label, invalid, className, id, ...rest }: RadioProps) {
         id={id ?? autoId}
         type="radio"
         className="radio__input"
+        // oxlint-disable-next-line jsx-a11y/role-supports-aria-props -- see Radio Group in docs/components.md
         aria-invalid={invalid || undefined}
         {...rest}
       />

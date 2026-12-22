@@ -16,6 +16,7 @@ export function Toggle({ label, className, id, ...rest }: ToggleProps) {
   const autoId = useId()
   return (
     <label className={['toggle', className].filter(Boolean).join(' ')}>
+      {/* oxlint-disable-next-line jsx-a11y/role-has-required-aria-props -- a checkbox says whether it is on by itself */}
       <input id={id ?? autoId} type="checkbox" role="switch" className="toggle__input" {...rest} />
       <span className="toggle__track" aria-hidden="true">
         <span className="toggle__knob" />
