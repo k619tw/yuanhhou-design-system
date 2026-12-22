@@ -4,6 +4,17 @@ Every release of the yuanhhou design system: the web package `@yuanhhou/ds`, the
 
 Versions follow [semantic versioning](https://semver.org): a breaking change (a removed or renamed component, property, token or API) is a major release, or a minor one while the version is 0.x; a new component, token or feature is a minor release; fixes and doc-only changes are a patch.
 
+## 2.3.0 · 2026-12-22
+
+Video Player joins on web: a film with named chapters, for showing how something works in steps. iOS keeps Apple's own player.
+
+### Added
+- Web: `VideoPlayer`, a film with Play, optional sound, and a line for each chapter that fills as it plays and jumps when pressed. It downloads only when it is near the screen, plays by itself only without sound, and never with reduced motion. Give it a `src`, an `alt` that describes the whole film, its `chapters` and its `labels`; with more than one film on a page, give each a `name`.
+- Web: a film with no background (`transparent`) stands on the colour of its section, and `onColor` gives the controls that section's text colour. In a browser without WebGL the film shows on black.
+- iOS: use `VideoPlayer` from AVKit. The app's iOS System catalog and the iOS docs show it with the theme's corners.
+- All: five icons, `play_arrow`, `pause`, `replay`, `volume_off` and `volume_up`. On iOS they are `DSIcon.playArrow`, `.pause`, `.replay`, `.volumeOff` and `.volumeUp`. If you switch over `DSIcon`, add the new cases.
+- Figma: a Video Player page with `Video Player (Web)` in every state, its private part `_Video Chapter (Web)`, and the five icons.
+
 ## 2.2.0 · 2026-12-22
 
 Coloured sections get their own parts: bold accent colours, Display headings, and Link and Description List that take the section's colour.

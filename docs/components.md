@@ -1749,6 +1749,7 @@ import { VideoPlayer } from '@yuanhhou/ds'
   src="/demo.mp4"
   poster="/demo.jpg"
   alt="A button is drawn in Figma, built in code and checked on a phone."
+  name="From design to phone"
   autoPlay
   chapters={[
     { label: 'Design', start: 0, still: 1.8 },
