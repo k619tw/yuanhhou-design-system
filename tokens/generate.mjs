@@ -39,15 +39,22 @@ const swiftName = (name) =>
     .map((part, i) => (i === 0 ? part : part[0].toUpperCase() + part.slice(1)))
     .join('')
 
+// An accent is the same in every brand, so it is written once for Light and once for Dark instead of once per theme.
+const light = modes.filter((mode) => modeInfo[mode].scheme === 'light')
+const dark = modes.filter((mode) => modeInfo[mode].scheme === 'dark')
+const sameIn = (name, group) => group.every((mode) => colors[name][mode] === colors[name][group[0]])
+const accents = names.filter((name) => name.includes('/accent/') && sameIn(name, light) && sameIn(name, dark))
+
 function css() {
-  const blocks = modes.map((mode) => {
-    const { theme, scheme } = modeInfo[mode]
-    const selector = mode === 'Light' ? `:root,\n[data-theme='${theme}']` : `[data-theme='${theme}']`
-    const lines = names.map((name) => `  ${cssName(name)}: #${colors[name][mode].toLowerCase()};`)
-    return `${selector} {\n  color-scheme: ${scheme};\n${lines.join('\n')}\n}`
-  })
+  const selector = (mode) => (mode === 'Light' ? `:root,\n[data-theme='${modeInfo[mode].theme}']` : `[data-theme='${modeInfo[mode].theme}']`)
+  const values = (list, mode) => list.map((name) => `  ${cssName(name)}: #${colors[name][mode].toLowerCase()};`).join('\n')
+  const own = names.filter((name) => !accents.includes(name))
+  const blocks = [
+    ...modes.map((mode) => `${selector(mode)} {\n  color-scheme: ${modeInfo[mode].scheme};\n${values(own, mode)}\n}`),
+    ...[light, dark].map((group) => `${group.map(selector).join(',\n')} {\n${values(accents, group[0])}\n}`),
+  ]
   const comment = header.split('\n').map((l) => ` * ${l}`).join('\n')
-  return `/*\n${comment}\n *\n * Theme: <html data-theme="${modes.map((m) => modeInfo[m].theme).join('|')}"> (default: light)\n */\n${blocks.join('\n\n')}\n`
+  return `/*\n${comment}\n *\n * Theme: <html data-theme="${modes.map((m) => modeInfo[m].theme).join('|')}"> (default: light)\n * The accents are the same in every theme, so they come last, once for Light and once for Dark.\n */\n${blocks.join('\n\n')}\n`
 }
 
 function swift() {

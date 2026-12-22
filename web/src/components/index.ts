@@ -14,7 +14,7 @@ export type { BadgeProps, BadgeVariant, BadgeAppearance, BadgeSize } from './Bad
 export { Card } from './Card/Card'
 export type { CardProps, CardAppearance, CardPadding, CardSurface } from './Card/Card'
 export { DescriptionList } from './DescriptionList/DescriptionList'
-export type { DescriptionListProps, DescriptionItem } from './DescriptionList/DescriptionList'
+export type { DescriptionListProps, DescriptionListLayout, DescriptionItem } from './DescriptionList/DescriptionList'
 export { ImageCard } from './ImageCard/ImageCard'
 export type { ImageCardProps, ImageCardAppearance, ImageCardSize } from './ImageCard/ImageCard'
 export { Timeline } from './Timeline/Timeline'

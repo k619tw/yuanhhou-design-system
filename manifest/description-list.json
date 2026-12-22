@@ -8,30 +8,41 @@
     "name": "Description List (Web)",
     "node": "309:1011",
     "page": "Description List",
-    "variants": 2,
+    "variants": 6,
     "properties": [
       {
         "name": "Layout",
         "type": "VARIANT",
         "options": [
           "Grid",
-          "Rows"
+          "Rows",
+          "Side by side"
         ],
         "default": "Grid",
-        "notes": "Grid: pairs side by side, wrapping into as many columns as fit. Rows: one pair per row with a hairline between"
+        "notes": "Grid: pairs side by side, wrapping into as many columns as fit. Rows: one pair per row with a hairline between. Side by side: the same rows with the term beside its value"
+      },
+      {
+        "name": "On color",
+        "type": "VARIANT",
+        "options": [
+          "False",
+          "True"
+        ],
+        "default": "False",
+        "notes": "True on a colored section: text and hairlines take the section's own text color"
       },
       {
         "name": "Items",
         "type": "SLOT",
-        "notes": "Any number of pairs. Grid: `_Description Item` instances. Rows: `Row` frames (a `_Description Item` with 12 above and below) with a `Divider` between them"
+        "notes": "Any number of pairs. Grid: `_Description Item` instances. Rows and Side by side: `Row` frames (a `_Description Item` with 12 above and below) with a `Divider` between them"
       }
     ],
     "description": {
-      "properties": "Layout=Grid: pairs side by side, wrapping into as many columns as fit (each at least 200 wide). Layout=Rows: one pair per row with a hairline between. Put `_Description Item` instances in the Items slot.",
-      "use": "three to six short facts (Grid), or long values in a narrow column (Rows). Put it on a Card when it summarises something.",
+      "properties": "Layout=Grid: pairs side by side, wrapping into as many columns as fit (each at least 200 wide). Layout=Rows: one pair per row with a hairline between. Layout=Side by side: the same rows with the term beside its value. On color=True on a colored section. Put `_Description Item` instances in the Items slot.",
+      "use": "three to six short facts (Grid), long values in a narrow column (Rows), or a short list read down the page (Side by side). Put it on a Card when it summarises something.",
       "notFor": "data people compare across rows (use a table), settings people change (use a form), or actions and links.",
       "rules": "short, consistent terms (Role, Company, Dates). No headings or paragraphs in the details.",
-      "tokens": "term Caption 1/Regular foreground/secondary; details Body 1/Regular foreground/primary; hairline border/primary.",
+      "tokens": "term Caption 1/Regular foreground/secondary, or Body 1/Emphasized foreground/primary in Side by side; details Body 1/Regular foreground/primary; hairline border/primary. On color: all of it color/section/foreground, the hairline at 28%.",
       "accessibility": "a real dl with each pair in a div."
     }
   },
@@ -53,10 +64,17 @@
         "type": "enum",
         "values": [
           "grid",
-          "rows"
+          "rows",
+          "side-by-side"
         ],
         "default": "grid",
         "figma": "Layout"
+      },
+      {
+        "name": "onColor",
+        "type": "boolean",
+        "default": false,
+        "figma": "On color"
       }
     ]
   },
@@ -98,6 +116,26 @@
           ]
         }
       }
+    },
+    {
+      "name": "Beside the value, on a colored section",
+      "tree": {
+        "type": "DescriptionList",
+        "props": {
+          "layout": "side-by-side",
+          "onColor": true,
+          "items": [
+            {
+              "term": "Role",
+              "details": "Lead designer"
+            },
+            {
+              "term": "Dates",
+              "details": "2025 to 2026"
+            }
+          ]
+        }
+      }
     }
   ],
   "parts": [
@@ -107,23 +145,43 @@
       "docs": "table",
       "summary": "One term and value pair inside Description List (Web); use it only in the list's Items slot.",
       "figma": {
-        "node": "309:975",
+        "node": "485:178",
         "page": "Description List",
         "properties": [
           {
+            "name": "Layout",
+            "type": "VARIANT",
+            "options": [
+              "Stacked",
+              "Side by side"
+            ],
+            "default": "Stacked"
+          },
+          {
+            "name": "On color",
+            "type": "VARIANT",
+            "options": [
+              "False",
+              "True"
+            ],
+            "default": "False",
+            "notes": "Set it with the list"
+          },
+          {
             "name": "Term",
             "type": "TEXT",
-            "notes": "Caption 1/Regular, `foreground/secondary`"
+            "notes": "Caption 1/Regular, `foreground/secondary`; Side by side: Body 1/Emphasized, `foreground/primary`, 112 wide"
           },
           {
             "name": "Details",
             "type": "TEXT",
-            "notes": "Body 1/Regular, `foreground/primary`, 4 below the term"
+            "notes": "Body 1/Regular, `foreground/primary`, 4 below the term or 24 beside it"
           }
         ],
         "description": {
-          "tokens": "Term Caption 1/Regular foreground/secondary and Details Body 1/Regular foreground/primary, 4 apart (spacing/50)."
-        }
+          "tokens": "Stacked: Term Caption 1/Regular foreground/secondary and Details Body 1/Regular foreground/primary, 4 apart (spacing/50). Side by side: Term Body 1/Emphasized foreground/primary, Details 24 beside it. On color: both color/section/foreground."
+        },
+        "variants": 4
       }
     },
     {
@@ -132,7 +190,7 @@
       "docs": "table",
       "summary": "SwiftUI's native LabeledContent with the DS stacked style, not a custom control. On web use Description List (Web).",
       "figma": {
-        "node": "309:1012",
+        "node": "485:294",
         "page": "Description List",
         "properties": [
           {
@@ -148,15 +206,26 @@
             "type": "BOOLEAN",
             "default": true,
             "notes": "Off on the last row"
+          },
+          {
+            "name": "On color",
+            "type": "VARIANT",
+            "options": [
+              "False",
+              "True"
+            ],
+            "default": "False",
+            "notes": "True on a colored section: the text and hairline take the section's own text color"
           }
         ],
         "propertiesNote": "A bare row (label above value, SF Pro through the `Platform` mode iOS) for the Rows slot of [List Section (iOS)](#list-section-ios), like `Checkmark Row (iOS)`.",
         "description": {
           "use": "a bare row, label above value, in the Rows slot of List Section (iOS), or in a stack on a Card. Turn Show separator off on the last row.",
-          "rules": "never build a custom fact row; use LabeledContent with .dsStacked.",
+          "rules": "never build a custom fact row; use LabeledContent with .dsStacked, or plain LabeledContent for the label beside its value. On color=True on a colored section (.dsStacked(onColor:)).",
           "tokens": "label Caption 1/Regular foreground/secondary; value Body 1/Regular foreground/primary; 16 each side, 12 above and below; hairline border/primary.",
           "accessibility": "each pair reads as one element (Role, Lead designer) and scales with Dynamic Type."
-        }
+        },
+        "variants": 2
       },
       "ios": {
         "code": "LabeledContent(\"Role\") { Text(\"Lead designer\") }.labeledContentStyle(.dsStacked)"
@@ -169,8 +238,9 @@
   ],
   "do": [
     "Keep terms short and consistent (\"Role\", \"Company\", \"Dates\").",
-    "Use Grid for three to six short facts; use Rows when values are long or in a narrow column.",
-    "Put a list on a Card when it summarises something, such as the facts at the top of a case study."
+    "Use Grid for three to six short facts, Rows when values are long or in a narrow column, and Side by side for a short list read down the page, such as the facts of a chapter.",
+    "Put a list on a Card when it summarises something, such as the facts at the top of a case study.",
+    "On a colored section, turn `On color` on, so the text and hairlines take that section's own text color (web `onColor`, iOS `.dsStacked(onColor:)`)."
   ],
   "dont": [
     "Don't use it for actions or links that need a tap target; use buttons or links.",
@@ -180,6 +250,6 @@
   "accessibility": [
     "Web: a real `<dl>` with each pair in a `<div>` (valid HTML), so screen readers announce terms and their values.",
     "iOS: each `LabeledContent` reads as one element (\"Role, Lead designer\"), and the text scales with Dynamic Type.",
-    "Term and details pass 4.5:1 on `background/primary` and `background/secondary` in all eight modes."
+    "Term and details pass 4.5:1 on `background/primary` and `background/secondary` in all eight modes, and 7:1 on an accent `bold` section with `On color`."
   ]
 }

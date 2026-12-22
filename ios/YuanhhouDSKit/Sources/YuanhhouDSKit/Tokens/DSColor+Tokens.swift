@@ -283,6 +283,46 @@ public nonisolated extension DSColor {
     static let backgroundGroupedPrimary = DSColor("color/background/grouped-primary", light: "F5F7FC", dark: "000000", evaLight: "FEF5F4", evaDark: "3C0104", cedarLight: "F6F0EA", cedarDark: "1D1813", monoLight: "F5F7FC", monoDark: "000000")
     /// `color/background/grouped-secondary`
     static let backgroundGroupedSecondary = DSColor("color/background/grouped-secondary", light: "FFFFFF", dark: "18191C", evaLight: "FFFFFF", evaDark: "590109", cedarLight: "FAF6F3", cedarDark: "30271E", monoLight: "FFFFFF", monoDark: "18191C")
+    /// `color/background/accent/blue/bold`
+    static let backgroundAccentBlueBold = DSColor("color/background/accent/blue/bold", light: "82B4FF", dark: "072755", evaLight: "82B4FF", evaDark: "072755", cedarLight: "82B4FF", cedarDark: "072755", monoLight: "82B4FF", monoDark: "072755")
+    /// `color/foreground/accent/blue/on-bold`
+    static let foregroundAccentBlueOnBold = DSColor("color/foreground/accent/blue/on-bold", light: "071935", dark: "C9DEFF", evaLight: "071935", evaDark: "C9DEFF", cedarLight: "071935", cedarDark: "C9DEFF", monoLight: "071935", monoDark: "C9DEFF")
+    /// `color/background/accent/teal/bold`
+    static let backgroundAccentTealBold = DSColor("color/background/accent/teal/bold", light: "0BC7C3", dark: "022E2D", evaLight: "0BC7C3", evaDark: "022E2D", cedarLight: "0BC7C3", cedarDark: "022E2D", monoLight: "0BC7C3", monoDark: "022E2D")
+    /// `color/foreground/accent/teal/on-bold`
+    static let foregroundAccentTealOnBold = DSColor("color/foreground/accent/teal/on-bold", light: "001D1D", dark: "8EECE8", evaLight: "001D1D", evaDark: "8EECE8", cedarLight: "001D1D", cedarDark: "8EECE8", monoLight: "001D1D", monoDark: "8EECE8")
+    /// `color/background/accent/green/bold`
+    static let backgroundAccentGreenBold = DSColor("color/background/accent/green/bold", light: "6AC67A", dark: "00300E", evaLight: "6AC67A", evaDark: "00300E", cedarLight: "6AC67A", cedarDark: "00300E", monoLight: "6AC67A", monoDark: "00300E")
+    /// `color/foreground/accent/green/on-bold`
+    static let foregroundAccentGreenOnBold = DSColor("color/foreground/accent/green/on-bold", light: "001F07", dark: "B1EAB8", evaLight: "001F07", evaDark: "B1EAB8", cedarLight: "001F07", cedarDark: "B1EAB8", monoLight: "001F07", monoDark: "B1EAB8")
+    /// `color/background/accent/lime/bold`
+    static let backgroundAccentLimeBold = DSColor("color/background/accent/lime/bold", light: "8AC405", dark: "1D2D00", evaLight: "8AC405", evaDark: "1D2D00", cedarLight: "8AC405", cedarDark: "1D2D00", monoLight: "8AC405", monoDark: "1D2D00")
+    /// `color/foreground/accent/lime/on-bold`
+    static let foregroundAccentLimeOnBold = DSColor("color/foreground/accent/lime/on-bold", light: "111D00", dark: "ABF10E", evaLight: "111D00", evaDark: "ABF10E", cedarLight: "111D00", cedarDark: "ABF10E", monoLight: "111D00", monoDark: "ABF10E")
+    /// `color/background/accent/yellow/bold`
+    static let backgroundAccentYellowBold = DSColor("color/background/accent/yellow/bold", light: "D9AD35", dark: "342701", evaLight: "D9AD35", evaDark: "342701", cedarLight: "D9AD35", cedarDark: "342701", monoLight: "D9AD35", monoDark: "342701")
+    /// `color/foreground/accent/yellow/on-bold`
+    static let foregroundAccentYellowOnBold = DSColor("color/foreground/accent/yellow/on-bold", light: "221800", dark: "F6DA97", evaLight: "221800", evaDark: "F6DA97", cedarLight: "221800", cedarDark: "F6DA97", monoLight: "221800", monoDark: "F6DA97")
+    /// `color/background/accent/orange/bold`
+    static let backgroundAccentOrangeBold = DSColor("color/background/accent/orange/bold", light: "FF9963", dark: "481B00", evaLight: "FF9963", evaDark: "481B00", cedarLight: "FF9963", cedarDark: "481B00", monoLight: "FF9963", monoDark: "481B00")
+    /// `color/foreground/accent/orange/on-bold`
+    static let foregroundAccentOrangeOnBold = DSColor("color/foreground/accent/orange/on-bold", light: "301000", dark: "FED4BF", evaLight: "301000", evaDark: "FED4BF", cedarLight: "301000", cedarDark: "FED4BF", monoLight: "301000", monoDark: "FED4BF")
+    /// `color/background/accent/red/bold`
+    static let backgroundAccentRedBold = DSColor("color/background/accent/red/bold", light: "FF958E", dark: "590109", evaLight: "FF958E", evaDark: "590109", cedarLight: "FF958E", cedarDark: "590109", monoLight: "FF958E", monoDark: "590109")
+    /// `color/foreground/accent/red/on-bold`
+    static let foregroundAccentRedOnBold = DSColor("color/foreground/accent/red/on-bold", light: "3C0104", dark: "FED2CE", evaLight: "3C0104", evaDark: "FED2CE", cedarLight: "3C0104", cedarDark: "FED2CE", monoLight: "3C0104", monoDark: "FED2CE")
+    /// `color/background/accent/magenta/bold`
+    static let backgroundAccentMagentaBold = DSColor("color/background/accent/magenta/bold", light: "F892CD", dark: "491436", evaLight: "F892CD", evaDark: "491436", cedarLight: "F892CD", cedarDark: "491436", monoLight: "F892CD", monoDark: "491436")
+    /// `color/foreground/accent/magenta/on-bold`
+    static let foregroundAccentMagentaOnBold = DSColor("color/foreground/accent/magenta/on-bold", light: "2E0D21", dark: "FFCFE9", evaLight: "2E0D21", evaDark: "FFCFE9", cedarLight: "2E0D21", cedarDark: "FFCFE9", monoLight: "2E0D21", monoDark: "FFCFE9")
+    /// `color/background/accent/purple/bold`
+    static let backgroundAccentPurpleBold = DSColor("color/background/accent/purple/bold", light: "CC9FFF", dark: "400568", evaLight: "CC9FFF", evaDark: "400568", cedarLight: "CC9FFF", cedarDark: "400568", monoLight: "CC9FFF", monoDark: "400568")
+    /// `color/foreground/accent/purple/on-bold`
+    static let foregroundAccentPurpleOnBold = DSColor("color/foreground/accent/purple/on-bold", light: "280840", dark: "E7D5FE", evaLight: "280840", evaDark: "E7D5FE", cedarLight: "280840", cedarDark: "E7D5FE", monoLight: "280840", monoDark: "E7D5FE")
+    /// `color/background/accent/gray/bold`
+    static let backgroundAccentGrayBold = DSColor("color/background/accent/gray/bold", light: "B1B3B6", dark: "27292C", evaLight: "B1B3B6", evaDark: "27292C", cedarLight: "B1B3B6", cedarDark: "27292C", monoLight: "B1B3B6", monoDark: "27292C")
+    /// `color/foreground/accent/gray/on-bold`
+    static let foregroundAccentGrayOnBold = DSColor("color/foreground/accent/gray/on-bold", light: "18191C", dark: "DADCE1", evaLight: "18191C", evaDark: "DADCE1", cedarLight: "18191C", cedarDark: "DADCE1", monoLight: "18191C", monoDark: "DADCE1")
 }
 
 public nonisolated extension DSColor {
@@ -428,5 +468,25 @@ public nonisolated extension DSColor {
         borderAccentGray,
         backgroundGroupedPrimary,
         backgroundGroupedSecondary,
+        backgroundAccentBlueBold,
+        foregroundAccentBlueOnBold,
+        backgroundAccentTealBold,
+        foregroundAccentTealOnBold,
+        backgroundAccentGreenBold,
+        foregroundAccentGreenOnBold,
+        backgroundAccentLimeBold,
+        foregroundAccentLimeOnBold,
+        backgroundAccentYellowBold,
+        foregroundAccentYellowOnBold,
+        backgroundAccentOrangeBold,
+        foregroundAccentOrangeOnBold,
+        backgroundAccentRedBold,
+        foregroundAccentRedOnBold,
+        backgroundAccentMagentaBold,
+        foregroundAccentMagentaOnBold,
+        backgroundAccentPurpleBold,
+        foregroundAccentPurpleOnBold,
+        backgroundAccentGrayBold,
+        foregroundAccentGrayOnBold,
     ]
 }

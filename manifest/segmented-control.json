@@ -23,7 +23,7 @@
       {
         "name": "Segments",
         "type": "SLOT",
-        "notes": "2 to 5 `Segment (Web)` instances; set one to `Selected=On`"
+        "notes": "2 to 5 `_Segment (Web)` instances; set one to `Selected=On`"
       }
     ],
     "description": {
@@ -145,7 +145,7 @@
   ],
   "parts": [
     {
-      "name": "Segment (Web)",
+      "name": "_Segment (Web)",
       "platforms": "web",
       "docs": "table",
       "summary": "One option inside Segmented Control (Web); use it only in that control's Segments slot, never alone.",

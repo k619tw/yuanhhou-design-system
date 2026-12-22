@@ -64,7 +64,8 @@ private var repoRoot: URL {
         }
     }
 
-    /// The accent pairs in `design-system-rules.md` (Accent colors): text 4.5:1, bolder text 7:1, borders 3:1.
+    /// The accent pairs in `design-system-rules.md` (Accent colors): text 4.5:1, bolder text and text on
+    /// a bold section 7:1, borders 3:1.
     @Test func accentPairsPassContrast() throws {
         for hue in accents {
             let surfaces = ["background/primary", "background/secondary", "background/accent/\(hue)/subtler", "background/accent/\(hue)/subtle"]
@@ -72,6 +73,7 @@ private var repoRoot: URL {
                 try checkContrast("foreground/accent/\(hue)", on: surface, minimum: 4.5)
                 try checkContrast("foreground/accent/\(hue)/bolder", on: surface, minimum: 7)
             }
+            try checkContrast("foreground/accent/\(hue)/on-bold", on: "background/accent/\(hue)/bold", minimum: 7)
             try checkContrast("foreground/accent/on-bolder", on: "background/accent/\(hue)/bolder", minimum: 4.5)
             for surface in ["background/primary", "background/secondary"] {
                 try checkContrast("border/accent/\(hue)", on: surface, minimum: 3)
@@ -125,7 +127,7 @@ private var repoRoot: URL {
 
 /// `docs/components.md` Link: Body 1, Body 2 and Caption 1, each set in the Emphasized weight.
 @Test func linkSizesMatchTheFigmaTextStyles() {
-    #expect(DSLinkSize.allCases.map(\.textStyle) == [.body1, .body2, .caption1])
+    #expect(DSLinkSize.allCases.map(\.textStyle) == [.title3, .body1, .body2, .caption1])
     for size in DSLinkSize.allCases {
         #expect(size.textStyle.weight(.emphasized) == .semibold, "\(size)")
     }

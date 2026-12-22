@@ -2,13 +2,14 @@ import SwiftUI
 
 /// Size of a link, matching Figma `Link (iOS)` property Size. Use the size of the text around the link.
 public nonisolated enum DSLinkSize: String, CaseIterable, Identifiable, Sendable {
-    case body1, body2, caption1
+    case title3, body1, body2, caption1
 
     public var id: String { rawValue }
 
     /// The text style the link is set in, always with the `Emphasized` weight.
     public var textStyle: DSTextStyle {
         switch self {
+        case .title3: .title3
         case .body1: .body1
         case .body2: .body2
         case .caption1: .caption1
@@ -31,9 +32,13 @@ public extension View {
     ///
     /// No underline, as in Apple's apps. The link has no padding of its own: when it stands alone,
     /// give it a 44 pt hit area (`.frame(minHeight: DSSize.minimumHitTarget)`).
-    /// Put it on `background/primary` (4.5:1 in every mode), never on a brand or inverted surface.
-    func dsLink(_ size: DSLinkSize = .body1) -> some View {
+    /// `action/primary` is made for `background/primary` (4.5:1 in every mode). On a colored section or a brand fill
+    /// (Figma `On color`), pass that surface's own text color instead:
+    ///
+    ///     Link("Read the rebrand story", destination: url)
+    ///         .dsLink(.body1, onColor: DSColor.foregroundAccentOrangeOnBold)
+    func dsLink(_ size: DSLinkSize = .body1, onColor: DSColor? = nil) -> some View {
         font(.ds(size.textStyle, .emphasized))
-            .tint(DSColor.actionPrimary)
+            .tint(onColor ?? DSColor.actionPrimary)
     }
 }

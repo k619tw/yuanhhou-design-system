@@ -1,4 +1,4 @@
-/* Description List (Web): Caption 1 terms over Body 1 values. 200 is the narrowest grid column (fixed geometry). */
+/* Description List (Web): Caption 1 terms over Body 1 values, or Body 1 Emphasized terms beside them. 200 is the narrowest grid column (fixed geometry). */
 .description-list {
   margin: 0;
 }
@@ -25,8 +25,24 @@
   padding: var(--spacing-md) 0;
 }
 
-.description-list--rows .description-list__item + .description-list__item {
-  border-top: var(--border-width-thin) solid var(--color-border-primary);
+.description-list--rows .description-list__item + .description-list__item,
+.description-list--side-by-side .description-list__item + .description-list__item {
+  border-top: var(--border-width-thin) solid var(--_line, var(--color-border-primary));
+}
+
+/* One column for every term, as wide as the longest one up to 40%, so the values line up. */
+.description-list--side-by-side {
+  display: grid;
+  grid-template-columns: fit-content(40%) minmax(0, 1fr);
+  column-gap: var(--spacing-xl);
+}
+
+.description-list--side-by-side .description-list__item {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  gap: inherit;
+  padding: var(--spacing-md) 0;
 }
 
 .description-list__term {
@@ -36,4 +52,17 @@
 .description-list__details {
   margin: 0;
   color: var(--color-foreground-primary);
+}
+
+.description-list--side-by-side .description-list__term {
+  color: var(--color-foreground-primary);
+}
+
+/* On a coloured section: the section's own text colour, and a hairline mixed from it. */
+.description-list--on-color {
+  --_line: color-mix(in srgb, currentColor 28%, transparent);
+}
+
+.description-list--on-color .description-list__item > * {
+  color: inherit;
 }

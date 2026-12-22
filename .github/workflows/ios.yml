@@ -1,0 +1,41 @@
+# iOS: the Swift package's tests and the demo app's build, on a GitHub Mac, for every pull request that touches iOS or the
+# tokens. Before this, iOS code written away from a Mac was compiled for the first time by hand, before a release.
+#   xcodebuild test   YuanhhouDSKit: token contrast, icons, strings and version, on an iPhone simulator
+#   xcodebuild build  the demo app, which builds the package too
+# How a screen looks is still checked by a person, in the simulator (docs/checks.md).
+name: iOS
+
+on:
+  pull_request:
+    paths:
+      - ios/**
+      - tokens/**
+      - Package.swift
+      - .github/workflows/ios.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ios:
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Package tests
+        working-directory: ios/YuanhhouDSKit
+        run: |
+          xcodebuild -version
+          id=$(xcrun simctl list devices available --json | jq -r '[.devices | to_entries | sort_by(.key) | reverse[] | select(.key | contains("iOS")) | .value[] | select(.name | test("^iPhone [0-9]+"))][0].udid')
+          set -o pipefail
+          xcodebuild test -scheme YuanhhouDSKit -destination "id=$id" | grep -E 'error:|warning: .*Sources|✘|recorded an issue|Test run|\*\* TEST'
+
+      - name: Demo app builds
+        working-directory: ios
+        run: xcodebuild build -quiet -project YuanhhouDS.xcodeproj -scheme YuanhhouDS -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO

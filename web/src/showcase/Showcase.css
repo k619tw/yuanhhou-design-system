@@ -127,6 +127,10 @@
   min-height: 44px;
 }
 
+.showcase__on-color {
+  padding: var(--space-inset-comfortable);
+}
+
 .showcase__stack {
   display: flex;
   flex-direction: column;

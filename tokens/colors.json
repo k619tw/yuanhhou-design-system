@@ -1410,6 +1410,206 @@
       "Cedar Dark": "30271E",
       "Mono Light": "FFFFFF",
       "Mono Dark": "18191C"
+    },
+    "color/background/accent/blue/bold": {
+      "Light": "82B4FF",
+      "Dark": "072755",
+      "EVA Light": "82B4FF",
+      "EVA Dark": "072755",
+      "Cedar Light": "82B4FF",
+      "Cedar Dark": "072755",
+      "Mono Light": "82B4FF",
+      "Mono Dark": "072755"
+    },
+    "color/foreground/accent/blue/on-bold": {
+      "Light": "071935",
+      "Dark": "C9DEFF",
+      "EVA Light": "071935",
+      "EVA Dark": "C9DEFF",
+      "Cedar Light": "071935",
+      "Cedar Dark": "C9DEFF",
+      "Mono Light": "071935",
+      "Mono Dark": "C9DEFF"
+    },
+    "color/background/accent/teal/bold": {
+      "Light": "0BC7C3",
+      "Dark": "022E2D",
+      "EVA Light": "0BC7C3",
+      "EVA Dark": "022E2D",
+      "Cedar Light": "0BC7C3",
+      "Cedar Dark": "022E2D",
+      "Mono Light": "0BC7C3",
+      "Mono Dark": "022E2D"
+    },
+    "color/foreground/accent/teal/on-bold": {
+      "Light": "001D1D",
+      "Dark": "8EECE8",
+      "EVA Light": "001D1D",
+      "EVA Dark": "8EECE8",
+      "Cedar Light": "001D1D",
+      "Cedar Dark": "8EECE8",
+      "Mono Light": "001D1D",
+      "Mono Dark": "8EECE8"
+    },
+    "color/background/accent/green/bold": {
+      "Light": "6AC67A",
+      "Dark": "00300E",
+      "EVA Light": "6AC67A",
+      "EVA Dark": "00300E",
+      "Cedar Light": "6AC67A",
+      "Cedar Dark": "00300E",
+      "Mono Light": "6AC67A",
+      "Mono Dark": "00300E"
+    },
+    "color/foreground/accent/green/on-bold": {
+      "Light": "001F07",
+      "Dark": "B1EAB8",
+      "EVA Light": "001F07",
+      "EVA Dark": "B1EAB8",
+      "Cedar Light": "001F07",
+      "Cedar Dark": "B1EAB8",
+      "Mono Light": "001F07",
+      "Mono Dark": "B1EAB8"
+    },
+    "color/background/accent/lime/bold": {
+      "Light": "8AC405",
+      "Dark": "1D2D00",
+      "EVA Light": "8AC405",
+      "EVA Dark": "1D2D00",
+      "Cedar Light": "8AC405",
+      "Cedar Dark": "1D2D00",
+      "Mono Light": "8AC405",
+      "Mono Dark": "1D2D00"
+    },
+    "color/foreground/accent/lime/on-bold": {
+      "Light": "111D00",
+      "Dark": "ABF10E",
+      "EVA Light": "111D00",
+      "EVA Dark": "ABF10E",
+      "Cedar Light": "111D00",
+      "Cedar Dark": "ABF10E",
+      "Mono Light": "111D00",
+      "Mono Dark": "ABF10E"
+    },
+    "color/background/accent/yellow/bold": {
+      "Light": "D9AD35",
+      "Dark": "342701",
+      "EVA Light": "D9AD35",
+      "EVA Dark": "342701",
+      "Cedar Light": "D9AD35",
+      "Cedar Dark": "342701",
+      "Mono Light": "D9AD35",
+      "Mono Dark": "342701"
+    },
+    "color/foreground/accent/yellow/on-bold": {
+      "Light": "221800",
+      "Dark": "F6DA97",
+      "EVA Light": "221800",
+      "EVA Dark": "F6DA97",
+      "Cedar Light": "221800",
+      "Cedar Dark": "F6DA97",
+      "Mono Light": "221800",
+      "Mono Dark": "F6DA97"
+    },
+    "color/background/accent/orange/bold": {
+      "Light": "FF9963",
+      "Dark": "481B00",
+      "EVA Light": "FF9963",
+      "EVA Dark": "481B00",
+      "Cedar Light": "FF9963",
+      "Cedar Dark": "481B00",
+      "Mono Light": "FF9963",
+      "Mono Dark": "481B00"
+    },
+    "color/foreground/accent/orange/on-bold": {
+      "Light": "301000",
+      "Dark": "FED4BF",
+      "EVA Light": "301000",
+      "EVA Dark": "FED4BF",
+      "Cedar Light": "301000",
+      "Cedar Dark": "FED4BF",
+      "Mono Light": "301000",
+      "Mono Dark": "FED4BF"
+    },
+    "color/background/accent/red/bold": {
+      "Light": "FF958E",
+      "Dark": "590109",
+      "EVA Light": "FF958E",
+      "EVA Dark": "590109",
+      "Cedar Light": "FF958E",
+      "Cedar Dark": "590109",
+      "Mono Light": "FF958E",
+      "Mono Dark": "590109"
+    },
+    "color/foreground/accent/red/on-bold": {
+      "Light": "3C0104",
+      "Dark": "FED2CE",
+      "EVA Light": "3C0104",
+      "EVA Dark": "FED2CE",
+      "Cedar Light": "3C0104",
+      "Cedar Dark": "FED2CE",
+      "Mono Light": "3C0104",
+      "Mono Dark": "FED2CE"
+    },
+    "color/background/accent/magenta/bold": {
+      "Light": "F892CD",
+      "Dark": "491436",
+      "EVA Light": "F892CD",
+      "EVA Dark": "491436",
+      "Cedar Light": "F892CD",
+      "Cedar Dark": "491436",
+      "Mono Light": "F892CD",
+      "Mono Dark": "491436"
+    },
+    "color/foreground/accent/magenta/on-bold": {
+      "Light": "2E0D21",
+      "Dark": "FFCFE9",
+      "EVA Light": "2E0D21",
+      "EVA Dark": "FFCFE9",
+      "Cedar Light": "2E0D21",
+      "Cedar Dark": "FFCFE9",
+      "Mono Light": "2E0D21",
+      "Mono Dark": "FFCFE9"
+    },
+    "color/background/accent/purple/bold": {
+      "Light": "CC9FFF",
+      "Dark": "400568",
+      "EVA Light": "CC9FFF",
+      "EVA Dark": "400568",
+      "Cedar Light": "CC9FFF",
+      "Cedar Dark": "400568",
+      "Mono Light": "CC9FFF",
+      "Mono Dark": "400568"
+    },
+    "color/foreground/accent/purple/on-bold": {
+      "Light": "280840",
+      "Dark": "E7D5FE",
+      "EVA Light": "280840",
+      "EVA Dark": "E7D5FE",
+      "Cedar Light": "280840",
+      "Cedar Dark": "E7D5FE",
+      "Mono Light": "280840",
+      "Mono Dark": "E7D5FE"
+    },
+    "color/background/accent/gray/bold": {
+      "Light": "B1B3B6",
+      "Dark": "27292C",
+      "EVA Light": "B1B3B6",
+      "EVA Dark": "27292C",
+      "Cedar Light": "B1B3B6",
+      "Cedar Dark": "27292C",
+      "Mono Light": "B1B3B6",
+      "Mono Dark": "27292C"
+    },
+    "color/foreground/accent/gray/on-bold": {
+      "Light": "18191C",
+      "Dark": "DADCE1",
+      "EVA Light": "18191C",
+      "EVA Dark": "DADCE1",
+      "Cedar Light": "18191C",
+      "Cedar Dark": "DADCE1",
+      "Mono Light": "18191C",
+      "Mono Dark": "DADCE1"
     }
   },
   "radii": {

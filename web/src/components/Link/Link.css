@@ -19,6 +19,24 @@
   outline-offset: 2px;
 }
 
+/* On a coloured section: the section's own text colour. The underline still marks it as a link. */
+.link--on-color {
+  color: inherit;
+  text-decoration-color: currentColor;
+}
+
+.link--on-color:focus-visible {
+  outline-color: currentColor;
+}
+
+.link--title-3 {
+  font-family: var(--typography-font-family-display);
+  font-size: var(--typography-title-3-size);
+  line-height: var(--typography-title-3-line-height);
+  font-weight: var(--typography-title-3-weight-emphasized);
+  letter-spacing: var(--typography-title-3-letter-spacing);
+}
+
 .link--body-1 {
   font-size: var(--typography-body-1-size);
   line-height: var(--typography-body-1-line-height);
