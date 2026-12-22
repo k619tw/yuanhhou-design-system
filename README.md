@@ -32,7 +32,7 @@ iOS: open `ios/YuanhhouDS.xcodeproj` in Xcode and run the `YuanhhouDS` scheme on
 
 ## What is in it
 - Tokens from a Figma library: one colour palette (eleven hues, 50 to 900, at the same luminance per step) that every brand aliases, plus semantic colors in eight modes (Light, Dark, EVA Light, EVA Dark, Cedar Light, Cedar Dark, Mono Light, Mono Dark: each brand in Light and Dark), decorative accent colors in ten hues, spacing on an 8 pt scale, radius, sizes and typography with Web and iOS modes, and fonts per brand on web for text and headings (EVA Noto Serif JP, Cedar Cormorant Garamond with BIZ UDPMincho for Japanese, Mono Atkinson Hyperlegible Next; iOS keeps SF Pro).
-- Components: Button, Icon Button, Utility Icon, Badge, Card, Image Card, Link, Input, Toggle, Checkbox, Radio, Segmented Control, Accordion, Timeline and Description List (on iOS, the native `LabeledContent`).
+- Components: Button, Icon Button, Utility Icon, Badge, Card, Image Card, Link, Input, Toggle, Checkbox, Radio, Segmented Control, Accordion, Modal, Timeline, Description List (on iOS, the native `LabeledContent`) and Video Player (on iOS, the native `VideoPlayer`).
 - Accessibility: text pairs checked at 4.5:1 and borders at 3:1 in every mode; native controls first on iOS.
 - English and Japanese on both platforms.
 

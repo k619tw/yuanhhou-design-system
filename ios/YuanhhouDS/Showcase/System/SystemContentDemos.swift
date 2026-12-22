@@ -1,3 +1,4 @@
+import AVKit
 import SwiftUI
 import YuanhhouDSKit
 
@@ -125,5 +126,40 @@ struct ContentUnavailableDemo: View {
             Button("Browse") {}.buttonStyle(.borderedProminent)
         }
         .navigationTitle("Content unavailable")
+    }
+}
+
+struct VideoDemo: View {
+    @State private var player = Bundle.main.url(forResource: "themes", withExtension: "mp4").map { AVPlayer(url: $0) }
+    private let chapters: [(title: LocalizedStringKey, start: Double)] = [
+        ("Default", 0), ("EVA", 2.1), ("Cedar", 5.4), ("Mono", 8.8),
+    ]
+
+    var body: some View {
+        List {
+            HIGNote("The system video player has the controls people know: play, skip, sound, full screen, AirPlay and Picture in Picture. There is no design-system player on iOS.")
+            Section {
+                VideoPlayer(player: player)
+                    .aspectRatio(4 / 3, contentMode: .fit)
+                    .listRowInsets(EdgeInsets())
+                    .accessibilityLabel(Text("Design tokens change from theme to theme, and the same screen on web and iPhone follows."))
+            } footer: {
+                Text("One set of tokens, four themes, on web and iOS.")
+            }
+            Section {
+                ForEach(chapters, id: \.start) { chapter in
+                    Button(chapter.title) {
+                        player?.seek(to: CMTime(seconds: chapter.start, preferredTimescale: 600), toleranceBefore: .zero, toleranceAfter: .zero)
+                        player?.play()
+                    }
+                }
+            } header: {
+                Text("Chapters")
+            } footer: {
+                Text("The system player has no named chapters. When a film needs them, list them under it as buttons.")
+            }
+        }
+        .onDisappear { player?.pause() }
+        .navigationTitle("Video")
     }
 }
