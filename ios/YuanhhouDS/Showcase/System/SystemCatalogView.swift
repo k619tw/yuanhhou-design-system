@@ -53,6 +53,7 @@ struct SystemCatalogView: View {
                 NavigationLink("Labeled content") { LabeledContentDemo() }
                 NavigationLink("Disclosure group") { DisclosureGroupDemo() }
                 NavigationLink("Labels and SF Symbols") { LabelsDemo() }
+                NavigationLink("Video") { VideoDemo() }
                 NavigationLink("Content unavailable") { ContentUnavailableDemo() }
             } header: {
                 Text("Content")

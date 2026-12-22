@@ -16,6 +16,7 @@ import {
   SegmentedControlPage,
   TimelinePage,
   TogglePage,
+  VideoPlayerPage,
 } from './ComponentPages'
 import { ColorsPage, IconsPage, SpacingPage, TypographyPage } from './FoundationPages'
 
@@ -49,6 +50,7 @@ export const componentPages: PageEntry[] = [
   { id: 'segmented-control', title: 'section.segmentedControl', Page: SegmentedControlPage },
   { id: 'timeline', title: 'section.timeline', Page: TimelinePage },
   { id: 'toggle', title: 'section.toggle', Page: TogglePage },
+  { id: 'video-player', title: 'section.videoPlayer', Page: VideoPlayerPage },
 ]
 
 export function findPage(id: string) {

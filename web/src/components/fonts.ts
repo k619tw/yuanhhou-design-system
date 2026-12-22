@@ -4,16 +4,19 @@ import { displayFontHref } from './displayFonts'
 
 export { displayFontHref }
 
-/** The 31 Utility Icons (Figma page `Icons`), by Material Symbols name. iOS maps the same names to SF Symbols (`DSIcon`). */
+/** The 36 Utility Icons (Figma page `Icons`), by Material Symbols name. iOS maps the same names to SF Symbols (`DSIcon`). */
 export const dsIconNames = [
   'home', 'search', 'menu', 'close', 'settings', 'person', 'favorite', 'star', 'add', 'remove',
   'check', 'arrow_back', 'arrow_forward', 'chevron_left', 'chevron_right', 'expand_more', 'expand_less',
   'more_horiz', 'more_vert', 'delete', 'edit', 'share', 'info', 'warning', 'error', 'notifications',
   'mail', 'calendar_today', 'visibility', 'download', 'lock',
+  'play_arrow', 'pause', 'replay', 'volume_off', 'volume_up',
 ] as const
 
-/** The icons the components draw themselves (Accordion, Image Card link, Modal close). Every icon font includes them. */
-export const dsComponentIconNames = ['chevron_right', 'close', 'expand_more'] as const
+/** The icons the components draw themselves (Accordion, Image Card link, Modal close, Video Player). Every icon font includes them. */
+export const dsComponentIconNames = [
+  'chevron_right', 'close', 'error', 'expand_more', 'pause', 'play_arrow', 'replay', 'volume_off', 'volume_up',
+] as const
 
 const GOOGLE_FONTS = 'https://fonts.googleapis.com/css2'
 
@@ -22,7 +25,7 @@ export const textFontHref = `${GOOGLE_FONTS}?family=Figtree:wght@400;600&display
 
 /**
  * Material Symbols Rounded cut to the icons you name, plus the ones the components draw. Leave `names` out for the
- * 31 Utility Icons (about 11 KB). The whole font is 1.4 MB, so name every icon the app shows: an icon missing from the
+ * 36 Utility Icons (about 11 KB). The whole font is 1.4 MB, so name every icon the app shows: an icon missing from the
  * cut font shows nothing. `display=block` keeps an icon blank, not its name as text, while the font loads.
  */
 export function iconFontHref(names: readonly string[] = dsIconNames): string {

@@ -2,7 +2,8 @@
  * Run after npm run build:lib (CI: the Checks workflow).
  *
  *   1. Size budgets, gzipped: lib/index.js and lib/style.css. Raise a budget only on purpose, in a pull request that
- *      says why. Today (2.0.0) they are about 5 KB and 11 KB.
+ *      says why. Today (2.3.0) they are about 7 KB and 12 KB; Video Player
+ *      added about 2 KB and 0.7 KB, and the code for a film with no background is a file of its own, loaded only for one.
  *   2. style.css imports no remote URL. Before 2.0 it pulled all of Material Symbols (1.4 MB) through a
  *      render-blocking @import; fonts are now the app's choice (fontHrefs() or fonts.css).
  *   3. fonts.css is exactly fontHrefs(), so the two ways to load fonts never disagree.
@@ -25,7 +26,7 @@ const problems = []
 const notes = []
 
 // 1. Budgets (gzip, bytes).
-const BUDGETS = { 'index.js': 6 * 1024, 'style.css': 12 * 1024 }
+const BUDGETS = { 'index.js': 8 * 1024, 'style.css': 13 * 1024 }
 for (const [file, budget] of Object.entries(BUDGETS)) {
   const size = gz(file)
   notes.push(`${file} ${kb(size)} gzip (budget ${kb(budget)})`)

@@ -1,0 +1,382 @@
+{
+  "$schema": "./schema.json",
+  "name": "Video Player",
+  "anchor": "video-player",
+  "platforms": "web",
+  "summary": "A film with named chapters: Play, sound, and a line for each chapter that fills as it plays and jumps when pressed. On iOS use AVKit's native VideoPlayer.",
+  "figma": {
+    "name": "Video Player (Web)",
+    "node": "498:645",
+    "page": "Video Player",
+    "variants": 10,
+    "properties": [
+      {
+        "name": "State",
+        "type": "VARIANT",
+        "options": [
+          "Paused",
+          "Playing",
+          "Ended",
+          "Loading",
+          "Error"
+        ],
+        "default": "Paused",
+        "notes": "What the player is doing. Code sets it by itself"
+      },
+      {
+        "name": "On color",
+        "type": "VARIANT",
+        "options": [
+          "False",
+          "True"
+        ],
+        "default": "False",
+        "notes": "True on a colored section: the buttons, lines and text take the section's own text color"
+      },
+      {
+        "name": "Film",
+        "type": "SLOT",
+        "notes": "A frame of the film. Resize it to the film's own ratio"
+      },
+      {
+        "name": "Chapters",
+        "type": "SLOT",
+        "notes": "2 to 6 `_Video Chapter (Web)` instances"
+      },
+      {
+        "name": "Show sound",
+        "type": "BOOLEAN",
+        "default": false,
+        "notes": "Only for a film with sound. It starts muted"
+      },
+      {
+        "name": "Show caption",
+        "type": "BOOLEAN",
+        "default": false
+      },
+      {
+        "name": "Caption",
+        "type": "TEXT",
+        "notes": "One line under the controls"
+      }
+    ],
+    "description": {
+      "use": "showing how something works or moves in steps: a product demo, a feature, a process.",
+      "notFor": "a film with no steps to name (use the browser's own video controls), a picture that does not move (use an image), decoration behind text, or iOS.",
+      "rules": "name 2 to 6 chapters, one to three words each. Keep the film about as wide as the text beside it, and edge to edge on a phone. It plays by itself only with its sound off, and never with Reduce motion. On a colored section turn On color on for the player and its chapters, and set the section's 03 Section mode.",
+      "accessibility": "describe the whole film in alt, and give each film a name when a page has more than one. Every control is a real button in a 44 px target with a name in the page's language. A film with speech needs captions (tracks)."
+    }
+  },
+  "web": {
+    "component": "VideoPlayer",
+    "element": [
+      "figure"
+    ],
+    "codeNote": "; one set of labels does for every film",
+    "props": [
+      {
+        "name": "src",
+        "type": "object",
+        "required": true,
+        "figma": "Film",
+        "notes": "The film's address, or a function that finds it when it is needed (to decrypt it, or to keep it in memory)"
+      },
+      {
+        "name": "poster",
+        "type": "object",
+        "notes": "The film's first frame, as an address or a function"
+      },
+      {
+        "name": "alt",
+        "type": "string",
+        "required": true,
+        "notes": "What happens in the film, from start to end"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "notes": "The film's name, in a few words. It names the player and follows each control's name (\"Play the video: Tokens\")"
+      },
+      {
+        "name": "chapters",
+        "type": "array",
+        "required": true,
+        "figma": "Chapters",
+        "notes": "Each { label, start, still? }, in seconds. A jump while paused lands on still"
+      },
+      {
+        "name": "labels",
+        "type": "object",
+        "required": true,
+        "notes": "The player's words, translated by the app; one set does for every film"
+      },
+      {
+        "name": "ratio",
+        "type": "string",
+        "default": "16 / 9",
+        "notes": "Width / height of the film"
+      },
+      {
+        "name": "caption",
+        "type": "node",
+        "figma": "Caption"
+      },
+      {
+        "name": "autoPlay",
+        "type": "boolean",
+        "default": false,
+        "notes": "Plays by itself, muted, while at least half of it is on screen. Not with reduced motion"
+      },
+      {
+        "name": "loop",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "name": "sound",
+        "type": "boolean",
+        "default": false,
+        "figma": "Show sound"
+      },
+      {
+        "name": "restAt",
+        "type": "number",
+        "notes": "The moment, in seconds, it rests on when it does not play by itself"
+      },
+      {
+        "name": "reduceMotion",
+        "type": "boolean",
+        "notes": "For an app with its own motion setting; without it, the device's setting counts"
+      },
+      {
+        "name": "transparent",
+        "type": "boolean",
+        "default": false,
+        "notes": "The film has no background: its file holds the picture on black, and its matte below it or on its right"
+      },
+      {
+        "name": "onColor",
+        "type": "boolean",
+        "default": false,
+        "figma": "On color"
+      },
+      {
+        "name": "tracks",
+        "type": "node",
+        "notes": "<track> elements"
+      }
+    ]
+  },
+  "examples": [
+    {
+      "name": "Chapters",
+      "tree": {
+        "type": "VideoPlayer",
+        "props": {
+          "src": "/demo.mp4",
+          "poster": "/demo.jpg",
+          "alt": "A button is drawn in Figma, built in code and checked on a phone.",
+          "name": "From design to phone",
+          "autoPlay": true,
+          "chapters": [
+            {
+              "label": "Design",
+              "start": 0,
+              "still": 1.8
+            },
+            {
+              "label": "Build",
+              "start": 3.4,
+              "still": 4.5
+            },
+            {
+              "label": "Check",
+              "start": 5.8,
+              "still": 8
+            }
+          ],
+          "labels": {
+            "play": "Play the video",
+            "pause": "Pause the video",
+            "replay": "Replay the video",
+            "mute": "Turn sound off",
+            "unmute": "Turn sound on",
+            "chapters": "Jump to a moment in the video",
+            "video": "video",
+            "loading": "The video is loading",
+            "error": "The video didn’t load. Press Play to try again."
+          }
+        }
+      }
+    },
+    {
+      "name": "With sound and a caption",
+      "tree": {
+        "type": "VideoPlayer",
+        "props": {
+          "src": "/talk.mp4",
+          "poster": "/talk.jpg",
+          "alt": "A button is drawn in Figma, built in code and checked on a phone, with a voice explaining each step.",
+          "name": "How a button is made",
+          "sound": true,
+          "caption": "From a drawing to a phone in one minute",
+          "chapters": [
+            {
+              "label": "Design",
+              "start": 0,
+              "still": 1.8
+            },
+            {
+              "label": "Build",
+              "start": 3.4,
+              "still": 4.5
+            },
+            {
+              "label": "Check",
+              "start": 5.8,
+              "still": 8
+            }
+          ],
+          "labels": {
+            "play": "Play the video",
+            "pause": "Pause the video",
+            "replay": "Replay the video",
+            "mute": "Turn sound off",
+            "unmute": "Turn sound on",
+            "chapters": "Jump to a moment in the video",
+            "video": "video",
+            "loading": "The video is loading",
+            "error": "The video didn’t load. Press Play to try again."
+          },
+          "tracks": {
+            "type": "track",
+            "props": {
+              "kind": "captions",
+              "src": "/talk.vtt",
+              "srcLang": "en",
+              "label": "English",
+              "default": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "See-through, on a colored section",
+      "tree": {
+        "type": "VideoPlayer",
+        "props": {
+          "src": "/tokens.webm",
+          "poster": "/tokens.webp",
+          "alt": "A color changes in Figma, and then in the web and iOS code.",
+          "name": "One color, everywhere",
+          "transparent": true,
+          "onColor": true,
+          "autoPlay": true,
+          "chapters": [
+            {
+              "label": "Design",
+              "start": 0,
+              "still": 1.8
+            },
+            {
+              "label": "Build",
+              "start": 3.4,
+              "still": 4.5
+            },
+            {
+              "label": "Check",
+              "start": 5.8,
+              "still": 8
+            }
+          ],
+          "labels": {
+            "play": "Play the video",
+            "pause": "Pause the video",
+            "replay": "Replay the video",
+            "mute": "Turn sound off",
+            "unmute": "Turn sound on",
+            "chapters": "Jump to a moment in the video",
+            "video": "video",
+            "loading": "The video is loading",
+            "error": "The video didn’t load. Press Play to try again."
+          }
+        }
+      }
+    }
+  ],
+  "parts": [
+    {
+      "name": "_Video Chapter (Web)",
+      "platforms": "web",
+      "docs": "table",
+      "summary": "One chapter of a Video Player (Web): a line and a name. Use it only in the player's Chapters slot.",
+      "figma": {
+        "node": "498:132",
+        "page": "Video Player",
+        "variants": 6,
+        "properties": [
+          {
+            "name": "Progress",
+            "type": "VARIANT",
+            "options": [
+              "Upcoming",
+              "Current",
+              "Played"
+            ],
+            "default": "Upcoming",
+            "notes": "One Current at a time. After the end, all are Played"
+          },
+          {
+            "name": "On color",
+            "type": "VARIANT",
+            "options": [
+              "False",
+              "True"
+            ],
+            "default": "False",
+            "notes": "The same as the player's"
+          },
+          {
+            "name": "Label",
+            "type": "TEXT",
+            "notes": "One to three words"
+          }
+        ],
+        "description": {
+          "use": "naming one moment of the film, in the order it happens.",
+          "rules": "every chapter before the Current one is Played, every one after it Upcoming. Make each about as wide as its part of the film. Set On color like the player.",
+          "accessibility": "a real button that jumps to the moment; the current one is aria-current=\"step\"."
+        }
+      }
+    }
+  ],
+  "whenToUse": [
+    "To show how something works or moves, in steps that are worth a name: a product demo, a feature, a process.",
+    "Not for a film with no steps to name: the browser's own `<video controls>` does that, with full screen and captions built in.",
+    "Not for a picture that does not move (use an image), or for decoration behind text."
+  ],
+  "do": [
+    "Name 2 to 6 chapters with one to three words each (\"Design\", \"Build\", \"Check\").",
+    "Give each chapter a `still`, a moment where its picture has settled, so a jump while paused never lands between two pictures.",
+    "Give it a `poster`, the film's first frame, so the place is never empty.",
+    "Keep it about as wide as the text beside it on a computer, and edge to edge on a phone (`--video-player-radius: 0`).",
+    "On a colored section, turn `On color` on."
+  ],
+  "dont": [
+    "Don't play sound by itself; the film starts muted, with a button for the sound.",
+    "Don't say something only in the film; the text beside it says it too.",
+    "Don't put a card or a black background around a film that has its own.",
+    "Don't build a player on iOS; use `VideoPlayer` from AVKit."
+  ],
+  "accessibility": [
+    "The film is one picture (`role=\"img\"`) with a description of what happens in it (`alt`), since some screen readers pass over a video without its own controls.",
+    "With more than one film on a page, give each a `name`. It names the player and follows the name of each control (\"Play the video: Tokens\"), so they can be told apart in a list of buttons.",
+    "Play, sound and every chapter are native buttons with a name, reached with Tab, in a target of 44 px. The current chapter has `aria-current=\"step\"`.",
+    "Anything that moves for more than 5 seconds can be paused: Play is always there, and a film that was paused stays paused.",
+    "With reduced motion it does not play by itself; it rests on its poster or on `restAt`. Pressing Play still plays it.",
+    "Loading and a film that did not load are read out (`role=\"status\"`). The error has an icon and says how to try again.",
+    "A film with speech needs captions: pass `<track kind=\"captions\" default>` in `tracks`. `default` shows them, since the player has no captions button.",
+    "Forced colours: the chapter lines are drawn in system colours (`CanvasText` and `Highlight`)."
+  ]
+}

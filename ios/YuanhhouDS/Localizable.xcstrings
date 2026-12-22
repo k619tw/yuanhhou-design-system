@@ -517,6 +517,16 @@
       "extractionState" : "manual",
       "shouldTranslate" : false
     },
+    "Chapters" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "チャプター"
+          }
+        }
+      }
+    },
     "Checkbox" : {
       "localizations" : {
         "ja" : {
@@ -1006,6 +1016,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "デザインシステムのリンク"
+          }
+        }
+      }
+    },
+    "Design tokens change from theme to theme, and the same screen on web and iPhone follows." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "デザイントークンがテーマごとに変わり、WebとiPhoneの同じ画面もそれに合わせて変わります。"
           }
         }
       }
@@ -2099,6 +2119,16 @@
         }
       }
     },
+    "Mono" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "モノクロ"
+          }
+        }
+      }
+    },
     "Month" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2323,6 +2353,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "複数から1つ：ピッカー（インライン）"
+          }
+        }
+      }
+    },
+    "One set of tokens, four themes, on web and iOS." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ひとつのトークンで、4つのテーマをWebとiOSに。"
           }
         }
       }
@@ -3350,6 +3390,26 @@
         }
       }
     },
+    "The system player has no named chapters. When a film needs them, list them under it as buttons." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "システムのプレーヤーには名前付きのチャプターがありません。必要な場合は、動画の下にボタンとして並べます。"
+          }
+        }
+      }
+    },
+    "The system video player has the controls people know: play, skip, sound, full screen, AirPlay and Picture in Picture. There is no design-system player on iOS." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "システムの動画プレーヤーには、再生、スキップ、音量、全画面表示、AirPlay、ピクチャインピクチャなど、使い慣れた操作がそろっています。iOSにデザインシステムのプレーヤーはありません。"
+          }
+        }
+      }
+    },
     "The whole card is one button. Keep the text short: VoiceOver reads all of it." : {
       "localizations" : {
         "ja" : {
@@ -3539,6 +3599,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "縦"
+          }
+        }
+      }
+    },
+    "Video" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "動画"
           }
         }
       }

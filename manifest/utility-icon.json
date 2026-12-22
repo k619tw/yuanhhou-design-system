@@ -3,7 +3,7 @@
   "name": "Utility Icon",
   "anchor": "utility-icon",
   "platforms": "shared",
-  "summary": "A display-only icon from Material Symbols Rounded, one of the 31 in the set. Not clickable: an icon that triggers an action is an Icon Button.",
+  "summary": "A display-only icon from Material Symbols Rounded, one of the 36 in the set. Not clickable: an icon that triggers an action is an Icon Button.",
   "figma": {
     "page": "Icons",
     "variants": 3,
