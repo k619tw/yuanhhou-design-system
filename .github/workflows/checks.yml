@@ -7,7 +7,7 @@
 #   check-strings.mjs       every iOS string has Japanese, and the catalogs are in the layout Xcode writes
 #   manifest.mjs --check    the component manifests are valid and the docs and type check they write are up to date
 #   web/scripts/check-package.mjs  size budgets, no remote @import in style.css, icon lists match, tree-shaking
-# iOS builds and tests (xcodebuild) still run on a Mac before release; this job is Linux only.
+# iOS builds and tests (xcodebuild) run in ios.yml, on a Mac runner; this job is Linux only.
 name: Checks
 
 on:

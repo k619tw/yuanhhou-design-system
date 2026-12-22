@@ -96,7 +96,7 @@ flowchart TD
   V --> OK{"All clean?"}
   OK -- no --> AP
   OK -- yes --> REP["6. Report<br/>what changed, what was not verified"]
-  REP --> PR["Pull request, visual changes listed<br/>Checks run in CI: tokens, contrast,<br/>rule checks, web build and lint<br/>Visual: every page in 8 modes vs main<br/>Figma parity report"]
+  REP --> PR["Pull request, visual changes listed<br/>Checks run in CI: tokens, contrast,<br/>rule checks, web build and lint<br/>iOS: package tests and demo app build<br/>Visual: every page in 8 modes vs main<br/>Figma parity report"]
   PR --> M["Merge to main<br/>once the checks pass"]
   M --> REL["/release<br/>Tokens library published? check-published.mjs<br/>version · CHANGELOG.md · Figma Release Note<br/>test in an outside app · re-sync Claude Design · push to main<br/>GitHub Actions: Claude Design holds the version?<br/>GitHub Actions: tag vX.Y.Z, GitHub release, npm<br/>DS - Components library: you publish"]
   REL --> AD["Adopt<br/>portfolio pull request: new @yuanhhou/ds + YuanhhouDSKit pin<br/>its checks · merge deploys yuanhhou.com · live check<br/>Figma Live page"]
@@ -110,7 +110,7 @@ Everything else in the flow is a command or a workflow. These steps stay with a 
 | Step | Why it is manual | What checks it |
 |---|---|---|
 | Publishing the Figma libraries (Tokens, DS - Components) | Figma has no API to publish a library | `tokens/check-published.mjs` for the Tokens library, in the `/release` preflight. DS - Components: none yet |
-| iOS build, tests and the simulator | They need Xcode on a Mac; CI here is Linux | `xcodebuild` and `xcodebuild test` on the Mac before a release |
+| Looking at iOS in the simulator | It needs a person and a Mac | The iOS workflow builds the demo app and runs the package tests on every pull request that touches `ios/` or `tokens/` |
 | Native first before building, the Figma doc frames, status colours | They need judgement | The GM assistant and the checks a person makes in [checks.md](checks.md) |
 | Whether a visual change was meant | Only the author knows | The Visual workflow fails on a changed page the pull request does not list |
 | Re-syncing Claude Design | Only a Claude session with the artifact tools can write it | `scripts/check-claude-design.mjs` in the release workflow refuses a version Claude Design does not hold |
