@@ -35,7 +35,7 @@ export const MODES = [
   { id: 'mono-dark', theme: 'mono', appearance: 'dark', name: 'Mono Dark' },
 ]
 const VIEWPORT = { width: 1024, height: 768 }
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.json': 'application/json' }
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.webm': 'video/webm', '.woff2': 'font/woff2', '.json': 'application/json' }
 
 /* A static server for a built demo (hash routes, so every path is a file or index.html). */
 export function serve(dist) {
@@ -44,8 +44,17 @@ export function serve(dist) {
     const path = decodeURIComponent(new URL(req.url, 'http://x').pathname)
     let file = join(root, path)
     if (!file.startsWith(root) || !existsSync(file) || path.endsWith('/')) file = join(root, 'index.html')
-    res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' })
-    res.end(readFileSync(file))
+    const type = TYPES[extname(file)] ?? 'application/octet-stream'
+    const body = readFileSync(file)
+    // A part of a file, so a film can jump to a chapter.
+    const [, from, to] = req.headers.range?.match(/^bytes=(\d+)-(\d*)$/) ?? []
+    if (from && Number(from) < body.length) {
+      const last = Math.min(Number(to || body.length), body.length - 1)
+      res.writeHead(206, { 'content-type': type, 'content-range': `bytes ${from}-${last}/${body.length}` })
+      return res.end(body.subarray(Number(from), last + 1))
+    }
+    res.writeHead(200, { 'content-type': type, 'accept-ranges': 'bytes' })
+    res.end(body)
   })
   return new Promise((done) => server.listen(0, () => done({ url: `http://localhost:${server.address().port}/`, close: () => server.close() })))
 }

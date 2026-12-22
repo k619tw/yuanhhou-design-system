@@ -18,8 +18,13 @@ import {
   SegmentedControl,
   Timeline,
   Toggle,
+  VideoPlayer,
 } from '@yuanhhou/ds'
 import { useI18n } from '@/i18n/i18n'
+import themesFilm from './media/themes.webm'
+import themesPoster from './media/themes.webp'
+import tokensFilm from './media/tokens-see-through.webm'
+import tokensPoster from './media/tokens-see-through.webp'
 import { ShowcasePage, ShowcaseSection } from './Showcase'
 
 const buttonTypes = ['primary', 'secondary', 'tertiary', 'alert'] as const
@@ -559,6 +564,65 @@ export function TogglePage() {
         <Toggle label={t('toggle.disabledOff')} disabled />
         <Toggle label={t('toggle.disabledOn')} disabled defaultChecked />
       </div>
+    </ShowcasePage>
+  )
+}
+
+export function VideoPlayerPage() {
+  const { t } = useI18n()
+  const labels = {
+    play: t('video.play'),
+    pause: t('video.pause'),
+    replay: t('video.replay'),
+    mute: t('video.mute'),
+    unmute: t('video.unmute'),
+    chapters: t('video.jump'),
+    video: t('video.kind'),
+    loading: t('video.loading'),
+    error: t('video.error'),
+  }
+  return (
+    <ShowcasePage title={t('section.videoPlayer')}>
+      <ShowcaseSection title={t('video.chapters')} note={t('video.chaptersNote')}>
+        <VideoPlayer
+          src={themesFilm}
+          poster={themesPoster}
+          alt={t('video.themesAlt')}
+          ratio="4 / 3"
+          autoPlay
+          caption={t('video.themesCaption')}
+          labels={labels}
+          chapters={[
+            { label: t('theme.default'), start: 0, still: 0.5 },
+            { label: t('theme.eva'), start: 2.1, still: 3.3 },
+            { label: t('theme.cedar'), start: 5.4, still: 6.6 },
+            { label: t('theme.mono'), start: 8.8, still: 9.9 },
+          ]}
+          style={{ maxWidth: 640 }}
+        />
+      </ShowcaseSection>
+      <ShowcaseSection title={t('onColor')} note={t('video.onColorNote')}>
+        <OnColorBand hue="purple">
+          <VideoPlayer
+            src={tokensFilm}
+            poster={tokensPoster}
+            alt={t('video.tokensAlt')}
+            ratio="708 / 486"
+            autoPlay
+            transparent
+            onColor
+            labels={labels}
+            chapters={[
+              { label: t('video.figma'), start: 0, still: 1.8 },
+              { label: t('video.export'), start: 3.4, still: 4.5 },
+              { label: t('video.generate'), start: 5.8, still: 8 },
+              { label: t('video.check'), start: 8.95, still: 10.6 },
+            ]}
+            style={{ maxWidth: 480 }}
+          />
+        </OnColorBand>
+      </ShowcaseSection>
+      <p className="showcase-note text-body-2">{t('video.iosNote')}</p>
     </ShowcasePage>
   )
 }

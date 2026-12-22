@@ -41,7 +41,7 @@ React 19 is a peer dependency.
 
 ### Fonts
 `style.css` loads no web fonts: an `@import` in a style sheet holds back the first paint, and the whole icon font is 1.4 MB. Load them yourself, in one of three ways:
-- **Best:** put the links in your HTML, as in the Vite example above. `@yuanhhou/ds/fonts` (no React, safe in a build script) gives the addresses: `fontHrefs()` returns the text font and the icon font, and `iconFontHref(names)` cuts Material Symbols Rounded to the icons you name (always with the ones the components draw). Leave `names` out for the 31 Utility Icons (`dsIconNames`), about 11 KB. Name every icon your app shows: an icon missing from the cut font shows nothing.
+- **Best:** put the links in your HTML, as in the Vite example above. `@yuanhhou/ds/fonts` (no React, safe in a build script) gives the addresses: `fontHrefs()` returns the text font and the icon font, and `iconFontHref(names)` cuts Material Symbols Rounded to the icons you name (always with the ones the components draw). Leave `names` out for the 36 Utility Icons (`dsIconNames`), about 11 KB. Name every icon your app shows: an icon missing from the cut font shows nothing.
 - **At runtime:** add a `<link rel="stylesheet">` for each of `fontHrefs()` when the app starts, as the demo does.
 - **Simplest:** `import '@yuanhhou/ds/fonts.css'` after `style.css`. It is the same two fonts through `@import`, so it is slower to first paint.
 

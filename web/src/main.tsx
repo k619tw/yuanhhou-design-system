@@ -7,7 +7,7 @@ import { I18nProvider } from '@/i18n/I18nProvider'
 import './styles/global.css'
 import { fontHrefs } from '@yuanhhou/ds'
 
-// The demo shows the 31 Utility Icons, so it loads the default icon font. Apps put these links in their HTML.
+// The demo shows the 36 Utility Icons, so it loads the default icon font. Apps put these links in their HTML.
 for (const href of fontHrefs()) {
   const link = document.createElement('link')
   link.rel = 'stylesheet'

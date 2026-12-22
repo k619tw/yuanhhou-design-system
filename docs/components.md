@@ -6,7 +6,7 @@ Component documentation for the DS - Components Figma file (`GLymoPHNnAmM4irCifF
 |---|---|---|---|
 | [Button](#button) | Trigger an action | Yes | `Button` |
 | [Icon Button](#icon-button) | Icon-only action | Yes | `Icon Button` |
-| [Utility Icon](#utility-icon) | Display-only icon (31 Material Rounded) | No | `Icons` |
+| [Utility Icon](#utility-icon) | Display-only icon (36 Material Rounded) | No | `Icons` |
 | [Badge](#badge) | Status label | No | `Badge` |
 | [Card](#card) | A surface that groups content, or one link | When it is a link | `Card` |
 | [Image Card](#image-card) | Media card with text and actions, or one link (link card) | Via inner controls, or as one link | `Image Card` |
@@ -20,6 +20,7 @@ Component documentation for the DS - Components Figma file (`GLymoPHNnAmM4irCifF
 | [Modal](#modal) | `Modal (Web)`: a dialog for a short decision or task. iOS: the native sheet, alert or confirmation dialog | Yes | `Modal` |
 | [Description List](#description-list) | `Description List (Web)`: term and value pairs. iOS: `Labeled Content (iOS)`, the native `LabeledContent` | No | `Description List` |
 | [Timeline](#timeline) | Moments in order on a vertical line | No | `Timeline` |
+| [Video Player](#video-player) | `Video Player (Web)`: a film with named chapters. iOS: the native `VideoPlayer` | Yes | `Video Player` |
 | [List Section (iOS)](#list-section-ios) | iOS only: groups iOS rows (Input, Toggle, Checkmark Row, Picker) with a header and footer | Via its rows | `List Section (iOS)` |
 
 
@@ -29,7 +30,7 @@ Component documentation for the DS - Components Figma file (`GLymoPHNnAmM4irCifF
 - **Color** binds only to the Tokens library (`02 Semantics`) and follows the pairing table in the rules file. All text pairs pass 4.5:1 in all eight modes (Light, Dark, EVA Light, EVA Dark, Cedar Light, Cedar Dark, Mono Light, Mono Dark).
 - **Type** uses the text styles `<Style>/Regular|Emphasized`. On web every style follows the brand's fonts: Figtree in Default, Noto Serif JP in EVA, Cormorant Garamond (BIZ UDPMincho for Japanese) in Cedar, Atkinson Hyperlegible Next in Mono, with heavier weights for Large Title and Title 1 to 3 in EVA and Mono (Bold 700; the other styles stay Regular 400). Platform mode `iOS` switches to SF Pro in every brand.
 - **Display** (web only) is for the first line of a page (`Display 1`), a page title (`Display 2`) and the title of a full-width section (`Display 3`). Its size follows the window: 42 to 84, 32 to 62 and 28 to 46, one step smaller in Japanese. Everything inside a page or a component stays on Large Title and below. On iOS use Large Title, the largest Dynamic Type style.
-- **On color:** a component that also works on a colored section has an `On color` property (web `onColor`). It takes the section's own text color instead of its usual tokens. In Figma set the section frame's `03 Section` mode to the hue, and every On color component inside follows. Today: Link and Description List. Buttons, badges and cards bring their own fill, so they need no such setting.
+- **On color:** a component that also works on a colored section has an `On color` property (web `onColor`). It takes the section's own text color instead of its usual tokens. In Figma set the section frame's `03 Section` mode to the hue, and every On color component inside follows. Today: Link, Description List and Video Player. Buttons, badges and cards bring their own fill, so they need no such setting.
 - **States:** Pressed and Disabled are designed. Hover and Focus are not yet in Figma; implement focus as a 2px `--color-border-focus` outline.
 - **Forced colours** (Windows contrast themes): the browser replaces background colours there, so a state shown only by a background (a thumb, a knob, a dot) disappears. Such parts also get a `@media (forced-colors: active)` style in system colours (`Highlight` for the selection, `GrayText` for Disabled), as native controls are drawn there. Check it in Chromium with forced colours emulated.
 - **Sizes** use size tokens where they exist (icons: `size/icon/*`).
@@ -39,7 +40,7 @@ Component documentation for the DS - Components Figma file (`GLymoPHNnAmM4irCifF
   | Name | Use on | Today |
   |---|---|---|
   | no suffix | web and iOS (shared) | Button, Icon Button, Utility Icon, Badge, Card, Image Card, Timeline |
-  | `(Web)` | web only, because iOS has a native control | `Accordion (Web)`, `Input (Web)`, `Link (Web)`, `Modal (Web)`, `Toggle (Web)`, `Checkbox (Web)`, `Checkbox Group (Web)`, `_Radio (Web)`, `Radio Group (Web)`, `Segmented Control (Web)`, `_Segment (Web)`, `Description List (Web)` |
+  | `(Web)` | web only, because iOS has a native control | `Accordion (Web)`, `Input (Web)`, `Link (Web)`, `Modal (Web)`, `Toggle (Web)`, `Checkbox (Web)`, `Checkbox Group (Web)`, `_Radio (Web)`, `Radio Group (Web)`, `Segmented Control (Web)`, `_Segment (Web)`, `Description List (Web)`, `Video Player (Web)`, `_Video Chapter (Web)` |
   | `(iOS)` | iOS only: the native control shown with our tokens | `Accordion (iOS)`, `Input (iOS)`, `Link (iOS)`, `Toggle (iOS)`, `Checkmark Row (iOS)`, `Picker (iOS)`, `List Section (iOS)`, `Labeled Content (iOS)` |
 
   An iOS screen uses no-suffix and `(iOS)` components, never `(Web)`; a web screen the reverse. When a platform has the control, no DS component is built there (hard rule, root `CLAUDE.md`): the `(iOS)` copy only shows the native control. Rows go in `List Section (iOS)`. Later, Android gets `(Android)`. Use a variant instead of a separate component only when the parts are the same and only sizes differ.
@@ -225,14 +226,14 @@ import { IconButton } from '../components'
 
 ## Utility Icon
 
-A display-only icon from Material Symbols Rounded. Figma: page `Icons`, 31 component sets named `Utility Icon/<name>`, each with a `Size` variant.
+A display-only icon from Material Symbols Rounded. Figma: page `Icons`, 36 component sets named `Utility Icon/<name>`, each with a `Size` variant.
 
 ### When to use
 - To support a label or status inside something that is already interactive or purely informational: Button, Badge, Input, list rows.
 - Not clickable. If the icon needs to trigger an action, use an [Icon Button](#icon-button).
 
-### Icons (v1, 31)
-`home` `search` `menu` `close` `settings` `person` `favorite` `star` `add` `remove` `check` `arrow_back` `arrow_forward` `chevron_left` `chevron_right` `expand_more` `expand_less` `more_horiz` `more_vert` `delete` `edit` `share` `info` `warning` `error` `notifications` `mail` `calendar_today` `visibility` `download` `lock`
+### Icons (v1, 36)
+`home` `search` `menu` `close` `settings` `person` `favorite` `star` `add` `remove` `check` `arrow_back` `arrow_forward` `chevron_left` `chevron_right` `expand_more` `expand_less` `more_horiz` `more_vert` `delete` `edit` `share` `info` `warning` `error` `notifications` `mail` `calendar_today` `visibility` `download` `lock` `play_arrow` `pause` `replay` `volume_off` `volume_up`
 
 The set name is the Material Symbols ligature name, so `Utility Icon/search` maps to the text `search` in the Material Symbols Rounded font.
 
@@ -280,7 +281,7 @@ import { Icon } from '../components'
 ```
 `name` is the exact Material Symbols name; `size`: `small` (16) `medium` (20, default) `large` (24), mapped to `--size-icon-sm|md|lg`. The component renders `aria-hidden="true"` and `translate="no"`; it is never interactive. See `web/src/styles/tokens.css`.
 
-The font is not in `style.css`. Put `fontHrefs()` in `<link rel="stylesheet">` tags (or import `@yuanhhou/ds/fonts.css`): it loads Material Symbols Rounded cut to the 31 Utility Icons and the icons the components draw, about 11 KB instead of 1.4 MB. An app that shows other icons passes its own list, `fontHrefs(['search', 'pets'])`: an icon missing from the list shows nothing. `dsIconNames` lists the 31.
+The font is not in `style.css`. Put `fontHrefs()` in `<link rel="stylesheet">` tags (or import `@yuanhhou/ds/fonts.css`): it loads Material Symbols Rounded cut to the 36 Utility Icons and the icons the components draw, about 11 KB instead of 1.4 MB. An app that shows other icons passes its own list, `fontHrefs(['search', 'pets'])`: an icon missing from the list shows nothing. `dsIconNames` lists the 36.
 
 ### iOS
 Figma shows the Material glyph because Utility Icon is shared. On iOS the same icon renders as the mapped SF Symbol (`DSIcon.search.image`, see [ios.md](ios.md)), sized with the same `size/icon/*` tokens. `(iOS)` components in Figma draw SF Symbol glyphs directly (SF Pro, sized by a text style), never Material icons.
@@ -1651,3 +1652,138 @@ DSTimeline([
 
 ### Related
 [Description List](#description-list) · [Card](#card)
+
+## Video Player
+
+A film with named chapters: Play, sound, and a line for each chapter that fills as it plays and jumps when pressed. Figma: page `Video Player`, component sets `Video Player (Web)` (node `498:645`, 10 variants) and `_Video Chapter (Web)` (node `498:132`, 6 variants). **Web only.** On iOS use AVKit's native `VideoPlayer` ([iOS](#ios-video-player)).
+
+**Native first:** the browser has a player, `<video controls>`, but no way to name moments in it, and it cannot show a film with no background. This one is built on the native `<video>` for those two jobs. For any other film, use `<video controls>`.
+
+### When to use
+- To show how something works or moves, in steps that are worth a name: a product demo, a feature, a process.
+- Not for a film with no steps to name: the browser's own `<video controls>` does that, with full screen and captions built in.
+- Not for a picture that does not move (use an image), or for decoration behind text.
+
+### Anatomy
+1. Film: the picture, with its poster under it until it has loaded
+2. Play: a Small Secondary [Icon Button](#icon-button): Play, Pause, or Replay after the end. While the film loads, a ring turns in it
+3. Sound (optional): the same button, for a film with sound
+4. Chapters: a line and a name each. The line fills as the film plays
+5. Error: shown under the controls when the film did not load
+6. Caption (optional)
+
+### Properties
+| Property | Values | Notes |
+|---|---|---|
+| State | Paused (default), Playing, Ended, Loading, Error | What the player is doing. Code sets it by itself |
+| On color | False (default), True | True on a colored section: the buttons, lines and text take the section's own text color |
+| Film | slot | A frame of the film. Resize it to the film's own ratio |
+| Chapters | slot | 2 to 6 `_Video Chapter (Web)` instances |
+| Show sound | boolean, default off | Only for a film with sound. It starts muted |
+| Show caption | boolean, default off | |
+| Caption | text | One line under the controls |
+
+`_Video Chapter (Web)`:
+
+| Property | Values | Notes |
+|---|---|---|
+| Progress | Upcoming (default), Current, Played | One Current at a time. After the end, all are Played |
+| On color | False (default), True | The same as the player's |
+| Label | text | One to three words |
+
+### Layout
+| Part | Value / token |
+|---|---|
+| Film | the film's own ratio, 16:9 by default; radius `radius/card` (follows the brand; none for a see-through film) |
+| Between the film, controls and caption | 12 (`spacing/md`) |
+| Beside the controls and the caption | 8 (`spacing/sm`) |
+| Play and Sound | 32 (`size/control/sm`), icon Medium (20), 12 apart (`spacing/md`); each takes presses in 44 |
+| Chapter | at least 44 high; line 6 high, radius `radius/full`, 12 from the top (`spacing/md`); name `Caption 1/Emphasized`, 8 under the line (`spacing/sm`); 4 between chapters (`spacing/xs`) |
+| Chapter width | its share of the film's length, never narrower than its longest word |
+| Narrower than 480 | the chapters take a row of their own under the buttons |
+| Caption, error | `Body 2/Regular` |
+
+An app can set three CSS variables on the player or around it: `--video-player-radius` (0 where the film runs from edge to edge), `--video-player-background` (behind the film while it loads) and `--video-player-inset` (beside the controls and the caption).
+
+### Color tokens
+| Part | Token |
+|---|---|
+| Behind the film while it loads | `background/secondary` |
+| Play and Sound | `foreground/brand` and `border/brand`, as Secondary Icon Buttons |
+| Chapter line, played | `action/primary` |
+| Chapter line, still to play | the same color at 28% |
+| Current chapter's name | `foreground/primary` |
+| Other chapters' names, caption | `foreground/secondary` |
+| Error | `foreground/error` |
+| On color | everything takes the section's own text color: `color/section/foreground` in Figma, `currentColor` in code |
+
+### Do
+- Name 2 to 6 chapters with one to three words each ("Design", "Build", "Check").
+- Give each chapter a `still`, a moment where its picture has settled, so a jump while paused never lands between two pictures.
+- Give it a `poster`, the film's first frame, so the place is never empty.
+- Keep it about as wide as the text beside it on a computer, and edge to edge on a phone (`--video-player-radius: 0`).
+- On a colored section, turn `On color` on.
+
+### Don't
+- Don't play sound by itself; the film starts muted, with a button for the sound.
+- Don't say something only in the film; the text beside it says it too.
+- Don't put a card or a black background around a film that has its own.
+- Don't build a player on iOS; use `VideoPlayer` from AVKit.
+
+### Accessibility
+- The film is one picture (`role="img"`) with a description of what happens in it (`alt`), since some screen readers pass over a video without its own controls.
+- Play, sound and every chapter are native buttons with a name, reached with Tab, in a target of 44 px. The current chapter has `aria-current="step"`.
+- Anything that moves for more than 5 seconds can be paused: Play is always there, and a film that was paused stays paused.
+- With reduced motion it does not play by itself; it rests on its poster or on `restAt`. Pressing Play still plays it.
+- Loading and a film that did not load are read out (`role="status"`). The error has an icon and says how to try again.
+- A film with speech needs captions: pass `<track kind="captions" default>` in `tracks`. `default` shows them, since the player has no captions button.
+- Forced colours: the chapter lines are drawn in system colours (`CanvasText` and `Highlight`).
+
+### Code mapping
+Source: `web/src/components/VideoPlayer`.
+```tsx
+import { VideoPlayer } from '@yuanhhou/ds'
+
+<VideoPlayer
+  src="/demo.mp4"
+  poster="/demo.jpg"
+  alt="A button is drawn in Figma, built in code and checked on a phone."
+  autoPlay
+  chapters={[
+    { label: 'Design', start: 0, still: 1.8 },
+    { label: 'Build', start: 3.4, still: 4.5 },
+    { label: 'Check', start: 5.8, still: 8 },
+  ]}
+  labels={{
+    play: 'Play the video',
+    pause: 'Pause the video',
+    replay: 'Replay the video',
+    mute: 'Turn sound off',
+    unmute: 'Turn sound on',
+    chapters: 'Jump to a moment in the video',
+    video: 'video',
+    loading: 'The video is loading',
+    error: 'The video didn’t load. Press Play to try again.',
+  }}
+/>
+```
+- **When it loads.** The poster loads within two screens of the page's window, the film within one, and a film that does not play by itself only when Play or a chapter is pressed. The controls work while it loads.
+- **Playing.** `autoPlay` plays it muted while at least half of it is on screen, and pauses it when it leaves. `loop` starts it again at the end; without it the film rests on its last frame and Play becomes Replay. With reduced motion it does not play by itself: it shows the moment `restAt`, or its poster. `reduceMotion` is for an app with a motion setting of its own.
+- **`src` and `poster`** are addresses, or functions that return a promise of one: to decrypt a film, or to keep it in memory. Keep the function the same between renders; it gets `retry: true` after a film that did not load. A new `src` (the Light or Dark cut) carries on from the same moment.
+- **Jumping needs a server that answers Range requests** (status 206). Some static hosts answer with the whole file, and the browser then starts again from 0. There, give `src` a function that downloads the film and returns `URL.createObjectURL(blob)`.
+- **`transparent`** shows a film with no background, since no video format with transparency plays in every browser. The file holds the picture on black, and its matte (white where the picture is solid) below it or on its right, so it is twice as high or twice as wide as `ratio`. WebGL joins the two, in code that loads only for such a film. Without WebGL the film shows on black.
+- **iPhones** open H.264 up to level 5.1 and 4096 × 2304. A larger file stays on its poster there, so a big see-through film goes side by side.
+
+### iOS: Video Player
+Apple has a native player, so there is no DS one on iOS (hard rule: native first), and no copy of it in Figma: `VideoPlayer` from AVKit, which brings full screen, AirPlay, Picture in Picture, captions and VoiceOver. To name chapters, list them under it as buttons that call `player.seek(to:)`:
+```swift
+import AVKit
+
+VideoPlayer(player: player)
+    .aspectRatio(16 / 9, contentMode: .fit)
+    .accessibilityLabel("The same screen in four themes")
+```
+Shown in the app under iOS System > Content > Video.
+
+### Related
+[Icon Button](#icon-button) · [Image Card](#image-card) · [Segmented Control](#segmented-control)

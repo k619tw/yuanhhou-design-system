@@ -2,8 +2,8 @@
 // run `node scripts/manifest.mjs`. `npm run build` type-checks this file, so a manifest that no longer matches a
 // component's props fails the build: an added prop, an enum value, optional or required, or an example.
 import type { ComponentPropsWithRef, ReactNode } from 'react'
-import { Accordion, Badge, Button, Card, Checkbox, CheckboxGroup, DescriptionList, Icon, IconButton, ImageCard, Input, Link, Modal, RadioGroup, SegmentedControl, Timeline, Toggle } from './components'
-import type { AccordionProps, BadgeProps, ButtonProps, CardProps, CheckboxProps, CheckboxGroupProps, DescriptionListProps, IconProps, IconButtonProps, ImageCardProps, InputProps, LinkProps, ModalProps, RadioProps, RadioGroupProps, SegmentedControlProps, TimelineProps, ToggleProps } from './components'
+import { Accordion, Badge, Button, Card, Checkbox, CheckboxGroup, DescriptionList, Icon, IconButton, ImageCard, Input, Link, Modal, RadioGroup, SegmentedControl, Timeline, Toggle, VideoPlayer } from './components'
+import type { AccordionProps, BadgeProps, ButtonProps, CardProps, CheckboxProps, CheckboxGroupProps, DescriptionListProps, IconProps, IconButtonProps, ImageCardProps, InputProps, LinkProps, ModalProps, RadioProps, RadioGroupProps, SegmentedControlProps, TimelineProps, ToggleProps, VideoPlayerProps } from './components'
 
 type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends <T>() => T extends B ? 1 : 2 ? true : false
 type Expect<T extends true> = T
@@ -394,4 +394,44 @@ export type ToggleManifest = [
 export const toggleExamples = {
   "On by default": <Toggle label="Email notifications" defaultChecked />,
   "Disabled": <Toggle label="Auto-renew" disabled />,
+}
+
+// Video Player (Web) (manifest/video-player.json)
+export type VideoPlayerManifest = [
+  Expect<Equal<Exclude<keyof VideoPlayerProps, keyof ComponentPropsWithRef<'figure'> | 'src' | 'poster' | 'alt' | 'chapters' | 'labels' | 'ratio' | 'caption' | 'autoPlay' | 'loop' | 'sound' | 'restAt' | 'reduceMotion' | 'transparent' | 'onColor' | 'tracks'>, never>>,
+  Expect<'src' extends keyof VideoPlayerProps ? true : false>,
+  Expect<Equal<Optional<VideoPlayerProps, 'src'>, false>>,
+  Expect<'poster' extends keyof VideoPlayerProps ? true : false>,
+  Expect<Equal<Optional<VideoPlayerProps, 'poster'>, true>>,
+  Expect<Equal<NonNullable<VideoPlayerProps['alt']>, string>>,
+  Expect<Equal<Optional<VideoPlayerProps, 'alt'>, false>>,
+  Expect<'chapters' extends keyof VideoPlayerProps ? true : false>,
+  Expect<Equal<Optional<VideoPlayerProps, 'chapters'>, false>>,
+  Expect<'labels' extends keyof VideoPlayerProps ? true : false>,
+  Expect<Equal<Optional<VideoPlayerProps, 'labels'>, false>>,
+  Expect<Equal<NonNullable<VideoPlayerProps['ratio']>, string>>,
+  Expect<Equal<Optional<VideoPlayerProps, 'ratio'>, true>>,
+  Expect<Equal<NonNullable<VideoPlayerProps['caption']>, NonNullable<ReactNode>>>,
+  Expect<Equal<Optional<VideoPlayerProps, 'caption'>, true>>,
+  Expect<Equal<NonNullable<VideoPlayerProps['autoPlay']>, boolean>>,
+  Expect<Equal<Optional<VideoPlayerProps, 'autoPlay'>, true>>,
+  Expect<Equal<NonNullable<VideoPlayerProps['loop']>, boolean>>,
+  Expect<Equal<Optional<VideoPlayerProps, 'loop'>, true>>,
+  Expect<Equal<NonNullable<VideoPlayerProps['sound']>, boolean>>,
+  Expect<Equal<Optional<VideoPlayerProps, 'sound'>, true>>,
+  Expect<Equal<NonNullable<VideoPlayerProps['restAt']>, number>>,
+  Expect<Equal<Optional<VideoPlayerProps, 'restAt'>, true>>,
+  Expect<Equal<NonNullable<VideoPlayerProps['reduceMotion']>, boolean>>,
+  Expect<Equal<Optional<VideoPlayerProps, 'reduceMotion'>, true>>,
+  Expect<Equal<NonNullable<VideoPlayerProps['transparent']>, boolean>>,
+  Expect<Equal<Optional<VideoPlayerProps, 'transparent'>, true>>,
+  Expect<Equal<NonNullable<VideoPlayerProps['onColor']>, boolean>>,
+  Expect<Equal<Optional<VideoPlayerProps, 'onColor'>, true>>,
+  Expect<Equal<NonNullable<VideoPlayerProps['tracks']>, NonNullable<ReactNode>>>,
+  Expect<Equal<Optional<VideoPlayerProps, 'tracks'>, true>>,
+]
+export const videoPlayerExamples = {
+  "Chapters": <VideoPlayer src="/demo.mp4" poster="/demo.jpg" alt="A button is drawn in Figma, built in code and checked on a phone." autoPlay chapters={[{ label: 'Design', start: 0, still: 1.8 }, { label: 'Build', start: 3.4, still: 4.5 }, { label: 'Check', start: 5.8, still: 8 }]} labels={{ play: 'Play the video', pause: 'Pause the video', replay: 'Replay the video', mute: 'Turn sound off', unmute: 'Turn sound on', chapters: 'Jump to a moment in the video', video: 'video', loading: 'The video is loading', error: 'The video didn’t load. Press Play to try again.' }} />,
+  "With sound and a caption": <VideoPlayer src="/talk.mp4" poster="/talk.jpg" alt="A button is drawn in Figma, built in code and checked on a phone, with a voice explaining each step." sound caption="From a drawing to a phone in one minute" chapters={[{ label: 'Design', start: 0, still: 1.8 }, { label: 'Build', start: 3.4, still: 4.5 }, { label: 'Check', start: 5.8, still: 8 }]} labels={{ play: 'Play the video', pause: 'Pause the video', replay: 'Replay the video', mute: 'Turn sound off', unmute: 'Turn sound on', chapters: 'Jump to a moment in the video', video: 'video', loading: 'The video is loading', error: 'The video didn’t load. Press Play to try again.' }} tracks={<track kind="captions" src="/talk.vtt" srcLang="en" label="English" default />} />,
+  "See-through, on a colored section": <VideoPlayer src="/tokens.webm" poster="/tokens.webp" alt="A color changes in Figma, and then in the web and iOS code." transparent onColor autoPlay chapters={[{ label: 'Design', start: 0, still: 1.8 }, { label: 'Build', start: 3.4, still: 4.5 }, { label: 'Check', start: 5.8, still: 8 }]} labels={{ play: 'Play the video', pause: 'Pause the video', replay: 'Replay the video', mute: 'Turn sound off', unmute: 'Turn sound on', chapters: 'Jump to a moment in the video', video: 'video', loading: 'The video is loading', error: 'The video didn’t load. Press Play to try again.' }} />,
 }

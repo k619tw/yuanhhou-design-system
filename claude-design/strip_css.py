@@ -3,7 +3,7 @@ Removes every custom property that tokens.json declares (so the page's tokens.cs
 keeps the EVA and Cedar --radius-* blocks (Default and Mono use tokens.json's), adds an @import for each brand's
 fonts (from web/src/components/displayFonts.ts, so a new brand's fonts come along) and a header line.
 usage: python3 -I strip_css.py style.css tokens.json version out.css
-2.0 and later: style.css has no @import, so the fonts come from fonts.css beside it (Figtree and the 31 Utility Icons)."""
+2.0 and later: style.css has no @import, so the fonts come from fonts.css beside it (Figtree and the 36 Utility Icons)."""
 import json, re, sys
 src, tok, version, out = sys.argv[1:5]
 css = open(src).read()

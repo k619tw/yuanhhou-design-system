@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The 31 Utility Icons from Figma. Figma draws them with Material Symbols Rounded; on iOS the
+/// The 36 Utility Icons from Figma. Figma draws them with Material Symbols Rounded; on iOS the
 /// HIG asks for SF Symbols, so each icon maps to the closest SF Symbol.
 public nonisolated enum DSIcon: String, CaseIterable, Identifiable, Sendable {
     case home, search, menu, close, settings, person, favorite, star, add, remove
@@ -10,6 +10,7 @@ public nonisolated enum DSIcon: String, CaseIterable, Identifiable, Sendable {
     case moreHoriz = "more_horiz", moreVert = "more_vert"
     case delete, edit, share, info, warning, error, notifications, mail
     case calendarToday = "calendar_today", visibility, download, lock
+    case playArrow = "play_arrow", pause, replay, volumeOff = "volume_off", volumeUp = "volume_up"
 
     public var id: String { rawValue }
 
@@ -49,6 +50,11 @@ public nonisolated enum DSIcon: String, CaseIterable, Identifiable, Sendable {
         case .visibility: "eye"
         case .download: "arrow.down.to.line"
         case .lock: "lock"
+        case .playArrow: "play"
+        case .pause: "pause"
+        case .replay: "arrow.counterclockwise"
+        case .volumeOff: "speaker.slash"
+        case .volumeUp: "speaker.wave.2"
         }
     }
 

@@ -37,6 +37,7 @@ const NATIVE = [
   [/Picker|Select|Dropdown|Menu/, '`Picker` or `Menu`'],
   [/Slider|Stepper/, '`Slider` or `Stepper`'],
   [/DatePicker|Calendar/, '`DatePicker`'],
+  [/Video|Movie|Film|Player/, '`VideoPlayer` from AVKit'],
   [/TextField|TextInput|Input|SearchBar|SearchField|TextEditor/, '`TextField`, `SecureField` or `.searchable` with `.dsTextField()`'],
   [/Sheet|Modal|Dialog|Alert|Popover|ActionSheet/, '`.sheet`, `.alert`, `.confirmationDialog` or `.popover`'],
   [/Row|Cell|ListItem|List|Section|Form/, '`List`, `Form` and `Section` rows'],
