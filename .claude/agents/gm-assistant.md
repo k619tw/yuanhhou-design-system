@@ -32,6 +32,7 @@ You work at two points of every change:
 3. **Figma agrees**: the component or `(iOS)` control matches code; the `Component documentation` frame matches `docs/components.md`.
 4. **Docs agree**: `docs/components.md`, `docs/ios.md` and `design-system-rules.md` carry the new wording, and the old wording is gone from every markdown file.
 5. **Validation was run**: each command in the root `CLAUDE.md` step 5 is reported by the engineers; list any that is missing.
+6. **No repeated mistake**: go through "Before a pull request" and "Checks a person makes" in `docs/checks.md`. A mistake that has been made before is drift to fix twice: the change, and a check that catches it from now on.
 
 ## Report back (always this shape)
 1. **Verdict**: Aligned / Aligned with platform differences / Drift found.

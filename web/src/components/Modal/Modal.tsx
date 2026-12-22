@@ -91,6 +91,7 @@ export function Modal({
 
   const classes = ['modal', className].filter(Boolean).join(' ')
   return (
+    // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions -- a click on the backdrop; the keyboard has Escape (above) and the close button
     <dialog
       ref={ref}
       className={classes}

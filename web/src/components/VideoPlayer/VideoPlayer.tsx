@@ -327,6 +327,7 @@ export function VideoPlayer({
       <div className="video-player__frame" role="img" aria-roledescription={labels.video} aria-label={alt}>
         {picture && !(transparent && (flat ? ready : drawn)) && <img className="video-player__poster" src={picture} alt="" />}
         {url && (
+          // oxlint-disable-next-line jsx-a11y/media-has-caption -- the captions of a film with speech come in `tracks`
           <video
             ref={video}
             className={ready ? 'video-player__film video-player__film--ready' : 'video-player__film'}
