@@ -1732,6 +1732,7 @@ An app can set three CSS variables on the player or around it: `--video-player-r
 
 ### Accessibility
 - The film is one picture (`role="img"`) with a description of what happens in it (`alt`), since some screen readers pass over a video without its own controls.
+- With more than one film on a page, give each a `name`. It names the player and follows the name of each control ("Play the video: Tokens"), so they can be told apart in a list of buttons.
 - Play, sound and every chapter are native buttons with a name, reached with Tab, in a target of 44 px. The current chapter has `aria-current="step"`.
 - Anything that moves for more than 5 seconds can be paused: Play is always there, and a film that was paused stays paused.
 - With reduced motion it does not play by itself; it rests on its poster or on `restAt`. Pressing Play still plays it.

@@ -64,7 +64,7 @@
       "use": "showing how something works or moves in steps: a product demo, a feature, a process.",
       "notFor": "a film with no steps to name (use the browser's own video controls), a picture that does not move (use an image), decoration behind text, or iOS.",
       "rules": "name 2 to 6 chapters, one to three words each. Keep the film about as wide as the text beside it, and edge to edge on a phone. It plays by itself only with its sound off, and never with Reduce motion. On a colored section turn On color on for the player and its chapters, and set the section's 03 Section mode.",
-      "accessibility": "describe the whole film in alt. Every control is a real button in a 44 px target with a name in the page's language. A film with speech needs captions (tracks)."
+      "accessibility": "describe the whole film in alt, and give each film a name when a page has more than one. Every control is a real button in a 44 px target with a name in the page's language. A film with speech needs captions (tracks)."
     }
   },
   "web": {
@@ -91,6 +91,11 @@
         "type": "string",
         "required": true,
         "notes": "What happens in the film, from start to end"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "notes": "The film's name, in a few words. It names the player and follows each control's name (\"Play the video: Tokens\")"
       },
       {
         "name": "chapters",
@@ -171,6 +176,7 @@
           "src": "/demo.mp4",
           "poster": "/demo.jpg",
           "alt": "A button is drawn in Figma, built in code and checked on a phone.",
+          "name": "From design to phone",
           "autoPlay": true,
           "chapters": [
             {
@@ -211,6 +217,7 @@
           "src": "/talk.mp4",
           "poster": "/talk.jpg",
           "alt": "A button is drawn in Figma, built in code and checked on a phone, with a voice explaining each step.",
+          "name": "How a button is made",
           "sound": true,
           "caption": "From a drawing to a phone in one minute",
           "chapters": [
@@ -262,6 +269,7 @@
           "src": "/tokens.webm",
           "poster": "/tokens.webp",
           "alt": "A color changes in Figma, and then in the web and iOS code.",
+          "name": "One color, everywhere",
           "transparent": true,
           "onColor": true,
           "autoPlay": true,
@@ -363,6 +371,7 @@
   ],
   "accessibility": [
     "The film is one picture (`role=\"img\"`) with a description of what happens in it (`alt`), since some screen readers pass over a video without its own controls.",
+    "With more than one film on a page, give each a `name`. It names the player and follows the name of each control (\"Play the video: Tokens\"), so they can be told apart in a list of buttons.",
     "Play, sound and every chapter are native buttons with a name, reached with Tab, in a target of 44 px. The current chapter has `aria-current=\"step\"`.",
     "Anything that moves for more than 5 seconds can be paused: Play is always there, and a film that was paused stays paused.",
     "With reduced motion it does not play by itself; it rests on its poster or on `restAt`. Pressing Play still plays it.",

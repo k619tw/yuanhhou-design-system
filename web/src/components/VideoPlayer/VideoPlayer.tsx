@@ -46,6 +46,9 @@ export interface VideoPlayerProps extends Omit<ComponentPropsWithRef<'figure'>, 
   poster?: VideoSource
   /** What happens in the film, from start to end, for people who can't see it. */
   alt: string
+  /** The film's name, in a few words. It names the player, and follows the name of each control ("Play the video: Tokens"),
+      so films on the same page can be told apart in a screen reader's list of buttons. */
+  name?: string
   /** Its moments, in order. Each is a button that jumps there and a line that fills as it plays. */
   chapters: VideoChapter[]
   labels: VideoPlayerLabels
@@ -107,6 +110,7 @@ export function VideoPlayer({
   src,
   poster,
   alt,
+  name,
   chapters,
   labels,
   ratio = '16 / 9',
@@ -315,9 +319,10 @@ export function VideoPlayer({
   ]
     .filter(Boolean)
     .join(' ')
+  const named = (label: string) => (name ? `${label}: ${name}` : label)
   const action = ended ? labels.replay : playing ? labels.pause : labels.play
   return (
-    <figure ref={root} className={classes} style={{ '--video-player-ratio': ratio, ...style } as CSSProperties} {...rest}>
+    <figure ref={root} className={classes} aria-label={name} style={{ '--video-player-ratio': ratio, ...style } as CSSProperties} {...rest}>
       {/* One picture with a description: some screen readers pass over a video that has no controls of its own. */}
       <div className="video-player__frame" role="img" aria-roledescription={labels.video} aria-label={alt}>
         {picture && !(transparent && (flat ? ready : drawn)) && <img className="video-player__poster" src={picture} alt="" />}
@@ -370,12 +375,12 @@ export function VideoPlayer({
       </div>
       <div ref={controls} className="video-player__controls">
         <span className={loading ? 'video-player__play video-player__play--loading' : 'video-player__play'}>
-          <IconButton icon={ended ? 'replay' : playing ? 'pause' : 'play_arrow'} aria-label={action} variant="secondary" size="small" iconSize="medium" onClick={toggle} />
+          <IconButton icon={ended ? 'replay' : playing ? 'pause' : 'play_arrow'} aria-label={named(action)} variant="secondary" size="small" iconSize="medium" onClick={toggle} />
         </span>
         {sound && (
-          <IconButton icon={muted ? 'volume_off' : 'volume_up'} aria-label={muted ? labels.unmute : labels.mute} variant="secondary" size="small" iconSize="medium" onClick={switchSound} />
+          <IconButton icon={muted ? 'volume_off' : 'volume_up'} aria-label={named(muted ? labels.unmute : labels.mute)} variant="secondary" size="small" iconSize="medium" onClick={switchSound} />
         )}
-        <div className="video-player__chapters" role="group" aria-label={labels.chapters}>
+        <div className="video-player__chapters" role="group" aria-label={named(labels.chapters)}>
           {chapters.map((chapter, index) => (
             <button
               key={chapter.start}

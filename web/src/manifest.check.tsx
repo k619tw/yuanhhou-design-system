@@ -398,13 +398,15 @@ export const toggleExamples = {
 
 // Video Player (Web) (manifest/video-player.json)
 export type VideoPlayerManifest = [
-  Expect<Equal<Exclude<keyof VideoPlayerProps, keyof ComponentPropsWithRef<'figure'> | 'src' | 'poster' | 'alt' | 'chapters' | 'labels' | 'ratio' | 'caption' | 'autoPlay' | 'loop' | 'sound' | 'restAt' | 'reduceMotion' | 'transparent' | 'onColor' | 'tracks'>, never>>,
+  Expect<Equal<Exclude<keyof VideoPlayerProps, keyof ComponentPropsWithRef<'figure'> | 'src' | 'poster' | 'alt' | 'name' | 'chapters' | 'labels' | 'ratio' | 'caption' | 'autoPlay' | 'loop' | 'sound' | 'restAt' | 'reduceMotion' | 'transparent' | 'onColor' | 'tracks'>, never>>,
   Expect<'src' extends keyof VideoPlayerProps ? true : false>,
   Expect<Equal<Optional<VideoPlayerProps, 'src'>, false>>,
   Expect<'poster' extends keyof VideoPlayerProps ? true : false>,
   Expect<Equal<Optional<VideoPlayerProps, 'poster'>, true>>,
   Expect<Equal<NonNullable<VideoPlayerProps['alt']>, string>>,
   Expect<Equal<Optional<VideoPlayerProps, 'alt'>, false>>,
+  Expect<Equal<NonNullable<VideoPlayerProps['name']>, string>>,
+  Expect<Equal<Optional<VideoPlayerProps, 'name'>, true>>,
   Expect<'chapters' extends keyof VideoPlayerProps ? true : false>,
   Expect<Equal<Optional<VideoPlayerProps, 'chapters'>, false>>,
   Expect<'labels' extends keyof VideoPlayerProps ? true : false>,
@@ -431,7 +433,7 @@ export type VideoPlayerManifest = [
   Expect<Equal<Optional<VideoPlayerProps, 'tracks'>, true>>,
 ]
 export const videoPlayerExamples = {
-  "Chapters": <VideoPlayer src="/demo.mp4" poster="/demo.jpg" alt="A button is drawn in Figma, built in code and checked on a phone." autoPlay chapters={[{ label: 'Design', start: 0, still: 1.8 }, { label: 'Build', start: 3.4, still: 4.5 }, { label: 'Check', start: 5.8, still: 8 }]} labels={{ play: 'Play the video', pause: 'Pause the video', replay: 'Replay the video', mute: 'Turn sound off', unmute: 'Turn sound on', chapters: 'Jump to a moment in the video', video: 'video', loading: 'The video is loading', error: 'The video didn’t load. Press Play to try again.' }} />,
-  "With sound and a caption": <VideoPlayer src="/talk.mp4" poster="/talk.jpg" alt="A button is drawn in Figma, built in code and checked on a phone, with a voice explaining each step." sound caption="From a drawing to a phone in one minute" chapters={[{ label: 'Design', start: 0, still: 1.8 }, { label: 'Build', start: 3.4, still: 4.5 }, { label: 'Check', start: 5.8, still: 8 }]} labels={{ play: 'Play the video', pause: 'Pause the video', replay: 'Replay the video', mute: 'Turn sound off', unmute: 'Turn sound on', chapters: 'Jump to a moment in the video', video: 'video', loading: 'The video is loading', error: 'The video didn’t load. Press Play to try again.' }} tracks={<track kind="captions" src="/talk.vtt" srcLang="en" label="English" default />} />,
-  "See-through, on a colored section": <VideoPlayer src="/tokens.webm" poster="/tokens.webp" alt="A color changes in Figma, and then in the web and iOS code." transparent onColor autoPlay chapters={[{ label: 'Design', start: 0, still: 1.8 }, { label: 'Build', start: 3.4, still: 4.5 }, { label: 'Check', start: 5.8, still: 8 }]} labels={{ play: 'Play the video', pause: 'Pause the video', replay: 'Replay the video', mute: 'Turn sound off', unmute: 'Turn sound on', chapters: 'Jump to a moment in the video', video: 'video', loading: 'The video is loading', error: 'The video didn’t load. Press Play to try again.' }} />,
+  "Chapters": <VideoPlayer src="/demo.mp4" poster="/demo.jpg" alt="A button is drawn in Figma, built in code and checked on a phone." name="From design to phone" autoPlay chapters={[{ label: 'Design', start: 0, still: 1.8 }, { label: 'Build', start: 3.4, still: 4.5 }, { label: 'Check', start: 5.8, still: 8 }]} labels={{ play: 'Play the video', pause: 'Pause the video', replay: 'Replay the video', mute: 'Turn sound off', unmute: 'Turn sound on', chapters: 'Jump to a moment in the video', video: 'video', loading: 'The video is loading', error: 'The video didn’t load. Press Play to try again.' }} />,
+  "With sound and a caption": <VideoPlayer src="/talk.mp4" poster="/talk.jpg" alt="A button is drawn in Figma, built in code and checked on a phone, with a voice explaining each step." name="How a button is made" sound caption="From a drawing to a phone in one minute" chapters={[{ label: 'Design', start: 0, still: 1.8 }, { label: 'Build', start: 3.4, still: 4.5 }, { label: 'Check', start: 5.8, still: 8 }]} labels={{ play: 'Play the video', pause: 'Pause the video', replay: 'Replay the video', mute: 'Turn sound off', unmute: 'Turn sound on', chapters: 'Jump to a moment in the video', video: 'video', loading: 'The video is loading', error: 'The video didn’t load. Press Play to try again.' }} tracks={<track kind="captions" src="/talk.vtt" srcLang="en" label="English" default />} />,
+  "See-through, on a colored section": <VideoPlayer src="/tokens.webm" poster="/tokens.webp" alt="A color changes in Figma, and then in the web and iOS code." name="One color, everywhere" transparent onColor autoPlay chapters={[{ label: 'Design', start: 0, still: 1.8 }, { label: 'Build', start: 3.4, still: 4.5 }, { label: 'Check', start: 5.8, still: 8 }]} labels={{ play: 'Play the video', pause: 'Pause the video', replay: 'Replay the video', mute: 'Turn sound off', unmute: 'Turn sound on', chapters: 'Jump to a moment in the video', video: 'video', loading: 'The video is loading', error: 'The video didn’t load. Press Play to try again.' }} />,
 }

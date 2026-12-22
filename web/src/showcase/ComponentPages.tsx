@@ -588,6 +588,7 @@ export function VideoPlayerPage() {
           src={themesFilm}
           poster={themesPoster}
           alt={t('video.themesAlt')}
+          name={t('video.themesName')}
           ratio="4 / 3"
           autoPlay
           caption={t('video.themesCaption')}
@@ -607,6 +608,7 @@ export function VideoPlayerPage() {
             src={tokensFilm}
             poster={tokensPoster}
             alt={t('video.tokensAlt')}
+            name={t('video.tokensName')}
             ratio="708 / 486"
             autoPlay
             transparent
