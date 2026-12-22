@@ -58,10 +58,10 @@ Use the same variables as the components. Never hardcode a color, and follow the
 | What | Use |
 |---|---|
 | Color | `--color-<role>-<name>`, named like the Figma variable: `color/background/primary` is `--color-background-primary` |
-| Accent | `--color-<role>-accent-<hue>[-<step>]`: `--color-foreground-accent-purple`, `--color-background-accent-blue-subtle`, `--color-foreground-accent-on-bolder`. Decorative only; the same in every brand |
+| Accent | `--color-<role>-accent-<hue>[-<step>]`: `--color-foreground-accent-purple`, `--color-background-accent-blue-subtle`, `--color-foreground-accent-on-bolder`, and `--color-background-accent-orange-bold` with `--color-foreground-accent-orange-on-bold` for a full-width colored section. Decorative only; the same in every brand |
 | Spacing | `--spacing-2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl` (2 to 48) |
 | Semantic space | `--space-inset-compact`, `default`, `comfortable`; `--space-gap-tight`, `inline`, `stack`, `section`; `--space-page-mobile`, `desktop` |
 | Radius, size, border | `--radius-*`, `--size-icon-*`, `--size-control-*`, `--border-width-*` in `src/styles/tokens.css`; the semantic radii that follow the brand (`--radius-control`, `card`, `dialog`, `sheet`, `pill`) in the generated `src/styles/shape.css` |
-| Text | `h1`, `h2`, `h3` and `p` are styled for you. Other elements take a class: `text-body-1`, `text-body-2`, `text-button-1`, `text-button-2`, `text-caption-1`, `text-caption-2`, `text-headline`, `text-large-title`, `text-title-1`, `text-title-2`, `text-title-3`, plus `text-emphasized` |
+| Text | `h1`, `h2`, `h3` and `p` are styled for you. Other elements take a class: `text-body-1`, `text-body-2`, `text-button-1`, `text-button-2`, `text-caption-1`, `text-caption-2`, `text-headline`, `text-large-title`, `text-title-1`, `text-title-2`, `text-title-3`, plus `text-emphasized`. `text-display-1`, `text-display-2` and `text-display-3` are for the first line of a page, a page title and a full-width section's title; their size follows the window |
 
 English and Japanese are up to the app: the package has no text of its own to translate on web, and `src/i18n/` belongs to the demo.

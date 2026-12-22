@@ -99,8 +99,8 @@ export const primitives = [
 ]
 
 export const accentMapping = {
-  light: { 'background/accent/HUE/subtler': 100, 'background/accent/HUE/subtle': 200, 'background/accent/HUE/bolder': 500, 'foreground/accent/HUE': 600, 'foreground/accent/HUE/bolder': 700, 'border/accent/HUE': 500 },
-  dark: { 'background/accent/HUE/subtler': 900, 'background/accent/HUE/subtle': 800, 'background/accent/HUE/bolder': 400, 'foreground/accent/HUE': 300, 'foreground/accent/HUE/bolder': 200, 'border/accent/HUE': 400 },
+  light: { 'background/accent/HUE/subtler': 100, 'background/accent/HUE/subtle': 200, 'background/accent/HUE/bold': 300, 'background/accent/HUE/bolder': 500, 'foreground/accent/HUE': 600, 'foreground/accent/HUE/bolder': 700, 'foreground/accent/HUE/on-bold': 900, 'border/accent/HUE': 500 },
+  dark: { 'background/accent/HUE/subtler': 900, 'background/accent/HUE/subtle': 800, 'background/accent/HUE/bold': 800, 'background/accent/HUE/bolder': 400, 'foreground/accent/HUE': 300, 'foreground/accent/HUE/bolder': 200, 'foreground/accent/HUE/on-bold': 200, 'border/accent/HUE': 400 },
 }
 
 // WCAG AA audit of the exported semantic colours. Each entry: foreground, background, minimum ratio.
@@ -125,6 +125,7 @@ function pairs() {
       list.push([`foreground/accent/${hue}`, bg, 4.5])
       list.push([`foreground/accent/${hue}/bolder`, bg, 7])
     }
+    list.push([`foreground/accent/${hue}/on-bold`, `background/accent/${hue}/bold`, 7])
     list.push(['foreground/accent/on-bolder', `background/accent/${hue}/bolder`, 4.5])
     for (const bg of ['background/primary', 'background/secondary']) list.push([`border/accent/${hue}`, bg, 3])
   }

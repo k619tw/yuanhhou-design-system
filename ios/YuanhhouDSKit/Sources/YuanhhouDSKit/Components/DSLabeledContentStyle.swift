@@ -9,17 +9,24 @@ import SwiftUI
 /// LabeledContent("Role") { Text("Lead designer") }
 ///     .labeledContentStyle(.dsStacked)
 /// ```
+///
+/// For the label beside its value (web `side-by-side`), leave the style out: that is how `LabeledContent` looks by itself.
 public struct DSStackedLabeledContentStyle: LabeledContentStyle {
-    public init() {}
+    /// Figma `On color`: the text color of the colored section the fact stands on. `nil` on a neutral surface.
+    public var onColor: DSColor?
+
+    public init(onColor: DSColor? = nil) {
+        self.onColor = onColor
+    }
 
     public func makeBody(configuration: Configuration) -> some View {
         VStack(alignment: .leading, spacing: DSSpacing.xs) {
             configuration.label
                 .font(.ds(.caption1))
-                .foregroundStyle(DSColor.foregroundSecondary)
+                .foregroundStyle(onColor ?? DSColor.foregroundSecondary)
             configuration.content
                 .font(.ds(.body1))
-                .foregroundStyle(DSColor.foregroundPrimary)
+                .foregroundStyle(onColor ?? DSColor.foregroundPrimary)
         }
         .fixedSize(horizontal: false, vertical: true)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -30,6 +37,9 @@ public struct DSStackedLabeledContentStyle: LabeledContentStyle {
 public extension LabeledContentStyle where Self == DSStackedLabeledContentStyle {
     /// `.labeledContentStyle(.dsStacked)`: see ``DSStackedLabeledContentStyle``.
     static var dsStacked: DSStackedLabeledContentStyle { DSStackedLabeledContentStyle() }
+
+    /// `.labeledContentStyle(.dsStacked(onColor: DSColor.foregroundAccentOrangeOnBold))` on a colored section.
+    static func dsStacked(onColor: DSColor) -> DSStackedLabeledContentStyle { DSStackedLabeledContentStyle(onColor: onColor) }
 }
 
 #Preview("Labeled Content, stacked") {
@@ -40,4 +50,8 @@ public extension LabeledContentStyle where Self == DSStackedLabeledContentStyle 
     .labeledContentStyle(.dsStacked)
     .dsCard()
     .padding()
+    LabeledContent("Role") { Text(verbatim: "Lead designer") }
+        .labeledContentStyle(.dsStacked(onColor: DSColor.foregroundAccentPurpleOnBold))
+        .padding()
+        .background(DSColor.backgroundAccentPurpleBold)
 }

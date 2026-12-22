@@ -74,6 +74,9 @@ export function ColorsPage() {
 
 // Figma text styles, in Figma order. Names are the Figma style names, so they are not translated.
 const textStyles = [
+  ['Display 1', 'display-1'],
+  ['Display 2', 'display-2'],
+  ['Display 3', 'display-3'],
   ['Large Title', 'large-title'],
   ['Title 1', 'title-1'],
   ['Title 2', 'title-2'],
@@ -87,6 +90,12 @@ const textStyles = [
   ['Caption 2', 'caption-2'],
 ] as const
 
+/** The size as printed on the page: one number, or the smallest and largest for a Display style (a `clamp()` in rem). */
+function sizeLabel(value: string): string {
+  const rems = [...value.matchAll(/([\d.]+)rem/g)].map((m) => Math.round(Number(m[1]) * 16))
+  return rems.length > 0 ? `${rems[0]}–${rems[rems.length - 1]}` : String(parseFloat(value))
+}
+
 export function TypographyPage() {
   const { t } = useI18n()
   // Re-render on a density change so the printed sizes follow it.
@@ -96,7 +105,7 @@ export function TypographyPage() {
     <ShowcasePage title={t('page.typography')}>
       <p className="showcase-note text-body-2">{t('typography.note')}</p>
       {textStyles.map(([name, id]) => {
-        const size = parseFloat(cssVar(`--typography-${id}-size`))
+        const size = sizeLabel(cssVar(`--typography-${id}-size`))
         const lineHeight = parseFloat(cssVar(`--typography-${id}-line-height`))
         return (
           <div className="type-sample" key={id}>

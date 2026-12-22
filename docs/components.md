@@ -28,6 +28,8 @@ Component documentation for the DS - Components Figma file (`GLymoPHNnAmM4irCifF
 - **Icons** are chosen through instance swap properties (right panel); **slots** are only for free-form content (card image, accordion content, input trailing action).
 - **Color** binds only to the Tokens library (`02 Semantics`) and follows the pairing table in the rules file. All text pairs pass 4.5:1 in all eight modes (Light, Dark, EVA Light, EVA Dark, Cedar Light, Cedar Dark, Mono Light, Mono Dark).
 - **Type** uses the text styles `<Style>/Regular|Emphasized`. On web every style follows the brand's fonts: Figtree in Default, Noto Serif JP in EVA, Cormorant Garamond (BIZ UDPMincho for Japanese) in Cedar, Atkinson Hyperlegible Next in Mono, with heavier weights for Large Title and Title 1 to 3 in EVA and Mono (Bold 700; the other styles stay Regular 400). Platform mode `iOS` switches to SF Pro in every brand.
+- **Display** (web only) is for the first line of a page (`Display 1`), a page title (`Display 2`) and the title of a full-width section (`Display 3`). Its size follows the window: 42 to 84, 32 to 62 and 28 to 46, one step smaller in Japanese. Everything inside a page or a component stays on Large Title and below. On iOS use Large Title, the largest Dynamic Type style.
+- **On color:** a component that also works on a colored section has an `On color` property (web `onColor`). It takes the section's own text color instead of its usual tokens. In Figma set the section frame's `03 Section` mode to the hue, and every On color component inside follows. Today: Link and Description List. Buttons, badges and cards bring their own fill, so they need no such setting.
 - **States:** Pressed and Disabled are designed. Hover and Focus are not yet in Figma; implement focus as a 2px `--color-border-focus` outline.
 - **Forced colours** (Windows contrast themes): the browser replaces background colours there, so a state shown only by a background (a thumb, a knob, a dot) disappears. Such parts also get a `@media (forced-colors: active)` style in system colours (`Highlight` for the selection, `GrayText` for Disabled), as native controls are drawn there. Check it in Chromium with forced colours emulated.
 - **Sizes** use size tokens where they exist (icons: `size/icon/*`).
@@ -592,7 +594,7 @@ See [ios.md](ios.md).
 
 ## Link
 
-A text link that takes the user to another page, screen or site. Figma: page `Link`, component sets `Link (Web)` (node `209:13`) and `Link (iOS)` (node `209:20`), 3 variants each. Web underlines links; iOS does not, as in Apple's own apps.
+A text link that takes the user to another page, screen or site. Figma: page `Link`, component sets `Link (Web)` (node `209:13`) and `Link (iOS)` (node `209:20`), 8 variants each. Web underlines links; iOS does not, as in Apple's own apps.
 
 ### When to use
 - To go somewhere: another page, a section, an external site, a document.
@@ -602,14 +604,17 @@ A text link that takes the user to another page, screen or site. Figma: page `Li
 ### Properties
 | Property | Values | Notes |
 |---|---|---|
-| Size | Body 1 (default), Body 2, Caption 1 | Match the size of the text around it |
+| Size | Body 1 (default), Body 2, Caption 1, Title 3 | Match the size of the text around it |
+| On color | False (default), True | True on a colored section: text, underline and focus ring take the section's own text color |
 | Label | text | Says where the link goes |
 
 ### Layout
-| | Body 1 | Body 2 | Caption 1 |
-|---|---|---|---|
-| Text style | `Body 1/Emphasized` | `Body 2/Emphasized` | `Caption 1/Emphasized` |
-| Underline (Web only) | 1px, offset 2px | 1px, offset 2px | 1px, offset 2px |
+| | Body 1 | Body 2 | Caption 1 | Title 3 |
+|---|---|---|---|---|
+| Text style | `Body 1/Emphasized` | `Body 2/Emphasized` | `Caption 1/Emphasized` | `Title 3/Emphasized` |
+| Underline (Web only) | 1px, offset 2px | 1px, offset 2px | 1px, offset 2px | 1px, offset 2px |
+
+In Figma, `Link (Web)` uses the text styles `<Style>/Link`: the Emphasized style with the underline in it. An underline set by hand on the label is stored in the `Label` property, which then gives every size the same text style.
 
 A link has no padding of its own. When it stands alone (not inside a sentence), give it a 44px (44 pt) hit area.
 
@@ -618,23 +623,25 @@ A link has no padding of its own. When it stands alone (not inside a sentence), 
 |---|---|
 | Text and underline | `action/primary` |
 | Focus outline (Web) | `border/focus`, 2px |
+| On color: text, underline and focus outline | `section/foreground` in Figma, whose `03 Section` mode is set on the section; the section's own text color in code |
 
-`action/primary` is tint with no fill behind it. It passes 4.5:1 against `background/primary` (lowest: Light, 5.0:1) and `background/secondary` (lowest: Light, 4.67:1) in all eight modes. Prefer `background/primary`. Do not put a link on a brand or inverted surface.
+`action/primary` is tint with no fill behind it. It passes 4.5:1 against `background/primary` (lowest: Light, 5.0:1) and `background/secondary` (lowest: Light, 4.67:1) in all eight modes. Prefer `background/primary`. On a colored section, a brand fill or an inverted surface, use `On color`: `action/primary` is not made for those.
 
 ### Do
 - Write the destination, not "Click here": "Read the rebrand story".
 - Use the same size as the surrounding text.
 - Keep the underline on web: it is how people tell a link from emphasized text.
+- On a colored section or a brand fill, turn `On color` on, so the link takes that surface's own text color (web `onColor`, iOS `.dsLink(_:onColor:)`).
 
 ### Don't
 - Don't use a link for an action; use a Button.
 - Don't remove the underline on web or add one on iOS.
-- Don't color links by hand.
+- Don't color links by hand. `On color` is the one other color a link has.
 
 ### Accessibility
 - Web: a real `<a href>`; keyboard focus shows the 2px `border/focus` outline. Links that open a new tab say so in the label or with visually hidden text.
 - iOS: SwiftUI's native `Link`, so VoiceOver reads it as a link and Dynamic Type scales it.
-- Color is not the only signal on web (underline). On iOS the link is set apart by the tint and the Emphasized weight, as in the system apps.
+- Color is not the only signal on web (underline). On iOS the link is set apart by the tint and the Emphasized weight, as in the system apps; with `On color` only the weight is left, so keep it on its own line or say where it goes.
 
 ### Code mapping
 Source: `web/src/components/Link`.
@@ -642,8 +649,9 @@ Source: `web/src/components/Link`.
 import { Link } from '@yuanhhou/ds'
 
 <Link href="/work" size="body-2">Read the rebrand story</Link>
+<Link href="/work" onColor>Read the rebrand story</Link> {/* on a colored section */}
 ```
-iOS: `Link("Read the rebrand story", destination: url).dsLink(.body2)`; see [ios.md](ios.md).
+iOS: `Link("Read the rebrand story", destination: url).dsLink(.body2)`, and on a colored section `.dsLink(.body2, onColor: DSColor.foregroundAccentOrangeOnBold)`; see [ios.md](ios.md).
 
 ### Related
 [Button](#button) for actions.
@@ -1436,7 +1444,7 @@ iOS: `.sheet`, `.alert` or `.confirmationDialog`; see [ios.md](ios.md).
 
 ## Description List
 
-Term and value pairs: project facts, order details, specifications. Figma: page `Description List` (node `309:974`), component set `Description List (Web)` (node `309:1011`, the web `<dl>`, with a nested `_Description Item`, node `309:975`) and component `Labeled Content (iOS)` (node `309:1012`, the native `LabeledContent` with our style). **Native on both platforms**, so there is no shared component: web uses the HTML description list, iOS uses `LabeledContent`. In Material 3 terms it is a list item with an overline.
+Term and value pairs: project facts, order details, specifications. Figma: page `Description List` (node `309:974`), component set `Description List (Web)` (node `309:1011`, the web `<dl>`, with a nested `_Description Item`, node `485:178`) and component set `Labeled Content (iOS)` (node `485:294`, the native `LabeledContent` with our style). **Native on both platforms**, so there is no shared component: web uses the HTML description list, iOS uses `LabeledContent`. In Material 3 terms it is a list item with an overline.
 
 ### When to use
 - To show a few facts as pairs: role, company, dates, platforms; size, price, delivery date.
@@ -1444,20 +1452,23 @@ Term and value pairs: project facts, order details, specifications. Figma: page 
 
 ### Anatomy
 1. Term (the label)
-2. Details (the value), under the term
+2. Details (the value), under the term, or beside it (Side by side)
 
 ### Properties
 | Property | Values | Notes |
 |---|---|---|
-| Layout | Grid (default), Rows | Grid: pairs side by side, wrapping into as many columns as fit. Rows: one pair per row with a hairline between |
-| Items | slot | Any number of pairs. Grid: `_Description Item` instances. Rows: `Row` frames (a `_Description Item` with 12 above and below) with a `Divider` between them |
+| Layout | Grid (default), Rows, Side by side | Grid: pairs side by side, wrapping into as many columns as fit. Rows: one pair per row with a hairline between. Side by side: the same rows with the term beside its value |
+| On color | False (default), True | True on a colored section: text and hairlines take the section's own text color |
+| Items | slot | Any number of pairs. Grid: `_Description Item` instances. Rows and Side by side: `Row` frames (a `_Description Item` with 12 above and below) with a `Divider` between them |
 
 `_Description Item`:
 
 | Property | Values | Notes |
 |---|---|---|
-| Term | text | Caption 1/Regular, `foreground/secondary` |
-| Details | text | Body 1/Regular, `foreground/primary`, 4 below the term |
+| Layout | Stacked (default), Side by side | |
+| On color | False (default), True | Set it with the list |
+| Term | text | Caption 1/Regular, `foreground/secondary`; Side by side: Body 1/Emphasized, `foreground/primary`, 112 wide |
+| Details | text | Body 1/Regular, `foreground/primary`, 4 below the term or 24 beside it |
 
 `Labeled Content (iOS)`:
 
@@ -1466,6 +1477,7 @@ Term and value pairs: project facts, order details, specifications. Figma: page 
 | Label | text | |
 | Value | text | |
 | Show separator | boolean, default on | Off on the last row |
+| On color | False (default), True | True on a colored section: the text and hairline take the section's own text color |
 
 A bare row (label above value, SF Pro through the `Platform` mode iOS) for the Rows slot of [List Section (iOS)](#list-section-ios), like `Checkmark Row (iOS)`.
 
@@ -1475,23 +1487,26 @@ A bare row (label above value, SF Pro through the `Platform` mode iOS) for the R
 | Term to details | 4 | `spacing/50` |
 | Grid columns | as many as fit, at least 200 wide | fixed geometry |
 | Grid gap | 24 | `spacing/300` |
-| Rows | 12 above and below each pair, a 1px hairline between pairs (not above the first or below the last) | `spacing/150`, `border/width/thin` |
-| Term | `Caption 1/Regular` | |
+| Rows, Side by side | 12 above and below each pair, a 1px hairline between pairs (not above the first or below the last) | `spacing/150`, `border/width/thin` |
+| Side by side: term to details | 24. Every term has the same width: the longest one, up to 40% of the list (web); 112 in Figma | `spacing/300` |
+| Term | `Caption 1/Regular`; Side by side: `Body 1/Emphasized` | |
 | Details | `Body 1/Regular` | |
 
 ### Color tokens
 | Part | Token |
 |---|---|
-| Term | `foreground/secondary` |
+| Term | `foreground/secondary`; Side by side: `foreground/primary` |
 | Details | `foreground/primary` |
-| Hairline (Rows) | `border/primary` |
+| Hairline (Rows, Side by side) | `border/primary` |
+| On color: term and details | `section/foreground` in Figma, whose `03 Section` mode is set on the section; the section's own text color in code. The hairline is the same color at 28% |
 
 Both pass 4.5:1 on `background/primary` and `background/secondary` in all eight modes, so a list can sit on the page or on a [Card](#card).
 
 ### Do
 - Keep terms short and consistent ("Role", "Company", "Dates").
-- Use Grid for three to six short facts; use Rows when values are long or in a narrow column.
+- Use Grid for three to six short facts, Rows when values are long or in a narrow column, and Side by side for a short list read down the page, such as the facts of a chapter.
 - Put a list on a Card when it summarises something, such as the facts at the top of a case study.
+- On a colored section, turn `On color` on, so the text and hairlines take that section's own text color (web `onColor`, iOS `.dsStacked(onColor:)`).
 
 ### Don't
 - Don't use it for actions or links that need a tap target; use buttons or links.
@@ -1501,7 +1516,7 @@ Both pass 4.5:1 on `background/primary` and `background/secondary` in all eight 
 ### Accessibility
 - Web: a real `<dl>` with each pair in a `<div>` (valid HTML), so screen readers announce terms and their values.
 - iOS: each `LabeledContent` reads as one element ("Role, Lead designer"), and the text scales with Dynamic Type.
-- Term and details pass 4.5:1 on `background/primary` and `background/secondary` in all eight modes.
+- Term and details pass 4.5:1 on `background/primary` and `background/secondary` in all eight modes, and 7:1 on an accent `bold` section with `On color`.
 
 ### Code mapping
 Source: `web/src/components/DescriptionList`.

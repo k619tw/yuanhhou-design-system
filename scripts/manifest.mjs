@@ -475,7 +475,7 @@ for (const [name, d] of Object.entries(DATA)) {
   if (missing.length) throw new Error(name + ' has no ' + missing.join(', ') + ' section');
   const whenItem = lists[0][0].children[1];
   const tableTpl = props.children.find((c) => c.type === 'FRAME' && c.children.length > 1 && 'children' in c.children[0] && c.children[0].children.length >= 3) || borrowedTable;
-  const paraTpl = props.children.find((c, i) => i > 0 && c.type === 'TEXT') || doc.findOne((n) => n.type === 'TEXT' && n.name === 'Paragraph') || (whenItem.type === 'TEXT' ? whenItem : lastText(whenItem));
+  const paraTpl = props.children.find((c, i) => i > 0 && c.type === 'TEXT' && !c.characters.endsWith(':')) || doc.findOne((n) => n.type === 'TEXT' && n.name === 'Paragraph') || (whenItem.type === 'TEXT' ? whenItem : lastText(whenItem));
   await fonts([...lists.map(([s]) => s), props, tableTpl, paraTpl]);
   for (const [s, l] of lists) writeList(s, l);
   // Do and Don't sit side by side at a fixed height: let each hug its new list, then give both the taller height, so nothing is clipped.

@@ -8,7 +8,7 @@
     "name": "Link (Web)",
     "node": "209:13",
     "page": "Link",
-    "variants": 3,
+    "variants": 8,
     "properties": [
       {
         "name": "Size",
@@ -16,10 +16,21 @@
         "options": [
           "Body 1",
           "Body 2",
-          "Caption 1"
+          "Caption 1",
+          "Title 3"
         ],
         "default": "Body 1",
         "notes": "Match the size of the text around it"
+      },
+      {
+        "name": "On color",
+        "type": "VARIANT",
+        "options": [
+          "False",
+          "True"
+        ],
+        "default": "False",
+        "notes": "True on a colored section: text, underline and focus ring take the section's own text color"
       },
       {
         "name": "Label",
@@ -30,7 +41,7 @@
     "description": {
       "use": "going somewhere, inline in a sentence or on its own line (View all, Read the case study).",
       "notFor": "actions that change data (use Button). A link that needs a button's emphasis is a Button with href.",
-      "rules": "the label says where it goes, never \"Click here\". Match Size (Body 1, Body 2, Caption 1) to the text around it. Keep the underline. Never color it by hand: text and underline are action/primary.",
+      "rules": "the label says where it goes, never \"Click here\". Match Size (Body 1, Body 2, Caption 1, Title 3) to the text around it. Keep the underline. Text and underline are action/primary; on a colored section or a brand fill turn On color on and set the section's 03 Section mode, never color it by hand.",
       "accessibility": "a real a element with href and a 2px border/focus outline. A standalone link gets a 44 px hit area. Say when a link opens a new tab."
     }
   },
@@ -46,10 +57,17 @@
         "values": [
           "body-1",
           "body-2",
-          "caption-1"
+          "caption-1",
+          "title-3"
         ],
         "default": "body-1",
         "figma": "Size"
+      },
+      {
+        "name": "onColor",
+        "type": "boolean",
+        "default": false,
+        "figma": "On color"
       },
       {
         "name": "href",
@@ -99,6 +117,19 @@
           " for more."
         ]
       }
+    },
+    {
+      "name": "On a colored section",
+      "tree": {
+        "type": "Link",
+        "props": {
+          "href": "/work",
+          "onColor": true
+        },
+        "children": [
+          "Read the rebrand story"
+        ]
+      }
     }
   ],
   "parts": [
@@ -109,7 +140,7 @@
       "figma": {
         "node": "209:20",
         "page": "Link",
-        "variants": 3,
+        "variants": 8,
         "properties": [
           {
             "name": "Size",
@@ -117,9 +148,20 @@
             "options": [
               "Body 1",
               "Body 2",
-              "Caption 1"
+              "Caption 1",
+              "Title 3"
             ],
             "default": "Body 1"
+          },
+          {
+            "name": "On color",
+            "type": "VARIANT",
+            "options": [
+              "False",
+              "True"
+            ],
+            "default": "False",
+            "notes": "True on a colored section: the tint is the section's own text color"
           },
           {
             "name": "Label",
@@ -129,7 +171,7 @@
         "description": {
           "use": "going somewhere, inline in a sentence or on its own line.",
           "notFor": "actions that change data (use a Button).",
-          "rules": "no underline, as in Apple's apps: the link is set apart by the action/primary tint and the Emphasized weight. Match Size (Body 1, Body 2, Caption 1) to the text around it. Links go on background/primary. Drawn in SF Pro (Platform mode iOS).",
+          "rules": "no underline, as in Apple's apps: the link is set apart by the action/primary tint and the Emphasized weight. Match Size (Body 1, Body 2, Caption 1, Title 3) to the text around it. Links go on background/primary; on a colored section or a brand fill turn On color on. Drawn in SF Pro (Platform mode iOS).",
           "accessibility": "VoiceOver reads it as a link and Dynamic Type scales it. A standalone link gets a 44 pt hit area."
         }
       },
@@ -146,16 +188,17 @@
   "do": [
     "Write the destination, not \"Click here\": \"Read the rebrand story\".",
     "Use the same size as the surrounding text.",
-    "Keep the underline on web: it is how people tell a link from emphasized text."
+    "Keep the underline on web: it is how people tell a link from emphasized text.",
+    "On a colored section or a brand fill, turn `On color` on, so the link takes that surface's own text color (web `onColor`, iOS `.dsLink(_:onColor:)`)."
   ],
   "dont": [
     "Don't use a link for an action; use a Button.",
     "Don't remove the underline on web or add one on iOS.",
-    "Don't color links by hand."
+    "Don't color links by hand. `On color` is the one other color a link has."
   ],
   "accessibility": [
     "Web: a real `<a href>`; keyboard focus shows the 2px `border/focus` outline. Links that open a new tab say so in the label or with visually hidden text.",
     "iOS: SwiftUI's native `Link`, so VoiceOver reads it as a link and Dynamic Type scales it.",
-    "Color is not the only signal on web (underline). On iOS the link is set apart by the tint and the Emphasized weight, as in the system apps."
+    "Color is not the only signal on web (underline). On iOS the link is set apart by the tint and the Emphasized weight, as in the system apps; with `On color` only the weight is left, so keep it on its own line or say where it goes."
   ]
 }

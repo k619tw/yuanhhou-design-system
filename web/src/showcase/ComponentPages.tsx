@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import {
   Accordion,
   Badge,
@@ -284,6 +284,19 @@ export function CardPage() {
   )
 }
 
+/** A coloured section, for the `onColor` demos: the accent's `bold` fill with its own text colour. */
+function OnColorBand({ hue, children }: { hue: 'orange' | 'purple'; children: ReactNode }) {
+  const style = {
+    background: `var(--color-background-accent-${hue}-bold)`,
+    color: `var(--color-foreground-accent-${hue}-on-bold)`,
+  }
+  return (
+    <div className="showcase__on-color" style={style}>
+      {children}
+    </div>
+  )
+}
+
 export function DescriptionListPage() {
   const { t } = useI18n()
   const items = [
@@ -301,6 +314,14 @@ export function DescriptionListPage() {
         <Card padding="none" style={{ maxWidth: 400, paddingInline: 'var(--space-inset-default)' }}>
           <DescriptionList layout="rows" items={items} />
         </Card>
+      </ShowcaseSection>
+      <ShowcaseSection title={t('dl.sideBySide')}>
+        <DescriptionList layout="side-by-side" items={items} style={{ maxWidth: 400 }} />
+      </ShowcaseSection>
+      <ShowcaseSection title={t('onColor')}>
+        <OnColorBand hue="purple">
+          <DescriptionList layout="side-by-side" onColor items={items} style={{ maxWidth: 400 }} />
+        </OnColorBand>
       </ShowcaseSection>
     </ShowcasePage>
   )
@@ -353,6 +374,7 @@ export function InputPage() {
 }
 
 const linkSizes = [
+  { size: 'title-3', key: 'link.title3', text: 'text-title-3' },
   { size: 'body-1', key: 'link.body1', text: 'text-body-1' },
   { size: 'body-2', key: 'link.body2', text: 'text-body-2' },
   { size: 'caption-1', key: 'link.caption1', text: 'text-caption-1' },
@@ -378,6 +400,17 @@ export function LinkPage() {
           </div>
         </ShowcaseSection>
       ))}
+      <ShowcaseSection title={t('onColor')}>
+        <OnColorBand hue="orange">
+          <p className="text-body-1">
+            {t('link.sentenceBefore')}
+            <Link href="#/link" onColor>
+              {t('link.inline')}
+            </Link>
+            {t('link.sentenceAfter')}
+          </p>
+        </OnColorBand>
+      </ShowcaseSection>
     </ShowcasePage>
   )
 }

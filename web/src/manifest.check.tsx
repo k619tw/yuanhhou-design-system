@@ -144,15 +144,18 @@ export const checkboxGroupExamples = {
 
 // Description List (Web) (manifest/description-list.json)
 export type DescriptionListManifest = [
-  Expect<Equal<Exclude<keyof DescriptionListProps, keyof ComponentPropsWithRef<'dl'> | 'items' | 'layout'>, never>>,
+  Expect<Equal<Exclude<keyof DescriptionListProps, keyof ComponentPropsWithRef<'dl'> | 'items' | 'layout' | 'onColor'>, never>>,
   Expect<'items' extends keyof DescriptionListProps ? true : false>,
   Expect<Equal<Optional<DescriptionListProps, 'items'>, false>>,
-  Expect<Equal<NonNullable<DescriptionListProps['layout']>, 'grid' | 'rows'>>,
+  Expect<Equal<NonNullable<DescriptionListProps['layout']>, 'grid' | 'rows' | 'side-by-side'>>,
   Expect<Equal<Optional<DescriptionListProps, 'layout'>, true>>,
+  Expect<Equal<NonNullable<DescriptionListProps['onColor']>, boolean>>,
+  Expect<Equal<Optional<DescriptionListProps, 'onColor'>, true>>,
 ]
 export const descriptionListExamples = {
   "Project facts": <DescriptionList layout="grid" items={[{ term: 'Role', details: 'Lead designer' }, { term: 'Dates', details: '2025 to 2026' }]} />,
   "Rows in a narrow column": <DescriptionList layout="rows" items={[{ term: 'Platforms', details: 'Web and iOS' }, { term: 'Package', details: '@yuanhhou/ds on npm' }]} />,
+  "Beside the value, on a colored section": <DescriptionList layout="side-by-side" onColor items={[{ term: 'Role', details: 'Lead designer' }, { term: 'Dates', details: '2025 to 2026' }]} />,
 }
 
 // Utility Icon (manifest/utility-icon.json)
@@ -251,15 +254,18 @@ export const inputExamples = {
 
 // Link (Web) (manifest/link.json)
 export type LinkManifest = [
-  Expect<Equal<Exclude<keyof LinkProps, keyof ComponentPropsWithRef<'a'> | 'size'>, never>>,
-  Expect<Equal<NonNullable<LinkProps['size']>, 'body-1' | 'body-2' | 'caption-1'>>,
+  Expect<Equal<Exclude<keyof LinkProps, keyof ComponentPropsWithRef<'a'> | 'size' | 'onColor'>, never>>,
+  Expect<Equal<NonNullable<LinkProps['size']>, 'body-1' | 'body-2' | 'caption-1' | 'title-3'>>,
   Expect<Equal<Optional<LinkProps, 'size'>, true>>,
+  Expect<Equal<NonNullable<LinkProps['onColor']>, boolean>>,
+  Expect<Equal<Optional<LinkProps, 'onColor'>, true>>,
   Expect<'href' extends keyof ComponentPropsWithRef<'a'> ? true : false>,
   Expect<'children' extends keyof ComponentPropsWithRef<'a'> ? true : false>,
 ]
 export const linkExamples = {
   "Standalone": <Link href="/work" size="body-2">Read the rebrand story</Link>,
   "In a sentence": <p className="text-body-1">See the <Link href="/about">About page</Link> for more.</p>,
+  "On a colored section": <Link href="/work" onColor>Read the rebrand story</Link>,
 }
 
 // Modal (Web) (manifest/modal.json)
