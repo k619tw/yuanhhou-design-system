@@ -41,7 +41,7 @@ flowchart LR
   subgraph Apps["Apps"]
     WD["Web demo catalog"]
     ID["iOS demo app"]
-    X["Real apps<br/>portfolio: yuanhhou.com + iOS app"]
+    X["Real apps<br/>portfolio: yuanhhou.com"]
   end
 
   T --> E --> J --> G
@@ -99,7 +99,7 @@ flowchart TD
   REP --> PR["Pull request, visual changes listed<br/>Checks run in CI: tokens, contrast,<br/>rule checks, web build and lint<br/>iOS: package tests and demo app build<br/>Visual: every page in 8 modes vs main<br/>Figma parity report"]
   PR --> M["Merge to main<br/>once the checks pass"]
   M --> REL["/release<br/>Tokens library published? check-published.mjs<br/>version · CHANGELOG.md · Figma Release Note<br/>test in an outside app · re-sync Claude Design · push to main<br/>GitHub Actions: Claude Design holds the version?<br/>GitHub Actions: tag vX.Y.Z, GitHub release, npm<br/>DS - Components library: you publish"]
-  REL --> AD["Adopt<br/>portfolio pull request: new @yuanhhou/ds + YuanhhouDSKit pin<br/>its checks · merge deploys yuanhhou.com · live check<br/>Figma Live page"]
+  REL --> AD["Adopt<br/>portfolio pull request: new @yuanhhou/ds<br/>its checks · merge deploys yuanhhou.com · live check<br/>Figma Live page"]
   AD -. "findings" .-> A
 ```
 
@@ -123,7 +123,6 @@ Real apps take each release the way any outside app would, which is how gaps in 
 | Where | What happens |
 |---|---|
 | Portfolio site (yuanhhou.com) | A pull request in the portfolio repo moves `@yuanhhou/ds` to the new version. Its checks run: lint, build, text cut off at 320 px in English and Japanese, axe (WCAG 2.2 AA) and contrast in every theme. Merging to `main` deploys through Cloudflare, then the live site is checked. |
-| Portfolio iOS app | The same pull request moves the app's YuanhhouDSKit pin. Xcode build and simulator check on the Mac. |
 | Claude Design | Re-synced in the release itself, before the push: tokens, the component bundle and the docs (`claude-design/README.md`). A prototype there then uses the released components. |
 | Figma Live page | The 1:1 Figma copy of the site, built on the library variables and text styles, is kept in step when the site or the library changes. |
 
