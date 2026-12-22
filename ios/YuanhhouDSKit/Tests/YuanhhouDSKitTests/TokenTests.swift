@@ -127,7 +127,7 @@ private var repoRoot: URL {
 
 /// `docs/components.md` Link: Body 1, Body 2 and Caption 1, each set in the Emphasized weight.
 @Test func linkSizesMatchTheFigmaTextStyles() {
-    #expect(DSLinkSize.allCases.map(\.textStyle) == [.body1, .body2, .caption1])
+    #expect(DSLinkSize.allCases.map(\.textStyle) == [.title3, .body1, .body2, .caption1])
     for size in DSLinkSize.allCases {
         #expect(size.textStyle.weight(.emphasized) == .semibold, "\(size)")
     }

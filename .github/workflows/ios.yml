@@ -32,8 +32,9 @@ jobs:
         working-directory: ios/YuanhhouDSKit
         run: |
           xcodebuild -version
-          id=$(xcrun simctl list devices available --json | jq -r '[.devices | to_entries | sort_by(.key) | reverse[] | select(.key | contains("iOS")) | .value[] | select(.name | startswith("iPhone"))][0].udid')
-          xcodebuild test -quiet -scheme YuanhhouDSKit -destination "id=$id"
+          id=$(xcrun simctl list devices available --json | jq -r '[.devices | to_entries | sort_by(.key) | reverse[] | select(.key | contains("iOS")) | .value[] | select(.name | test("^iPhone [0-9]+"))][0].udid')
+          set -o pipefail
+          xcodebuild test -scheme YuanhhouDSKit -destination "id=$id" | grep -E 'error:|warning: .*Sources|✘|recorded an issue|Test run|\*\* TEST'
 
       - name: Demo app builds
         working-directory: ios
