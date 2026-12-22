@@ -4,6 +4,24 @@ Every release of the yuanhhou design system: the web package `@yuanhhou/ds`, the
 
 Versions follow [semantic versioning](https://semver.org): a breaking change (a removed or renamed component, property, token or API) is a major release, or a minor one while the version is 0.x; a new component, token or feature is a minor release; fixes and doc-only changes are a patch.
 
+## 2.2.0 · 2026-12-22
+
+Coloured sections get their own parts: bold accent colours, Display headings, and Link and Description List that take the section's colour.
+
+### Added
+- All: a bold accent pair for coloured sections, `background/accent/<hue>/bold` with `foreground/accent/<hue>/on-bold` for text and icons on it, in ten hues. Every pair is 8.27:1 or more in every theme.
+- Web: Display 1 to 3 for page openings, larger than Large Title: the classes `.text-display-1` to `.text-display-3`, or the `--typography-display-*` variables. They scale with the window.
+- Web: `onColor` on `Link` and `DescriptionList` makes them take the colour of the section they stand in. `Link` also comes in `size="title-3"`, and `DescriptionList` in `layout="side-by-side"`.
+- iOS: `.dsLink(_:onColor:)` with the new size `.title3`, and `.dsStacked(onColor:)` for Labeled Content. The section colours are `DSColor.backgroundAccent<Hue>Bold` and `DSColor.foregroundAccent<Hue>OnBold`.
+- Figma: the `03 Section` collection in the Tokens library, one mode per hue: set the mode on a section and everything On color inside follows. On color on `Link (Web)`, `Link (iOS)`, `Description List (Web)` and `Labeled Content (iOS)`, a side-by-side Description List, and Display and Link text styles.
+
+### Changed
+- Web: accent colours are the same in every theme, so `colors.css` now holds them once for Light and once for Dark. The variable names stay the same.
+- Figma: `_Radio (Web)` and `_Segment (Web)` are private parts of Radio Group and Segmented Control. Use the whole component from the Assets panel; instances you already placed keep working.
+
+### Fixed
+- Figma: `Link (Web)` in Body 2 and Caption 1 is drawn at its own size. Both were drawn at the size of Body 1.
+
 ## 2.1.0 · 2026-12-21
 
 Mono joins as a fourth theme: white to black, in Light and Dark, with Atkinson Hyperlegible Next on web.
